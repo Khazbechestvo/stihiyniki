@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Стихийники & Звёздное Наследие — Энциклопедия Вселенной</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #050507;
+      color: #e5e5ea;
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+    header {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: radial-gradient(circle at top, #161124 0%, #050507 70%);
+      border-bottom: 1px solid #1c1c24;
+    }
+    header h1 {
+      font-size: 2.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #a855f7, #f59e0b, #ef4444);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    header p {
+      color: #9ca3af;
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.55;
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 35px 20px;
+    }
+    .tab-btn {
+      background: #0d0d12;
+      color: #a1a1aa;
+      border: 1px solid #27272a;
+      padding: 12px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
+    }
+    .tab-btn:hover {
+      border-color: #52525b;
+      color: #ffffff;
+    }
+    .tab-btn.active {
+      background: #181822;
+      color: #ffffff;
+      border-color: #a855f7;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+    }
+    .grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #000000;
+      border: 1px solid #1f1f27;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 30px -10px var(--accent);
+    }
+    .emblem-box {
+      background: #000000;
+      height: 210px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid #14141a;
+      position: relative;
+    }
+    .emblem-box svg {
+      width: 120px;
+      height: 120px;
+      fill: var(--accent);
+      filter: drop-shadow(0 0 16px var(--accent));
+      transition: transform 0.3s ease;
+    }
+    .card:hover .emblem-box svg {
+      transform: scale(1.08);
+    }
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #09090d;
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .card-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .card-sub {
+      font-size: 0.85rem;
+      color: #71717a;
+      margin-bottom: 12px;
+    }
+    .card-desc {
+      font-size: 0.95rem;
+      color: #d4d4d8;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Стихийники & Звёздное Наследие</h1>
+    <p>Официальный архив вселенной «Стихийников» и «Звёздного Наследия». История богов и смертных, тайны Забытого Континента, павшей Кории и неоновых улиц Пур-Бриза — от первых битв с Грешниками Семи-Архата до противостояния Небесному Порядку.</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="filterCards('all', this)">Все персонажи</button>
+    <button class="tab-btn" onclick="filterCards('elementals', this)">Стихийники</button>
+    <button class="tab-btn" onclick="filterCards('legacy', this)">Звёздное Наследие</button>
+    <button class="tab-btn" onclick="filterCards('villains', this)">Антагонисты и Грешники</button>
+  </div>
+
+  <main class="grid" id="cards-grid"></main>
+
+  <script>
+    const icons = {
+      dragon: `<svg viewBox="0 0 100 100"><path d="M72 15c-8 0-15 6-14 14 1 7 8 10 6 17-2 7-14 6-18 13-4 7 4 15 0 22-4 7-18 5-24 11 10 3 24 2 30-7 5-8-2-16 2-22 4-6 16-5 20-13 4-8-4-15-2-21 1-4 6-6 10-5-2-5-6-9-10-9zM36 22c-6 4-10 12-7 19 3 6 11 8 10 14-1 5-9 6-12 11 7 1 15-2 17-8 2-6-5-11-4-17 1-6 8-10 6-16-1-3-5-4-10-3z"/></svg>`,
+      feather: `<svg viewBox="0 0 100 100"><path d="M82 18C62 18 38 34 26 56l-8 26 6 2 9-20c18-4 38-20 49-46zM38 56c10-14 24-24 38-28-10 14-24 24-38 28z"/></svg>`,
+      star: `<svg viewBox="0 0 100 100"><path d="M50 8l11 31 31 11-31 11-11 31-11-31-31-11 31-11z"/></svg>`,
+      lightning: `<svg viewBox="0 0 100 100"><path d="M58 10L22 54h26l-6 36 36-44H52z"/></svg>`,
+      shield: `<svg viewBox="0 0 100 100"><path d="M50 10L18 24v26c0 22 14 38 32 42 18-4 32-20 32-42V24L50 10z"/></svg>`,
+      cube: `<svg viewBox="0 0 100 100"><path d="M50 12L16 31v38l34 19 34-19V31L50 12zm0 9l24 13-24 13-24-13 24-13zm-26 20l22 12v25L24 66V41zm52 25L54 78V53l22-12v25z"/></svg>`,
+      fang: `<svg viewBox="0 0 100 100"><path d="M28 14c16 8 34 28 38 72C48 70 30 46 28 14zm30 4c10 10 18 26 18 52-10-14-16-32-18-52z"/></svg>`,
+      pistol: `<svg viewBox="0 0 100 100"><path d="M16 32h68v14H54l-6 14H36l-8 24H14l10-38H16V32zm32 14h-8l-3 8h8l3-8z"/></svg>`,
+      heartChain: `<svg viewBox="0 0 100 100"><path d="M50 84S16 62 16 36c0-11 9-20 20-20 6 0 11 3 14 7 3-4 8-7 14-7 11 0 20 9 20 20 0 26-34 48-34 48z"/><path d="M12 48h76v6H12z" opacity="0.85"/></svg>`,
+      tower: `<svg viewBox="0 0 100 100"><path d="M46 32h8l14 56h-9l-3-14H44l-3 14h-9l14-56zm4 12l-4 18h8l-4-18z"/><circle cx="50" cy="24" r="6"/><path d="M32 14c-7 6-7 14 0 20l4-4c-4-4-4-8 0-12l-4-4zm36 0l-4 4c4 4 4 8 0 12l4 4c7-6 7-14 0-20z"/></svg>`,
+      gauntlet: `<svg viewBox="0 0 100 100"><path d="M32 18h36l6 24-6 18v26H32V60l-6-18 6-24zm6 10v12h24V28H38zm0 20v10h24V48H38z"/></svg>`,
+      spike: `<svg viewBox="0 0 100 100"><path d="M36 10h28l-6 26 8 8-16 48-16-48 8-8-6-26z"/></svg>`,
+      tentacles: `<svg viewBox="0 0 100 100"><path d="M50 18c-8 18-4 42-22 68h10c14-20 12-40 12-52 0 12-2 32 12 52h10C54 60 58 36 50 18zM24 30c-6 16-2 36-14 54h8c10-16 8-34 6-54zm52 0c-2 20-4 38 6 54h8c-12-18-8-38-14-54z"/></svg>`,
+      puppetCross: `<svg viewBox="0 0 100 100"><path d="M22 20h56v8H54v60h-8V28H22v-8zm10 8v34h-4V28h4zm40 0v34h-4V28h4z"/><circle cx="30" cy="70" r="8"/><circle cx="70" cy="70" r="8"/></svg>`,
+      antlers: `<svg viewBox="0 0 100 100"><path d="M34 14l4 20-12-8-4 6 16 14v18h24V46l16-14-4-6-12 8 4-20h-8l-4 24H44l-4-24h-6zm6 54h20l-4 18H44l-4-18z"/></svg>`,
+      shadowHand: `<svg viewBox="0 0 100 100"><path d="M26 86V44l8-20 6 2-4 20h6V18l8-2v30h6V20l8 2v26h6l4-16 6 4-6 24v26H26z"/></svg>`,
+      brokenHeart: `<svg viewBox="0 0 100 100"><path d="M46 24C42 18 36 16 30 16c-10 0-18 8-18 18 0 24 34 48 34 48l-4-22 8-12-6-12 2-12zm8 0l-2 12 6 12-8 12 4 22s34-24 34-48c0-10-8-18-18-18-6 0-12 2-16 8z"/></svg>`,
+      eyeCube: `<svg viewBox="0 0 100 100"><path d="M50 14L12 82h76L50 14zm0 24c12 0 22 12 22 12s-10 12-22 12-22-12-22-12 10-12 22-12zm0 6a6 6 0 100 12 6 6 0 000-12z"/></svg>`,
+      mask: `<svg viewBox="0 0 100 100"><path d="M22 16c18 6 38 6 56 0v34c0 20-12 32-28 36-16-4-28-16-28-36V16zm14 22a6 6 0 100 12 6 6 0 000-12zm28 0a6 6 0 100 12 6 6 0 000-12zm-26 24c6 8 18 8 24 0H38z"/></svg>`
+    };
+
+    const characters = [
+      {
+        name: "Дракон",
+        role: "Хранитель Тьмы • Повелитель Бездны",
+        category: "elementals",
+        accent: "#a855f7",
+        icon: icons.dragon,
+        desc: "Рождённый в Бездне, но вставший на защиту нового мира. В форме Хранителя Тьмы пробуждает древнюю мощь дракона и беспощадно крушит врагов."
+      },
+      {
+        name: "Арина",
+        role: "Стихийник Ветра • Наследница рода Кавиев",
+        category: "elementals",
+        accent: "#2dd4bf",
+        icon: icons.feather,
+        desc: "Дочь Нордэна, способная связываться с душами тех, кто находится без сознания или за гранью смерти. Стала для Дракона самой близкой душой."
+      },
+      {
+        name: "Астро",
+        role: "Звёздный Лорд • Бог Пространства",
+        category: "elementals",
+        accent: "#facc15",
+        icon: icons.star,
+        desc: "Один из пяти Создателей вселенной, несущий проклятие перерождения, чтобы однажды свергнуть четыре предавших бога Небесного Порядка."
+      },
+      {
+        name: "Лонард",
+        role: "Потомственный хранитель Дерева Жизни",
+        category: "elementals",
+        accent: "#38bdf8",
+        icon: icons.lightning,
+        desc: "Хранитель с кристальным мечом за спиной, павший от руки тени своего брата-близнеца, но сохранённый в звёздной сфере для будущего возрождения."
+      },
+      {
+        name: "Защитник",
+        role: "Несокрушимый бастион отряда",
+        category: "elementals",
+        accent: "#fb923c",
+        icon: icons.shield,
+        desc: "Боец в двухтонной тяжёлой броне с ракетными установками, способный в одиночку смести псов Небесного Порядка."
+      },
+      {
+        name: "МАЛ",
+        role: "Авантюрист • Бывший 5-й Грешник",
+        category: "elementals",
+        accent: "#4ade80",
+        icon: icons.cube,
+        desc: "Милинов Алексей Львович — хитрый игрок с фиолетовым и серым глазами, предавший Рэки ради свободы и будущей империи казино."
+      },
+      {
+        name: "Рой",
+        role: "Глава компании наёмных убийц",
+        category: "elementals",
+        accent: "#60a5fa",
+        icon: icons.fang,
+        desc: "Опасный наёмник с топором и пистолетом, привыкший выполнять самые дорогие заказы без лишних сантиментов."
+      },
+      {
+        name: "Парт",
+        role: "Глава отдела наёмных убийц Пур-Бриза",
+        category: "legacy",
+        accent: "#ef4444",
+        icon: icons.pistol,
+        desc: "Безжалостный профессионал, заходящий без стука с сумасшедшей улыбкой. Не запоминает имён целей, но ради семьи сотрёт в порошок полгорода."
+      },
+      {
+        name: "Лилия",
+        role: "Совладелица синдиката Пур-Бриза",
+        category: "legacy",
+        accent: "#f4f4f5",
+        icon: icons.heartChain,
+        desc: "Хладнокровная королева в чёрно-белом платье с вуалью, управляющая смертоносными цепями с острыми наконечниками."
+      },
+      {
+        name: "Физароли",
+        role: "Владелец Отеля и ночной радиоведущий",
+        category: "legacy",
+        accent: "#ff1e42",
+        icon: icons.tower,
+        desc: "Приёмный сын Парта и Лилии, вещающий в ночном эфире Пур-Бриза и скрывающий в себе пробуждающуюся силу Бога Сознания."
+      },
+      {
+        name: "Василий",
+        role: "Правая рука Парта • Старая гвардия",
+        category: "legacy",
+        accent: "#94a3b8",
+        icon: icons.gauntlet,
+        desc: "Закалённый боец с тяжёлой железной перчаткой и заветам деда из Сноу-града — в ближнем бою не оставляет врагам ни единого шанса."
+      },
+      {
+        name: "Рэки",
+        role: "Лидер Грешников Семи-Архата",
+        category: "villains",
+        accent: "#dc2626",
+        icon: icons.tentacles,
+        desc: "Падший с небес грешник из рухнувшей Кории, управляющий теневыми щупальцами и беспощадно державший остальных грешников в страхе."
+      },
+      {
+        name: "Кирена",
+        role: "Богиня Смерти • Изгнанная 5-я Грешница",
+        category: "villains",
+        accent: "#e11d48",
+        icon: icons.shadowHand,
+        desc: "Повелительница теневых рук из Семи-Архата. После изгнания из грешников заключила сделку с Астро и поселилась под одной крышей со стихийниками."
+      },
+      {
+        name: "Кукловод",
+        role: "Грешник Семи-Архата в маске",
+        category: "villains",
+        accent: "#8b5cf6",
+        icon: icons.puppetCross,
+        desc: "Загадочный манипулятор в мантии, отказавшийся слепо подчиняться Рэки и помогший стихийникам выбраться из темницы Нордэна."
+      },
+      {
+        name: "Вендиго",
+        role: "Грешник Семи-Архата • Призыватель духов",
+        category: "villains",
+        accent: "#cbd5e1",
+        icon: icons.antlers,
+        desc: "Один из грешников Кории, призывающий гигантского духа с мечом. Пал в бою, оставив свой олений череп трофеем Дракону."
+      },
+      {
+        name: "Нордэн",
+        role: "Хранитель Дерева Смерти • Император",
+        category: "villains",
+        accent: "#b91c1c",
+        icon: icons.brokenHeart,
+        desc: "Брат-близнец Лонарда и отец Арины, отдавший приказ убить брата ради трона и вступивший в сговор с грешниками."
+      },
+      {
+        name: "Омлер",
+        role: "Порождение Небесного Порядка",
+        category: "villains",
+        accent: "#eab308",
+        icon: icons.spike,
+        desc: "Существо, рождённое буквально из самого Шипа Небесного Порядка и объединившее в себе все четыре пути богов."
+      },
+      {
+        name: "Архитектор",
+        role: "Мужчина в розовом • Создатель симуляции",
+        category: "villains",
+        accent: "#ec4899",
+        icon: icons.eyeCube,
+        desc: "Создатель пяти богов-основателей, вернувшийся спустя сотни лет и заперший стихийников в греческой симуляции ради спасения Астро."
+      },
+      {
+        name: "Маэстро",
+        role: "Хозяин театра и северного Пур-Бриза",
+        category: "villains",
+        accent: "#c026d3",
+        icon: icons.mask,
+        desc: "Самовлюблённый манипулятор и режиссёр из прошлого Лилии, привыкший превращать чужие жизни в свой личный спектакль."
+      }
+    ];
+
+    const grid = document.getElementById("cards-grid");
+
+    function renderCards(filter) {
+      grid.innerHTML = "";
+      const list = filter === "all" ? characters : characters.filter(c => c.category === filter);
+      list.forEach(char => {
+        const badgeText =
+          char.category === "elementals" ? "Стихийники" :
+          char.category === "legacy" ? "Звёздное Наследие" : "Антагонист";
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.style.setProperty("--accent", char.accent);
+        card.innerHTML = `
+          <div class="emblem-box">${char.icon}</div>
+          <div class="card-body">
+            <span class="badge">${badgeText}</span>
+            <div class="card-title">${char.name}</div>
+            <div class="card-sub">${char.role}</div>
+            <div class="card-desc">${char.desc}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterCards(category, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderCards(category);
+    }
+
+    renderCards("all");
+  </script>
+</body>
+</html>
