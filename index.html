@@ -90,8 +90,8 @@
       box-shadow: 0 8px 30px -10px var(--accent);
     }
     .emblem-box {
-      background: #000000;
-      height: 210px;
+      background: radial-gradient(circle at center, #0a0a0f 0%, #000000 75%);
+      height: 230px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -99,10 +99,10 @@
       position: relative;
     }
     .emblem-box svg {
-      width: 120px;
-      height: 120px;
+      width: 145px;
+      height: 145px;
       fill: var(--accent);
-      filter: drop-shadow(0 0 16px var(--accent));
+      filter: drop-shadow(0 0 18px var(--accent));
       transition: transform 0.3s ease;
     }
     .card:hover .emblem-box svg {
@@ -164,25 +164,109 @@
 
   <script>
     const icons = {
-      dragon: `<svg viewBox="0 0 100 100"><path d="M72 15c-8 0-15 6-14 14 1 7 8 10 6 17-2 7-14 6-18 13-4 7 4 15 0 22-4 7-18 5-24 11 10 3 24 2 30-7 5-8-2-16 2-22 4-6 16-5 20-13 4-8-4-15-2-21 1-4 6-6 10-5-2-5-6-9-10-9zM36 22c-6 4-10 12-7 19 3 6 11 8 10 14-1 5-9 6-12 11 7 1 15-2 17-8 2-6-5-11-4-17 1-6 8-10 6-16-1-3-5-4-10-3z"/></svg>`,
-      feather: `<svg viewBox="0 0 100 100"><path d="M82 18C62 18 38 34 26 56l-8 26 6 2 9-20c18-4 38-20 49-46zM38 56c10-14 24-24 38-28-10 14-24 24-38 28z"/></svg>`,
-      star: `<svg viewBox="0 0 100 100"><path d="M50 8l11 31 31 11-31 11-11 31-11-31-31-11 31-11z"/></svg>`,
-      lightning: `<svg viewBox="0 0 100 100"><path d="M58 10L22 54h26l-6 36 36-44H52z"/></svg>`,
-      shield: `<svg viewBox="0 0 100 100"><path d="M50 10L18 24v26c0 22 14 38 32 42 18-4 32-20 32-42V24L50 10z"/></svg>`,
-      cube: `<svg viewBox="0 0 100 100"><path d="M50 12L16 31v38l34 19 34-19V31L50 12zm0 9l24 13-24 13-24-13 24-13zm-26 20l22 12v25L24 66V41zm52 25L54 78V53l22-12v25z"/></svg>`,
-      fang: `<svg viewBox="0 0 100 100"><path d="M28 14c16 8 34 28 38 72C48 70 30 46 28 14zm30 4c10 10 18 26 18 52-10-14-16-32-18-52z"/></svg>`,
-      pistol: `<svg viewBox="0 0 100 100"><path d="M16 32h68v14H54l-6 14H36l-8 24H14l10-38H16V32zm32 14h-8l-3 8h8l3-8z"/></svg>`,
-      heartChain: `<svg viewBox="0 0 100 100"><path d="M50 84S16 62 16 36c0-11 9-20 20-20 6 0 11 3 14 7 3-4 8-7 14-7 11 0 20 9 20 20 0 26-34 48-34 48z"/><path d="M12 48h76v6H12z" opacity="0.85"/></svg>`,
-      tower: `<svg viewBox="0 0 100 100"><path d="M46 32h8l14 56h-9l-3-14H44l-3 14h-9l14-56zm4 12l-4 18h8l-4-18z"/><circle cx="50" cy="24" r="6"/><path d="M32 14c-7 6-7 14 0 20l4-4c-4-4-4-8 0-12l-4-4zm36 0l-4 4c4 4 4 8 0 12l4 4c7-6 7-14 0-20z"/></svg>`,
-      gauntlet: `<svg viewBox="0 0 100 100"><path d="M32 18h36l6 24-6 18v26H32V60l-6-18 6-24zm6 10v12h24V28H38zm0 20v10h24V48H38z"/></svg>`,
-      spike: `<svg viewBox="0 0 100 100"><path d="M36 10h28l-6 26 8 8-16 48-16-48 8-8-6-26z"/></svg>`,
-      tentacles: `<svg viewBox="0 0 100 100"><path d="M50 18c-8 18-4 42-22 68h10c14-20 12-40 12-52 0 12-2 32 12 52h10C54 60 58 36 50 18zM24 30c-6 16-2 36-14 54h8c10-16 8-34 6-54zm52 0c-2 20-4 38 6 54h8c-12-18-8-38-14-54z"/></svg>`,
-      puppetCross: `<svg viewBox="0 0 100 100"><path d="M22 20h56v8H54v60h-8V28H22v-8zm10 8v34h-4V28h4zm40 0v34h-4V28h4z"/><circle cx="30" cy="70" r="8"/><circle cx="70" cy="70" r="8"/></svg>`,
-      antlers: `<svg viewBox="0 0 100 100"><path d="M34 14l4 20-12-8-4 6 16 14v18h24V46l16-14-4-6-12 8 4-20h-8l-4 24H44l-4-24h-6zm6 54h20l-4 18H44l-4-18z"/></svg>`,
-      shadowHand: `<svg viewBox="0 0 100 100"><path d="M26 86V44l8-20 6 2-4 20h6V18l8-2v30h6V20l8 2v26h6l4-16 6 4-6 24v26H26z"/></svg>`,
-      brokenHeart: `<svg viewBox="0 0 100 100"><path d="M46 24C42 18 36 16 30 16c-10 0-18 8-18 18 0 24 34 48 34 48l-4-22 8-12-6-12 2-12zm8 0l-2 12 6 12-8 12 4 22s34-24 34-48c0-10-8-18-18-18-6 0-12 2-16 8z"/></svg>`,
-      eyeCube: `<svg viewBox="0 0 100 100"><path d="M50 14L12 82h76L50 14zm0 24c12 0 22 12 22 12s-10 12-22 12-22-12-22-12 10-12 22-12zm0 6a6 6 0 100 12 6 6 0 000-12z"/></svg>`,
-      mask: `<svg viewBox="0 0 100 100"><path d="M22 16c18 6 38 6 56 0v34c0 20-12 32-28 36-16-4-28-16-28-36V16zm14 22a6 6 0 100 12 6 6 0 000-12zm28 0a6 6 0 100 12 6 6 0 000-12zm-26 24c6 8 18 8 24 0H38z"/></svg>`
+      dragon: `<svg viewBox="0 0 120 120">
+        <path d="M76 12L66 21l14-2-11 7c-8-2-18-2-27 2l-9 4 6 3h10l-6 5h11c10 1 20 5 24 12l8-3-5 7 8 1-7 5c-8 7-23 9-35 13l-7-4 4 7-9 2 7 4c-4 7 4 16 17 18 14 2 29-2 39-11l8 4-6-8 7-6-11 2c-11 7-24 10-36 8-8-1-11-5-7-10 5-5 18-6 29-12 12-7 17-20 10-31-5-8-13-12-20-14z"/>
+        <path d="M58 24l-5-7-2 8zm-10 2l-6-6-1 8zm-10 4l-6-5 1 8zm38 22l7-3-3 7zm-2 10l7-2-4 7zm-10 8l6 2-6 5z"/>
+        <path d="M62 46l-12 7-7-2 5 5-6 2h7l-2 5 7-6 11-6zm3 30l12 7 7-2-5 5 6 2h-7l2 5-7-6-11-6z"/>
+      </svg>`,
+      feather: `<svg viewBox="0 0 120 120">
+        <path d="M98 16C72 16 42 36 28 64L16 98l7 3 12-26c22-5 47-24 63-59zM44 64c13-18 30-30 48-35-13 18-30 30-48 35z"/>
+        <path d="M56 44l-14 4 10 3zm12-10l-15 3 11 4zm-22 24l-13 5 10 2z"/>
+        <path d="M18 76c14-4 28-2 42 4-15-1-28 0-42-4zm8 12c16-3 32-1 48 5-17-1-32 0-48-5z" opacity="0.85"/>
+      </svg>`,
+      star: `<svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6" opacity="0.6"/>
+        <path d="M60 10l12 36 36 12-36 12-12 36-12-36-36-12 36-12z"/>
+        <path d="M60 28l6 22 22 6-22 6-6 22-6-22-22-6 22-6z" fill="#000"/>
+        <circle cx="60" cy="60" r="7"/>
+        <circle cx="24" cy="24" r="3"/><circle cx="96" cy="24" r="3"/><circle cx="24" cy="96" r="3"/><circle cx="96" cy="96" r="3"/>
+      </svg>`,
+      lightning: `<svg viewBox="0 0 120 120">
+        <path d="M56 14h8v74h6l-10 18-10-18h6V14z"/>
+        <path d="M44 24h32l-6 8H50l-6-8zm6 8h20v8H50v-8z"/>
+        <path d="M34 22L20 56h16l-6 28 22-34H36l8-28H34zm52 0l14 34H84l6 28-22-34h16l-8-28h10z" opacity="0.85"/>
+      </svg>`,
+      shield: `<svg viewBox="0 0 120 120">
+        <path d="M60 10L20 26v32c0 27 17 46 40 52 23-6 40-25 40-52V26L60 10zm0 10l30 12v26c0 21-13 36-30 41-17-5-30-20-30-41V32l30-12z"/>
+        <path d="M60 26L36 36v22c0 16 10 28 24 32 14-4 24-16 24-32V36L60 26zm-4 14h8v14h14v8H64v18h-8V62H42v-8h14V40z"/>
+      </svg>`,
+      cube: `<svg viewBox="0 0 120 120">
+        <path d="M60 12L20 35v50l40 23 40-23V35L60 12zm0 10l30 17-30 17-30-17 30-17zm-32 24l28 16v33L28 79V46zm64 33L64 95V62l28-16v33z"/>
+        <circle cx="60" cy="39" r="4" fill="#000"/><circle cx="48" cy="39" r="3" fill="#000"/><circle cx="72" cy="39" r="3" fill="#000"/>
+        <circle cx="38" cy="64" r="3.5" fill="#000"/><circle cx="46" cy="76" r="3.5" fill="#000"/>
+        <circle cx="74" cy="64" r="3.5" fill="#000"/><circle cx="82" cy="70" r="3.5" fill="#000"/><circle cx="74" cy="78" r="3.5" fill="#000"/>
+      </svg>`,
+      fang: `<svg viewBox="0 0 120 120">
+        <path d="M34 14h10v24l42 42-8 8-42-42v12h-8V38H14v-8h14V14h6zm52 0h-10v24L34 80l8 8 42-42v12h8V38h14v-8H92V14h-6z"/>
+        <circle cx="24" cy="24" r="5"/><circle cx="96" cy="24" r="5"/>
+      </svg>`,
+      pistol: `<svg viewBox="0 0 120 120">
+        <path d="M16 34h82v16H64l-7 16H42l-10 34H14l13-48H16V34zm38 16h-9l-4 10h9l4-10z"/>
+        <path d="M22 30h66v3H22v-3zm76 7h8v10h-8V37zM20 40h46v4H20v-4z" opacity="0.8"/>
+        <path d="M18 68h14v4H18v-4zm-2 10h14v4H16v-4zm-2 10h14v4H14v-4z" fill="#000"/>
+      </svg>`,
+      heartChain: `<svg viewBox="0 0 120 120">
+        <path d="M60 100S20 74 20 42c0-13 11-24 24-24 7 0 13 4 16 9 3-5 9-9 16-9 13 0 24 11 24 24 0 32-40 58-40 58z"/>
+        <path d="M8 52h16v10H8V52zm22 0h18v10H30V52zm24 0h18v10H54V52zm24 0h18v10H78V52zm22-4l16 9-16 9V48z" fill="#000"/>
+        <path d="M10 54h12v6H10v-6zm22 0h14v6H32v-6zm24 0h14v6H56v-6zm24 0h14v6H80v-6zm20-4l14 7-14 7V50z"/>
+      </svg>`,
+      tower: `<svg viewBox="0 0 120 120">
+        <path d="M55 38h10l18 68h-11l-4-18H52l-4 18H37l18-68zm5 14l-5 22h10l-5-22z"/>
+        <path d="M46 66h28v4H46v-4zm-4 14h36v4H42v-4z"/>
+        <circle cx="60" cy="28" r="7"/>
+        <path d="M38 14c-9 8-9 18 0 26l5-5c-5-5-5-11 0-16l-5-5zm44 0l-5 5c5 5 5 11 0 16l5 5c9-8 9-18 0-26z"/>
+        <path d="M26 8c-13 12-13 26 0 38l5-5c-9-9-9-19 0-28l-5-5zm68 0l-5 5c9 9 9 19 0 28l5 5c13-12 13-26 0-38z" opacity="0.75"/>
+      </svg>`,
+      gauntlet: `<svg viewBox="0 0 120 120">
+        <path d="M36 16h48l8 28-8 22v38H36V66l-8-22 8-28z"/>
+        <path d="M42 24h36v12H42V24zm-4 20h44v12H38V44zm4 20h36v14H42V64zm0 22h36v10H42V86z" fill="#000"/>
+        <path d="M45 27h30v6H45v-6zm-3 20h36v6H42v-6zm3 20h30v8H45v-8zm0 21h30v6H45v-6z"/>
+        <circle cx="34" cy="30" r="2.5" fill="#000"/><circle cx="86" cy="30" r="2.5" fill="#000"/>
+        <circle cx="34" cy="71" r="2.5" fill="#000"/><circle cx="86" cy="71" r="2.5" fill="#000"/>
+      </svg>`,
+      tentacles: `<svg viewBox="0 0 120 120">
+        <path d="M60 14c-10 22-5 50-26 86h12c17-24 14-48 14-62 0 14-3 38 14 62h12C65 64 70 36 60 14z"/>
+        <path d="M30 28c-8 20-3 44-18 68h10c12-20 10-42 8-68zm60 0c-2 26-4 48 8 68h10c-15-24-10-48-18-68z"/>
+        <path d="M46 42l-8-6 4 12zm28 0l8-6-4 12zm-34 22l-9-5 5 12zm40 0l9-5-5 12z"/>
+        <circle cx="52" cy="24" r="3" fill="#000"/><circle cx="68" cy="24" r="3" fill="#000"/>
+      </svg>`,
+      shadowHand: `<svg viewBox="0 0 120 120">
+        <path d="M32 104V52l10-26 7 3-5 23h7V18l9-3v37h7V20l9 3v31h7l5-20 7 5-7 29v36H32z"/>
+        <path d="M44 62h32v6H44v-6zm4 14h24v6H48v-6z" fill="#000"/>
+        <path d="M24 88c-6-10-4-22 2-32l4 4c-4 8-4 16 0 24l-6 4zm72 0c6-10 4-22-2-32l-4 4c4 8 4 16 0 24l6 4z" opacity="0.8"/>
+      </svg>`,
+      puppetCross: `<svg viewBox="0 0 120 120">
+        <path d="M22 22h76v10H65v72H55V32H22V22z"/>
+        <path d="M34 32v44h-4V32h4zm56 0v44h-4V32h4zm-46 0v32h-3V32h3zm36 0v32h-3V32h3z"/>
+        <circle cx="32" cy="84" r="10"/><circle cx="88" cy="84" r="10"/>
+        <path d="M42 74l18-12 18 12-6 18H48l-6-18z"/>
+      </svg>`,
+      antlers: `<svg viewBox="0 0 120 120">
+        <path d="M40 12l5 24-15-10-5 7 20 18v22h30V51l20-18-5-7-15 10 5-24h-9l-5 28H54l-5-28h-9z"/>
+        <path d="M44 76h32l-6 28H50l-6-28z"/>
+        <circle cx="52" cy="60" r="5" fill="#000"/><circle cx="68" cy="60" r="5" fill="#000"/>
+        <path d="M56 70l4-6 4 6h-8zm-4 14h4v12h-4V84zm12 0h4v12h-4V84z" fill="#000"/>
+      </svg>`,
+      brokenHeart: `<svg viewBox="0 0 120 120">
+        <path d="M36 16l10 12 14-14 14 14 10-12v18H36V16z"/>
+        <path d="M55 42C50 35 43 32 36 32c-12 0-22 10-22 22 0 28 41 54 41 54l-5-26 10-14-7-14 2-12zm10 0l-2 12 7 14-10 14 5 26s41-26 41-54c0-12-10-22-22-22-7 0-14 3-19 10z"/>
+      </svg>`,
+      spike: `<svg viewBox="0 0 120 120">
+        <circle cx="60" cy="30" r="22" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 4"/>
+        <path d="M42 12h36l-8 32 10 10-20 56-20-56 10-10-8-32z"/>
+        <path d="M52 20h16l-4 22 6 6-10 36-10-36 6-6-4-22z" fill="#000"/>
+        <path d="M56 26h8l-2 18 4 4-6 24-6-24 4-4-2-18z"/>
+      </svg>`,
+      eyeCube: `<svg viewBox="0 0 120 120">
+        <path d="M60 14L14 96h92L60 14zm0 16l34 60H26l34-60z"/>
+        <path d="M60 44c16 0 28 16 28 16s-12 16-28 16-28-16-28-16 12-16 28-16zm0 7a9 9 0 100 18 9 9 0 000-18z"/>
+        <path d="M10 34h16v4H10v-4zm84 0h16v4H94v-4zM6 68h14v4H6v-4zm94 0h14v4h-14v-4z" opacity="0.75"/>
+      </svg>`,
+      mask: `<svg viewBox="0 0 120 120">
+        <path d="M26 18c22 8 46 8 68 0v40c0 24-15 38-34 44-19-6-34-20-34-44V18z"/>
+        <path d="M36 44c4-6 12-6 16 0-4 4-12 4-16 0zm32 0c4-6 12-6 16 0-4 4-12 4-16 0zM42 68c8 12 28 12 36 0-12 6-24 6-36 0z" fill="#000"/>
+        <path d="M16 96l84-72 4 5-84 72-4-5z" opacity="0.85"/>
+      </svg>`
     };
 
     const characters = [
