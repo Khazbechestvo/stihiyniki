@@ -1538,7 +1538,6 @@ sections.insertBefore(wBox, sections.children.item(1));
       return el;
     }
 
-    // Градиенты для глубокого объёма и аниме-светотени
     var defs = add(svg, 'defs', {});
 
     var cloakMain = add(defs, 'linearGradient', { id: 'cloakM', x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
@@ -1571,113 +1570,103 @@ sections.insertBefore(wBox, sections.children.item(1));
     add(skinGrad, 'stop', { offset: '70%', 'stop-color': '#f3d5b5' });
     add(skinGrad, 'stop', { offset: '100%', 'stop-color': '#d4a373' });
 
-    // 1. Магические потоки, ленты и созвездия на заднем плане
+    // 1. Магические потоки и ленты на фоне
     add(svg, 'circle', { cx: '235', cy: '195', r: '135', fill: 'none', stroke: 'rgba(96,165,250,0.2)', 'stroke-width': '1.2', 'stroke-dasharray': '6 6' });
     add(svg, 'path', { d: 'M400 130 C260 185, 130 125, 35 235 C125 165, 250 225, 400 185 Z', fill: 'rgba(59,130,246,0.18)' });
     add(svg, 'path', { d: 'M400 520 C240 470, 110 550, 25 450', fill: 'none', stroke: '#38bdf8', 'stroke-width': '2.5', opacity: '0.45' });
     add(svg, 'path', { d: 'M400 610 C270 670, 140 600, 50 695', fill: 'none', stroke: '#1d4ed8', 'stroke-width': '6', opacity: '0.45' });
 
-    // 2. Глубокий задний шлейф синего плаща
+    // 2. Задний шлейф синего плаща
     add(svg, 'path', { d: 'M265 295 C340 400, 390 620, 400 900 L165 900 C185 680, 210 470, 232 305 Z', fill: 'url(#cloakS)', stroke: '#1e3a8a', 'stroke-width': '2' });
 
-    // 3. Детализированная белая туника, складки ткани и пояс
+    // 3. Белая туника и пояс
     add(svg, 'path', { d: 'M188 310 L152 900 L328 900 L302 310 Z', fill: 'url(#tunM)' });
-    // Центральная тёмно-синяя вставка с золотой окантовкой
     add(svg, 'path', { d: 'M200 310 L180 900 L212 900 L226 310 Z', fill: '#0b132b', stroke: '#facc15', 'stroke-width': '1.2' });
-    // Складки и тени на тунике
     add(svg, 'path', { d: 'M245 520 C238 640, 232 760, 228 890 M274 525 C272 650, 268 770, 265 895 M176 530 C168 640, 162 760, 158 885', fill: 'none', stroke: '#94a3b8', 'stroke-width': '1.8', opacity: '0.7' });
-    // Сложный многослойный пояс на талии с золотой пряжкой
     add(svg, 'path', { d: 'M172 495 Q235 518 312 498 L317 538 Q235 558 168 536 Z', fill: '#090e1d', stroke: '#60a5fa', 'stroke-width': '1.4' });
     add(svg, 'path', { d: 'M170 516 Q235 536 314 518', fill: 'none', stroke: '#facc15', 'stroke-width': '1.2', 'stroke-dasharray': '8 5' });
 
-    // 4. ОПУЩЕННАЯ ЛЕВАЯ РУКА (спокойно вдоль корпуса, придерживает край плаща)
-    // Тёмный облегающий рукав
+    // 4. Опущенная рука
     add(svg, 'path', {
       d: 'M182 325 C158 385, 144 455, 148 535 L172 536 C172 465, 184 402, 202 342 Z',
       fill: '#0b132b', stroke: '#38bdf8', 'stroke-width': '1.6'
     });
-    // Манжет рукава с золотой отделкой
     add(svg, 'path', { d: 'M146 520 L174 522 L173 538 L147 536 Z', fill: '#1e3a8a', stroke: '#facc15', 'stroke-width': '1.3' });
     add(svg, 'circle', { cx: '153', cy: '529', r: '2.5', fill: '#facc15' });
-    // Изящная кисть руки и пальцы в спокойном положении
     add(svg, 'path', {
       d: 'M149 537 L144 562 C143 568, 148 571, 151 566 L154 554 L153 574 C153 579, 158 580, 159 574 L161 555 L162 572 C162 577, 167 577, 167 571 L168 553 L170 566 C171 570, 175 569, 175 564 L172 538 Z',
       fill: 'url(#skinG)', stroke: '#b08968', 'stroke-width': '1.2', 'stroke-linejoin': 'round'
     });
 
-    // 5. Шея, тень от подбородка и высокий воротник
+    // 5. Шея и высокий воротник
     add(svg, 'path', { d: 'M216 246 L258 254 L264 316 L208 310 Z', fill: 'url(#skinG)', stroke: '#b08968', 'stroke-width': '1.4' });
     add(svg, 'path', { d: 'M214 248 Q236 266 258 256 L259 272 Q236 280 212 268 Z', fill: 'rgba(156,102,68,0.35)' });
     add(svg, 'path', { d: 'M200 276 L272 284 L278 326 L195 318 Z', fill: '#0f172a', stroke: '#60a5fa', 'stroke-width': '1.8' });
     add(svg, 'path', { d: 'M202 284 L270 291', fill: 'none', stroke: '#facc15', 'stroke-width': '1.2' });
 
-    // 6. Детализированное лицо в профиль / три четверти влево (без очков)
+    // 6. Лицо в профиль / три четверти влево
     add(svg, 'path', {
       d: 'M198 175 C198 144, 270 144, 272 182 C274 216, 262 246, 232 256 C210 258, 194 238, 190 220 L184 212 L192 202 C193 191, 198 182, 198 175 Z',
       fill: 'url(#skinG)', stroke: '#b08968', 'stroke-width': '1.5'
     });
-    // Мягкая тень под полями колпака на лбу
     add(svg, 'path', { d: 'M198 174 Q234 166 270 178 L268 190 Q234 178 196 184 Z', fill: 'rgba(156,102,68,0.25)' });
-    // Бровь, ресницы, глубокий тёмный глаз со световым бликом и спокойная улыбка
     add(svg, 'path', { d: 'M198 191 Q207 185 218 190', fill: 'none', stroke: '#6f4e37', 'stroke-width': '2.2', 'stroke-linecap': 'round' });
     add(svg, 'path', { d: 'M199 198 Q208 194 216 198', fill: 'none', stroke: '#09090f', 'stroke-width': '2', 'stroke-linecap': 'round' });
     add(svg, 'ellipse', { cx: '207', cy: '202', rx: '4.8', ry: '6.5', fill: '#05070f' });
     add(svg, 'circle', { cx: '205.5', cy: '199.5', r: '1.8', fill: '#7dd3fc' });
     add(svg, 'circle', { cx: '209', cy: '204.5', r: '1', fill: '#38bdf8' });
-    // Нос и губы в профиль
     add(svg, 'path', { d: 'M192 203 L186 211 L192 214', fill: 'none', stroke: '#b08968', 'stroke-width': '1.4', 'stroke-linecap': 'round' });
     add(svg, 'path', { d: 'M198 231 Q207 235 215 231', fill: 'none', stroke: '#9c6644', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
-    // Ухо
     add(svg, 'path', { d: 'M258 200 C268 198, 270 220, 258 222', fill: '#f3d5b5', stroke: '#b08968', 'stroke-width': '1.4' });
 
-    // 7. Многослойные взъерошенные бежевые волосы со световыми бликами
+    // 7. Взъерошенные бежевые волосы
     add(svg, 'path', {
       d: 'M190 170 L168 186 L187 193 L172 212 L194 207 L202 186 L216 198 L225 180 L239 200 L246 182 L256 214 L249 236 L270 226 L268 244 L290 232 L278 208 L294 198 L276 178 L288 162 L264 156 Z',
       fill: 'url(#hairB)', stroke: '#8d6e63', 'stroke-width': '1.5', 'stroke-linejoin': 'round'
     });
-    // Световые блики на прядях волос
     add(svg, 'path', { d: 'M196 176 L208 186 M224 174 L234 188 M252 174 L264 196', fill: 'none', stroke: '#fff8eb', 'stroke-width': '1.8', 'stroke-linecap': 'round', opacity: '0.75' });
 
-    // 8. Высокий остроконечный синий колпак с золотой вышивкой
+    // 8. Остроконечный синий колпак
     add(svg, 'path', {
       d: 'M182 170 L248 14 L288 176 Q234 158 182 170 Z',
       fill: 'url(#hatM)', stroke: '#60a5fa', 'stroke-width': '2.2', 'stroke-linejoin': 'round'
     });
-    // Складка и блик на конусе колпака
     add(svg, 'path', { d: 'M248 14 L224 156 M248 14 L262 158', fill: 'none', stroke: '#93c5fd', 'stroke-width': '1.2', opacity: '0.5' });
-    // Светло-синий отворот спереди и золотая заклёпка
     add(svg, 'path', {
       d: 'M188 168 Q228 118 278 174 Q232 158 188 168 Z',
       fill: '#3b82f6', stroke: '#bfdbfe', 'stroke-width': '1.6'
     });
     add(svg, 'circle', { cx: '226', cy: '144', r: '4.2', fill: '#facc15', stroke: '#fef08a', 'stroke-width': '1.2' });
 
-    // 9. Объёмная синяя накидка-плащ с золотыми пуговицами, вышивкой и кисточкой
-    // Передняя левая пола плаща
+    // 9. Синяя накидка-плащ с золотыми пуговицами и кисточкой
     add(svg, 'path', {
       d: 'M196 306 C142 332, 98 425, 82 615 C135 592, 178 562, 214 512 L230 342 Z',
       fill: 'url(#cloakM)', stroke: '#60a5fa', 'stroke-width': '2'
     });
-    // Правая (дальняя) пола плаща
     add(svg, 'path', {
       d: 'M264 308 C324 338, 368 455, 384 710 C324 682, 278 625, 246 535 L232 342 Z',
       fill: 'url(#cloakM)', stroke: '#60a5fa', 'stroke-width': '2'
     });
-    // Глубокие складки ткани на плаще
     add(svg, 'path', { d: 'M152 362 C130 442, 118 515, 114 585 M178 380 C162 455, 152 520, 148 570 M302 375 C325 468, 342 565, 348 665', fill: 'none', stroke: '#93c5fd', 'stroke-width': '1.8', opacity: '0.55' });
-    // Золотая вышивка звёзд по краю плаща
-add(svg, 'path', { d: 'M96 598 C142 576, 178 550, 208 506', fill: 'none', stroke: '#facc15', 'stroke-width': '1.5', 'stroke-dasharray': '6 6', opacity: '0.8' });
-// Золотые пуговицы на плече, шнур и золотая брошь-кисточка на груди
-add(svg, 'circle', { cx: '176', cy: '362', r: '5', fill: '#facc15', stroke: '#fef08a', 'stroke-width': '1' });
-add(svg, 'circle', { cx: '170', cy: '384', r: '5', fill: '#facc15', stroke: '#fef08a', 'stroke-width': '1' });
-add(svg, 'path', { d: 'M176 362 Q196 365 214 356', fill: 'none', stroke: '#facc15', 'stroke-width': '1.6' });
-add(svg, 'circle', { cx: '214', cy: '356', r: '10', fill: '#facc15', stroke: '#fef08a', 'stroke-width': '1.8' });
-add(svg, 'path', { d: 'M214 366 L201 416 L227 416 Z', fill: '#eab308', stroke: '#fde047', 'stroke-width': '1.2' });
-// 10. Сияющие звёздные искры вокруг Астро
-var sparks = [[78, 175, 8], [126, 102, 5.5], [52, 345, 7], [105, 680, 9], [138, 485, 4.5]];
-sparks.forEach(function(sp) {
-var x = sp[0], y = sp[1], r = sp[2];
-add(svg, 'path', {
+    add(svg, 'path', { d: 'M96 598 C142 576, 178 550, 208 506', fill: 'none', stroke: '#facc15', 'stroke-width': '1.5', 'stroke-dasharray': '6 6', opacity: '0.8' });
+
+    add(svg, 'circle', { cx: '176', cy: '362', r: '5', fill: '#facc15', stroke: '#fef08a', 'stroke-width': '1' });
+    add(svg, 'circle', { cx: '170', cy: '384', r: '5', fill: '#facc15', stroke: '#fef08a', 'stroke-width': '1' });
+    add(svg, 'path', { d: 'M176 362 Q196 365 214 356', fill: 'none', stroke: '#facc15', 'stroke-width': '1.6' });
+    add(svg, 'circle', { cx: '214', cy: '356', r: '10', fill: '#facc15', stroke: '#fef08a', 'stroke-width': '1.8' });
+    add(svg, 'path', { d: 'M214 366 L201 416 L227 416 Z', fill: '#eab308', stroke: '#fde047', 'stroke-width': '1.2' });
+
+    // 10. Сияющие звёздные искры вокруг Астро
+    var sparks = [
+      { x: 78, y: 175, r: 8 },
+      { x: 124, y: 98, r: 6 },
+      { x: 52, y: 340, r: 7 },
+      { x: 96, y: 665, r: 9 },
+      { x: 135, y: 465, r: 5 }
+    ];
+    sparks.forEach(function(sp) {
+      var x = sp.x, y = sp.y, r = sp.r;
+      add(svg, 'path', {
 d: 'M' + x + ' ' + (y - r * 1.9) + ' L' + (x + r * 0.45) + ' ' + (y - r * 0.45) + ' L' + (x + r * 1.9) + ' ' + y + ' L' + (x + r * 0.45) + ' ' + (y + r * 0.45) + ' L' + x + ' ' + (y + r * 1.9) + ' L' + (x - r * 0.45) + ' ' + (y + r * 0.45) + ' L' + (x - r * 1.9) + ' ' + y + ' L' + (x - r * 0.45) + ' ' + (y - r * 0.45) + ' Z',
 fill: '#bae6fd', opacity: '0.9'
 });
