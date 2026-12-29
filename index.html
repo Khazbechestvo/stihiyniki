@@ -772,3 +772,66 @@ renderCards();
 </script>
 </body>
 </html>
+<script>
+  (function() {
+    if (document.getElementById('era-toggle-btn')) return;
+
+    const btn = document.createElement('div');
+    btn.id = 'era-toggle-btn';
+    btn.style.cssText = 'position:fixed;bottom:22px;left:22px;z-index:9999;background:linear-gradient(145deg,#120a1f,#08080d);border:1.5px solid #a855f7;box-shadow:0 0 18px rgba(168,85,247,0.45);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;transition:all 0.3s ease;';
+
+    const dot = document.createElement('div');
+    dot.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#a855f7;box-shadow:0 0 10px #a855f7;flex-shrink:0;';
+
+    const label = document.createElement('div');
+    label.style.cssText = 'font-size:13px;font-weight:700;color:#f3e8ff;letter-spacing:0.4px;';
+    label.textContent = '🌌 Эпоха Бездны';
+
+    btn.appendChild(dot);
+    btn.appendChild(label);
+    document.body.appendChild(btn);
+
+    let isHeavenly = false;
+
+    btn.onclick = function() {
+      isHeavenly = !isHeavenly;
+      const bg = document.querySelector('.celestial-bg');
+      const ring = document.querySelector('.celestial-ring');
+      const banner = document.querySelector('.yt-banner');
+
+      if (isHeavenly) {
+        label.textContent = '☀️ Небесный Порядок';
+        label.style.color = '#fef08a';
+        btn.style.background = 'linear-gradient(145deg,#1f1808,#0d0b06)';
+        btn.style.borderColor = '#facc15';
+        btn.style.boxShadow = '0 0 24px rgba(250,204,21,0.55)';
+        dot.style.background = '#facc15';
+        dot.style.boxShadow = '0 0 12px #facc15';
+
+        if (bg) bg.style.background = 'radial-gradient(circle at 50% 0%, rgba(250,204,21,0.28) 0%, transparent 55%), radial-gradient(circle at 20% 45%, rgba(253,224,71,0.16) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(245,158,11,0.18) 0%, transparent 45%), #090805';
+        if (ring) {
+          ring.style.borderColor = 'rgba(250,204,21,0.42)';
+          ring.style.boxShadow = '0 0 110px rgba(250,204,21,0.22), inset 0 0 90px rgba(253,224,71,0.18)';
+        }
+        if (banner) banner.style.borderBottomColor = 'rgba(250,204,21,0.45)';
+      } else {
+        label.textContent = '🌌 Эпоха Бездны';
+        label.style.color = '#f3e8ff';
+        btn.style.background = 'linear-gradient(145deg,#120a1f,#08080d)';
+        btn.style.borderColor = '#a855f7';
+        btn.style.boxShadow = '0 0 18px rgba(168,85,247,0.45)';
+        dot.style.background = '#a855f7';
+        dot.style.boxShadow = '0 0 10px #a855f7';
+
+        if (bg) bg.style.background = '';
+        if (ring) {
+          ring.style.borderColor = '';
+          ring.style.boxShadow = '';
+        }
+        if (banner) banner.style.borderBottomColor = '';
+      }
+    };
+  })();
+</script>
+</body>
+</html>
