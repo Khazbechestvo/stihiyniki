@@ -741,7 +741,7 @@ renderCards();
     let audioCtx = null;
     let isPlaying = false;
 
-    function playRadioStatic() {
+    radio.onclick = function() {
       if (isPlaying) return;
       isPlaying = true;
       radio.classList.add('glitching');
@@ -751,63 +751,52 @@ renderCards();
         navigator.vibrate([120, 40, 180, 40, 250, 50, 300]);
       }
 
-      try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!audioCtx) audioCtx = new AudioContext();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
 
-        const now = audioCtx.currentTime;
-        const duration = 1.5;
+      const now = audioCtx.currentTime;
+      const duration = 1.5;
+      const bufferSize = audioCtx.sampleRate * duration;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
 
-        const bufferSize = audioCtx.sampleRate * duration;
-        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          const burst = (Math.floor(i / 2200) % 2 === 0) ? 1 : 0.2;
-          const pop = Math.random() > 0.96 ? (Math.random() * 2 - 1) : 0;
-          const hiss = (Math.random() * 2 - 1) * 0.55 * burst;
-          data[i] = Math.max(-1, Math.min(1, hiss + pop));
-        }
+      for (let i = 0; i < bufferSize; i++) {
+        const burst = (Math.floor(i / 2200) % 2 === 0) ? 1 : 0.2;
+        const pop = Math.random() > 0.96 ? (Math.random() * 2 - 1) : 0;
+        const hiss = (Math.random() * 2 - 1) * 0.55 * burst;
+        data[i] = Math.max(-1, Math.min(1, hiss + pop));
+      }
 
-        const noise = audioCtx.createBufferSource();
-        noise.buffer = buffer;
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(1.0, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.05, now + duration);
+      noise.connect(noiseGain);
+      noiseGain.connect(audioCtx.destination);
+      noise.start(now);
 
-        const noiseGain = audioCtx.createGain();
-        noiseGain.gain.setValueAtTime(1.0, now);
-        noiseGain.gain.exponentialRampToValueAtTime(0.05, now + duration);
-
-        noise.connect(noiseGain);
-        noiseGain.connect(audioCtx.destination);
-        noise.start(now);
-
-        const osc = audioCtx.createOscillator();
-        const oscGain = audioCtx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(420, now);
-        osc.frequency.setValueAtTime(1280, now + 0.25);
-        osc.frequency.setValueAtTime(310, now + 0.55);
-        osc.frequency.setValueAtTime(1650, now + 0.85);
-        osc.frequency.setValueAtTime(540, now + 1.15);
-
-        oscGain.gain.setValueAtTime(0.35, now);
-        oscGain.gain.exponentialRampToValueAtTime(0.01, now + duration);
-
-        osc.connect(oscGain);
-        oscGain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + duration);
-      } catch (e) {}
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.setValueAtTime(1280, now + 0.25);
+      osc.frequency.setValueAtTime(310, now + 0.55);
+      osc.frequency.setValueAtTime(1650, now + 0.85);
+      osc.frequency.setValueAtTime(540, now + 1.15);
+      oscGain.gain.setValueAtTime(0.35, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+      osc.connect(oscGain);
+      oscGain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
 
       setTimeout(function() {
         radio.classList.remove('glitching');
         sub.textContent = 'Эфир Физароли • Нажми снова';
         isPlaying = false;
       }, 1500);
-    }
-    radio.addEventListener('click', playRadioStatic);
+    };
   })();
 </script>
-</body>
-</html>
-
-
