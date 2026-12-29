@@ -624,3 +624,34 @@ renderCards();
   </script>
 </body>
 </html>
+<script>
+  (function() {
+    const banner = document.querySelector('.yt-banner');
+    if (banner && !document.querySelector('.heavenly-sigil')) {
+      const sigil = document.createElement('div');
+      sigil.className = 'heavenly-sigil';
+      const ns = "http://w3.org";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 200 200");
+      svg.setAttribute("width", "100%");
+      svg.setAttribute("height", "100%");
+
+      const c1 = document.createElementNS(ns, "circle");
+      c1.setAttribute("cx", "100"); c1.setAttribute("cy", "100"); c1.setAttribute("r", "88");
+      c1.setAttribute("fill", "none"); c1.setAttribute("stroke", "#facc15");
+      c1.setAttribute("stroke-width", "1.5"); c1.setAttribute("stroke-dasharray", "6 4");
+
+      const c2 = document.createElementNS(ns, "circle");
+      c2.setAttribute("cx", "100"); c2.setAttribute("cy", "100"); c2.setAttribute("r", "68");
+      c2.setAttribute("fill", "none"); c2.setAttribute("stroke", "#c084fc");
+      c2.setAttribute("stroke-width", "1.8");
+
+      const star = document.createElementNS(ns, "polygon");
+      star.setAttribute("points", "100,6 108,88 194,100 108,112 100,194 92,112 6,100 92,88");
+      star.setAttribute("fill", "rgba(250, 204, 21, 0.25)");
+      star.setAttribute("stroke", "#fde047"); star.setAttribute("stroke-width", "1.2");
+      
+      banner.insertBefore(sigil, banner.firstChild);
+    }
+  })();
+</script>
