@@ -1254,5 +1254,164 @@ renderCards();
     };
   })();
 </script>
-</body>
-</html>
+   
+  <script>
+  (function() {
+    var radio = document.getElementById('purbreeze-radio');
+    if (!radio || document.getElementById('repair-radio-btn')) return;
+
+    var info = radio.querySelector('div:last-child');
+    var title = info ? info.children[0] : null;
+    var sub = info ? info.children[1] : null;
+    var led = radio.children[0];
+
+    var fixBtn = document.createElement('button');
+    fixBtn.id = 'repair-radio-btn';
+    fixBtn.textContent = '🔧 Починить';
+    fixBtn.style.cssText = 'display:none;margin-top:6px;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#050508;border:none;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 0 12px rgba(56,189,248,0.6);';
+    if (info) info.appendChild(fixBtn);
+
+    var repaired = false;
+    var currentCh = 0;
+    var musicTimer = null;
+    var mCtx = null;
+
+    var watcher = setInterval(function() {
+      if (!repaired && sub && sub.textContent.indexOf('Аларис') !== -1) {
+        fixBtn.style.display = 'inline-block';
+      }
+    }, 500);
+
+    function stopAudio() {
+      currentCh = 0;
+      if (musicTimer) clearTimeout(musicTimer);
+    }
+
+    function playChannel(ch) {
+      stopAudio();
+      currentCh = ch;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!mCtx) mCtx = new AC();
+      if (mCtx.state === 'suspended') mCtx.resume();
+
+      var step = 0;
+
+      // Канал 1: Ночной чилл Пур-Бриза
+      var ch1Notes = [220, 261.63, 329.63, 493.88, 174.61, 220, 261.63, 349.23, 261.63, 329.63, 392, 523.25, 196, 246.94, 293.66, 392];
+      // Канал 2: Жёсткий рок-рифф (низкие квинты)
+      var ch2Riff = [110, 110, 130.81, 146.83, 110, 110, 164.81, 146.83, 98, 98, 110, 130.81, 87.31, 98, 110, 110];
+      // Канал 3: Спокойный космический эмбиент Небесного Порядка
+      var ch3Notes = [329.63, 392.00, 493.88, 587.33, 659.25, 493.88, 392.00, 329.63];
+
+      function tick() {
+        if (currentCh !== ch) return;
+        var now = mCtx.currentTime;
+
+        if (ch === 1) {
+          var osc = mCtx.createOscillator();
+          var gain = mCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(ch1Notes[step % ch1Notes.length], now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.22, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
+          osc.connect(gain); gain.connect(mCtx.destination);
+          osc.start(now); osc.stop(now + 0.68);
+          step++;
+          musicTimer = setTimeout(tick, 420);
+        } else if (ch === 2) {
+          // Жёсткий рок с дисторшном и ударом
+          var freq = ch2Riff[step % ch2Riff.length];
+          var osc1 = mCtx.createOscillator();
+          var osc2 = mCtx.createOscillator();
+          var shaper = mCtx.createWaveShaper();
+          var curve = new Float32Array(256);
+          for (var i = 0; i < 256; i++) {
+            var x = (i * 2) / 256 - 1;
+            curve[i] = Math.tanh(x * 6);
+          }
+          shaper.curve = curve;
+
+          var gain = mCtx.createGain();
+          osc1.type = 'sawtooth';
+          osc2.type = 'square';
+          osc1.frequency.setValueAtTime(freq, now);
+          osc2.frequency.setValueAtTime(freq * 1.5, now);
+
+          gain.gain.setValueAtTime(0.28, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
+
+          osc1.connect(shaper); osc2.connect(shaper);
+          shaper.connect(gain); gain.connect(mCtx.destination);
+          osc1.start(now); osc2.start(now);
+          osc1.stop(now + 0.25); osc2.stop(now + 0.25);
+          step++;
+          musicTimer = setTimeout(tick, 220);
+        } else if (ch === 3) {
+          var osc3 = mCtx.createOscillator();
+          var gain3 = mCtx.createGain();
+          osc3.type = 'sine';
+          osc3.frequency.setValueAtTime(ch3Notes[step % ch3Notes.length], now);
+          gain3.gain.setValueAtTime(0.001, now);
+          gain3.gain.linearRampToValueAtTime(0.24, now + 0.25);
+          gain3.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+          osc3.connect(gain3); gain3.connect(mCtx.destination);
+          osc3.start(now); osc3.stop(now + 1.2);
+          step++;
+          musicTimer = setTimeout(tick, 750);
+        }
+      }
+      tick();
+    }
+
+    fixBtn.onclick = function(e) {
+      e.stopPropagation();
+      repaired = true;
+      clearInterval(watcher);
+      fixBtn.remove();
+
+      if (title) title.textContent = '📻 РАДИО ПУР-БРИЗА [3 FM]';
+      if (sub) sub.textContent = 'Выбери волну эфира:';
+      radio.style.borderColor = '#4ade80';
+      radio.style.boxShadow = '0 0 22px rgba(74,222,128,0.5)';
+      if (led) {
+        led.style.background = '#4ade80';
+        led.style.boxShadow = '0 0 12px #4ade80';
+      }
+      radio.onclick = null;
+
+      var bar = document.createElement('div');
+      bar.style.cssText = 'display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;';
+
+      var channels = [
+        { id: 1, label: '1 • Чилл', col: '#38bdf8', desc: '🌊 Волна 1: Ночной чилл' },
+        { id: 2, label: '2 • Рок', col: '#ef4444', desc: '🎸 Волна 2: Жёсткий рок' },
+        { id: 3, label: '3 • Космос', col: '#facc15', desc: '✨ Волна 3: Космический сон' }
+      ];
+
+      var btns = [];
+      channels.forEach(function(ch) {
+        var b = document.createElement('button');
+        b.textContent = ch.label;
+        b.style.cssText = 'background:rgba(255,255,255,0.08);color:#e5e5ea;border:1px solid ' + ch.col + ';border-radius:6px;padding:3px 7px;font-size:10px;font-weight:700;cursor:pointer;';
+        b.onclick = function(ev) {
+          ev.stopPropagation();
+          btns.forEach(function(x) { x.style.background = 'rgba(255,255,255,0.08)'; x.style.color = '#e5e5ea'; });
+          if (currentCh === ch.id) {
+            stopAudio();
+            if (sub) sub.textContent = '⏸ Эфир на паузе';
+          } else {
+            b.style.background = ch.col;
+            b.style.color = '#050508';
+            if (sub) sub.textContent = ch.desc;
+            playChannel(ch.id);
+          }
+        };
+        btns.push(b);
+        bar.appendChild(b);
+      });
+
+      if (info) info.appendChild(bar);
+    };
+  })();
+</script>
