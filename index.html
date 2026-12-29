@@ -1188,6 +1188,38 @@ renderCards();
       if (musicTimer) clearTimeout(musicTimer);
     }
 
+    function playKick(now) {
+      var osc = mCtx.createOscillator();
+      var gain = mCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(145, now);
+      osc.frequency.exponentialRampToValueAtTime(36, now + 0.14);
+      gain.gain.setValueAtTime(0.75, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+      osc.connect(gain); gain.connect(mCtx.destination);
+      osc.start(now); osc.stop(now + 0.19);
+    }
+
+    function playSnare(now) {
+      var bufSize = mCtx.sampleRate * 0.16;
+      var buf = mCtx.createBuffer(1, bufSize, mCtx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+      var noise = mCtx.createBufferSource();
+      noise.buffer = buf;
+
+      var filter = mCtx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.setValueAtTime(900, now);
+
+      var gain = mCtx.createGain();
+      gain.gain.setValueAtTime(0.45, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+
+      noise.connect(filter); filter.connect(gain); gain.connect(mCtx.destination);
+      noise.start(now);
+    }
+
     function playChannel(ch) {
       stopAudio();
       currentCh = ch;
@@ -1197,8 +1229,20 @@ renderCards();
 
       var step = 0;
       var ch1Notes = [220, 261.63, 329.63, 493.88, 174.61, 220, 261.63, 349.23, 261.63, 329.63, 392, 523.25, 196, 246.94, 293.66, 392];
-      var ch2Riff = [110, 110, 130.81, 146.83, 110, 110, 164.81, 146.83, 98, 98, 110, 130.81, 87.31, 98, 110, 110];
+      // Маршевый рифф в духе Rammstein / Radio Tapok (0 = пауза для кача)
+      var ch2Riff = [
+        73.42, 73.42, 0, 73.42,  87.31, 0, 82.41, 0,
+        73.42, 73.42, 0, 73.42,  98.00, 87.31, 82.41, 0,
+        65.41, 65.41, 0, 65.41,  73.42, 0, 82.41, 0,
+        87.31, 87.31, 82.41, 82.41,  73.42, 0, 73.42, 0
+      ];
       var ch3Notes = [329.63, 392.00, 493.88, 587.33, 659.25, 493.88, 392.00, 329.63];
+
+      var curve = new Float32Array(256);
+      for (var i = 0; i < 256; i++) {
+        var x = (i * 2) / 256 - 1;
+        curve[i] = Math.tanh(x * 12);
+      }
 
       function tick() {
         if (currentCh !== ch) return;
@@ -1217,31 +1261,40 @@ renderCards();
           step++;
           musicTimer = setTimeout(tick, 420);
         } else if (ch === 2) {
-          var freq = ch2Riff[step % ch2Riff.length];
-          var osc1 = mCtx.createOscillator();
-          var osc2 = mCtx.createOscillator();
-          var shaper = mCtx.createWaveShaper();
-          var curve = new Float32Array(256);
-          for (var i = 0; i < 256; i++) {
-            var x = (i * 2) / 256 - 1;
-            curve[i] = Math.tanh(x * 6);
+          var s = step % ch2Riff.length;
+          // Барабаны: бочка на каждый 2-й шаг, рабочий на 4-й и 12-й
+          if (s % 2 === 0) playKick(now);
+          if (s % 8 === 4) playSnare(now);
+
+          var freq = ch2Riff[s];
+          if (freq > 0) {
+            var g1 = mCtx.createOscillator();
+            var g2 = mCtx.createOscillator();
+            var bass = mCtx.createOscillator();
+            var shaper = mCtx.createWaveShaper();
+            shaper.curve = curve;
+
+            var gain = mCtx.createGain();
+            g1.type = 'sawtooth';
+            g2.type = 'sawtooth';
+            bass.type = 'triangle';
+
+            g1.frequency.setValueAtTime(freq, now);
+            g2.frequency.setValueAtTime(freq * 1.498, now); // квинта
+            bass.frequency.setValueAtTime(freq * 0.5, now); // жирный бас
+
+            gain.gain.setValueAtTime(0.32, now);
+            gain.gain.exponentialRampToValueAtTime(0.015, now + 0.17);
+
+            g1.connect(shaper); g2.connect(shaper);
+            shaper.connect(gain); bass.connect(gain);
+            gain.connect(mCtx.destination);
+
+            g1.start(now); g2.start(now); bass.start(now);
+            g1.stop(now + 0.18); g2.stop(now + 0.18); bass.stop(now + 0.18);
           }
-          shaper.curve = curve;
-
-          var gain = mCtx.createGain();
-          osc1.type = 'sawtooth';
-          osc2.type = 'square';
-          osc1.frequency.setValueAtTime(freq, now);
-          osc2.frequency.setValueAtTime(freq * 1.5, now);
-          gain.gain.setValueAtTime(0.28, now);
-          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
-
-          osc1.connect(shaper); osc2.connect(shaper);
-          shaper.connect(gain); gain.connect(mCtx.destination);
-          osc1.start(now); osc2.start(now);
-          osc1.stop(now + 0.25); osc2.stop(now + 0.25);
           step++;
-          musicTimer = setTimeout(tick, 220);
+          musicTimer = setTimeout(tick, 185);
         } else if (ch === 3) {
           var osc3 = mCtx.createOscillator();
           var gain3 = mCtx.createGain();
@@ -1279,7 +1332,7 @@ renderCards();
 
       var channels = [
         { id: 1, label: '1 • Чилл', col: '#38bdf8', desc: '🌊 Волна 1: Ночной чилл' },
-        { id: 2, label: '2 • Рок', col: '#ef4444', desc: '🎸 Волна 2: Жёсткий рок' },
+        { id: 2, label: '2 • Рок', col: '#ef4444', desc: '🤘 Волна 2: Тяжёлый метал' },
         { id: 3, label: '3 • Космос', col: '#facc15', desc: '✨ Волна 3: Космический сон' }
       ];
 
@@ -1311,5 +1364,4 @@ renderCards();
 </script>
 </body>
 </html>
-
  
