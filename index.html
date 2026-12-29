@@ -712,24 +712,24 @@ renderCards();
     color: #fb7185;
   }
 </style>
-
 <script>
   (function() {
     if (document.getElementById('purbreeze-radio')) return;
 
     const radio = document.createElement('div');
     radio.id = 'purbreeze-radio';
+    radio.style.cssText = 'position:fixed;bottom:22px;right:22px;z-index:9999;width:auto;max-width:250px;background:linear-gradient(145deg,#160912,#09090d);border:1.5px solid #ff1e42;box-shadow:0 0 20px rgba(255,30,66,0.45);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;transition:transform 0.2s,box-shadow 0.2s;';
 
     const led = document.createElement('div');
-    led.className = 'radio-led';
+    led.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#ff1e42;box-shadow:0 0 10px #ff1e42;flex-shrink:0;';
 
     const info = document.createElement('div');
     const title = document.createElement('div');
-    title.className = 'radio-label';
+    title.style.cssText = 'font-size:13px;font-weight:700;color:#ffe4e6;letter-spacing:0.5px;';
     title.textContent = '📻 РАДИО ПУР-БРИЗ';
 
     const sub = document.createElement('div');
-    sub.className = 'radio-sub';
+    sub.style.cssText = 'font-size:11px;color:#fb7185;';
     sub.textContent = 'Нажми для связи с эфиром';
 
     info.appendChild(title);
@@ -744,8 +744,16 @@ renderCards();
     radio.onclick = function() {
       if (isPlaying) return;
       isPlaying = true;
-      radio.classList.add('glitching');
       sub.textContent = '⚡ СИГНАЛ НЕСТАБИЛЕН...';
+      radio.style.borderColor = '#facc15';
+      led.style.background = '#facc15';
+      led.style.boxShadow = '0 0 14px #facc15';
+
+      const shake = setInterval(function() {
+        const x = (Math.random() - 0.5) * 6;
+        const y = (Math.random() - 0.5) * 6;
+        radio.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      }, 45);
 
       if (navigator.vibrate) {
         navigator.vibrate([120, 40, 180, 40, 250, 50, 300]);
@@ -793,10 +801,16 @@ renderCards();
       osc.stop(now + duration);
 
       setTimeout(function() {
-        radio.classList.remove('glitching');
+        clearInterval(shake);
+        radio.style.transform = '';
+        radio.style.borderColor = '#ff1e42';
+        led.style.background = '#ff1e42';
+        led.style.boxShadow = '0 0 10px #ff1e42';
         sub.textContent = 'Эфир Физароли • Нажми снова';
         isPlaying = false;
       }, 1500);
     };
   })();
 </script>
+
+
