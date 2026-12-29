@@ -625,244 +625,251 @@ renderCards();
 </body>
 </html>
 <script>
-  (function() {
-    const banner = document.querySelector('.yt-banner');
-    if (banner && !document.querySelector('.heavenly-sigil')) {
-      const sigil = document.createElement('div');
-      sigil.className = 'heavenly-sigil';
-      const ns = "http://w3.org";
-      const svg = document.createElementNS(ns, "svg");
-      svg.setAttribute("viewBox", "0 0 200 200");
-      svg.setAttribute("width", "100%");
-      svg.setAttribute("height", "100%");
+  <script>
+    (function() {
+      const banner = document.querySelector('.yt-banner');
+      if (banner && !document.querySelector('.heavenly-sigil')) {
+        const sigil = document.createElement('div');
+        sigil.style.cssText = 'position:absolute;top:50%;left:50%;width:420px;height:420px;transform:translate(-50%,-50%);pointer-events:none;z-index:0;opacity:0.42;';
+        const ns = "http://www." + "w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 200 200");
+        svg.setAttribute("width", "100%");
+        svg.setAttribute("height", "100%");
 
-      const c1 = document.createElementNS(ns, "circle");
-      c1.setAttribute("cx", "100"); c1.setAttribute("cy", "100"); c1.setAttribute("r", "88");
-      c1.setAttribute("fill", "none"); c1.setAttribute("stroke", "#facc15");
-      c1.setAttribute("stroke-width", "1.5"); c1.setAttribute("stroke-dasharray", "6 4");
+        const c1 = document.createElementNS(ns, "circle");
+        c1.setAttribute("cx", "100"); c1.setAttribute("cy", "100"); c1.setAttribute("r", "88");
+        c1.setAttribute("fill", "none"); c1.setAttribute("stroke", "#facc15");
+        c1.setAttribute("stroke-width", "1.5"); c1.setAttribute("stroke-dasharray", "6 4");
 
-      const c2 = document.createElementNS(ns, "circle");
-      c2.setAttribute("cx", "100"); c2.setAttribute("cy", "100"); c2.setAttribute("r", "68");
-      c2.setAttribute("fill", "none"); c2.setAttribute("stroke", "#c084fc");
-      c2.setAttribute("stroke-width", "1.8");
+        const c2 = document.createElementNS(ns, "circle");
+        c2.setAttribute("cx", "100"); c2.setAttribute("cy", "100"); c2.setAttribute("r", "68");
+        c2.setAttribute("fill", "none"); c2.setAttribute("stroke", "#c084fc");
+        c2.setAttribute("stroke-width", "1.8");
 
-      const star = document.createElementNS(ns, "polygon");
-      star.setAttribute("points", "100,6 108,88 194,100 108,112 100,194 92,112 6,100 92,88");
-      star.setAttribute("fill", "rgba(250, 204, 21, 0.25)");
-      star.setAttribute("stroke", "#fde047"); star.setAttribute("stroke-width", "1.2");
-      
-      banner.insertBefore(sigil, banner.firstChild);
-    }
-  })();
-</script>
-<style>
-  
-<script>
-  (function() {
-    if (document.getElementById('purbreeze-radio')) return;
+        const star = document.createElementNS(ns, "polygon");
+        star.setAttribute("points", "100,6 108,88 194,100 108,112 100,194 92,112 6,100 92,88");
+        star.setAttribute("fill", "rgba(250, 204, 21, 0.25)");
+        star.setAttribute("stroke", "#fde047"); star.setAttribute("stroke-width", "1.2");
 
-    function buildAlarisSvg() {
-      const ns = "http://www." + "w3.org/2000/svg";
-      const svg = document.createElementNS(ns, "svg");
-      svg.setAttribute("viewBox", "0 0 100 100");
+        svg.appendChild(c1);
+        svg.appendChild(c2);
+        svg.appendChild(star);
+        sigil.appendChild(svg);
+        banner.style.overflow = 'hidden';
+        banner.insertBefore(sigil, banner.firstChild);
 
-      const star = document.createElementNS(ns, "polygon");
-      star.setAttribute("points", "50,4 59,36 91,22 72,50 96,70 62,72 68,96 50,74 32,96 38,72 4,70 28,50 9,22 41,36");
-      star.setAttribute("fill", "none");
-      star.setAttribute("stroke", "currentColor");
-      star.setAttribute("stroke-width", "2.5");
-      star.setAttribute("opacity", "0.75");
+        let angle = 0;
+        setInterval(function() {
+          angle = (angle + 0.3) % 360;
+          sigil.style.transform = 'translate(-50%,-50%) rotate(' + angle + 'deg)';
+        }, 40);
+      }
+    })();
 
-      const eye = document.createElementNS(ns, "path");
-      eye.setAttribute("d", "M16 50c11-17 23-24 34-24s23 7 34 24c-11 17-23 24-34 24S27 67 16 50z");
+    (function() {
+      if (document.getElementById('purbreeze-radio')) return;
 
-      const pupilOut = document.createElementNS(ns, "circle");
-      pupilOut.setAttribute("cx", "50");
-      pupilOut.setAttribute("cy", "50");
-      pupilOut.setAttribute("r", "11");
-      pupilOut.setAttribute("fill", "#050508");
+      function buildAlarisSvg() {
+        const ns = "http://www." + "w3.org/2000/svg";
+        const svg = document.createElementNS(ns, "svg");
+        svg.setAttribute("viewBox", "0 0 100 100");
 
-      const pupilIn = document.createElementNS(ns, "circle");
-      pupilIn.setAttribute("cx", "50");
-      pupilIn.setAttribute("cy", "50");
-      pupilIn.setAttribute("r", "5");
+        const star = document.createElementNS(ns, "polygon");
+        star.setAttribute("points", "50,4 59,36 91,22 72,50 96,70 62,72 68,96 50,74 32,96 38,72 4,70 28,50 9,22 41,36");
+        star.setAttribute("fill", "none");
+        star.setAttribute("stroke", "currentColor");
+        star.setAttribute("stroke-width", "2.5");
+        star.setAttribute("opacity", "0.75");
 
-      svg.appendChild(star);
-      svg.appendChild(eye);
-      svg.appendChild(pupilOut);
-      svg.appendChild(pupilIn);
-      return svg.outerHTML;
-    }
+        const eye = document.createElementNS(ns, "path");
+        eye.setAttribute("d", "M16 50c11-17 23-24 34-24s23 7 34 24c-11 17-23 24-34 24S27 67 16 50z");
 
-    const radio = document.createElement('div');
-    radio.id = 'purbreeze-radio';
-    radio.style.cssText = 'position:fixed;bottom:22px;right:22px;z-index:9999;width:auto;max-width:255px;background:linear-gradient(145deg,#160912,#09090d);border:1.5px solid #ff1e42;box-shadow:0 0 20px rgba(255,30,66,0.45);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;transition:transform 0.2s,box-shadow 0.2s;';
+        const pupilOut = document.createElementNS(ns, "circle");
+        pupilOut.setAttribute("cx", "50");
+        pupilOut.setAttribute("cy", "50");
+        pupilOut.setAttribute("r", "11");
+        pupilOut.setAttribute("fill", "#050508");
 
-    const led = document.createElement('div');
-    led.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#ff1e42;box-shadow:0 0 10px #ff1e42;flex-shrink:0;';
+        const pupilIn = document.createElementNS(ns, "circle");
+        pupilIn.setAttribute("cx", "50");
+        pupilIn.setAttribute("cy", "50");
+        pupilIn.setAttribute("r", "5");
 
-    const info = document.createElement('div');
-    const title = document.createElement('div');
-    title.style.cssText = 'font-size:13px;font-weight:700;color:#ffe4e6;letter-spacing:0.5px;';
-    title.textContent = '📻 РАДИО ПУР-БРИЗ';
+        svg.appendChild(star);
+        svg.appendChild(eye);
+        svg.appendChild(pupilOut);
+        svg.appendChild(pupilIn);
+        return svg.outerHTML;
+      }
 
-    const sub = document.createElement('div');
-    sub.style.cssText = 'font-size:11px;color:#fb7185;';
-    sub.textContent = 'Нажми для связи с эфиром';
+      const radio = document.createElement('div');
+      radio.id = 'purbreeze-radio';
+      radio.style.cssText = 'position:fixed;bottom:22px;right:22px;z-index:9999;width:auto;max-width:255px;background:linear-gradient(145deg,#160912,#09090d);border:1.5px solid #ff1e42;box-shadow:0 0 20px rgba(255,30,66,0.45);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;transition:transform 0.2s,box-shadow 0.2s;';
 
-    info.appendChild(title);
-    info.appendChild(sub);
-    radio.appendChild(led);
-    radio.appendChild(info);
-    document.body.appendChild(radio);
+      const led = document.createElement('div');
+      led.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#ff1e42;box-shadow:0 0 10px #ff1e42;flex-shrink:0;';
 
-    let audioCtx = null;
-    let isPlaying = false;
-    let clickCount = 0;
-    let alarisUnlocked = false;
-    const TARGET_CLICKS = 5;
+      const info = document.createElement('div');
+      const title = document.createElement('div');
+      title.style.cssText = 'font-size:13px;font-weight:700;color:#ffe4e6;letter-spacing:0.5px;';
+      title.textContent = '📻 РАДИО ПУР-БРИЗ';
 
-    function unlockAlarisCharacter() {
-      if (alarisUnlocked || typeof characters === 'undefined') return;
-      alarisUnlocked = true;
-      characters.unshift({
-        id: "alaris",
-        name: "Аларис // ???",
-        role: "Бог Сознания • @#&^@))@*_$@*+!)#",
-        category: "villains",
-        accent: "#38bdf8",
-        vibeBg: "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.42), rgba(10,16,36,0.98) 75%)",
-        icon: buildAlarisSvg(),
-        quote: "«@#&^@))@*_$@*+!)#+!)#(($& ... Разум смертных слишком хрупок, чтобы выдержать мой истинный облик ???»",
-        shortDesc: "Тайный Бог пути Сознания. Смертные не видели его лица — попытка заглянуть в его разум оставляет лишь @#&^@))@*_$ и ???.",
-        appearance: "??? // ДАННЫЕ ПОВРЕЖДЕНЫ МЕНТАЛЬНЫМ ВЗЛОМОМ (@#&^@))@*_$@*+!)#+!)#(($&). Истинный облик скрыт от глаз смертных, а попытка вспомнить его внешность вызывает помехи в сознании.",
-        abilities: [
-          "Абсолютная власть над разумом, памятью и восприятием реальности.",
-          "Ментальное искажение: стирает свой облик из памяти любого, кто на него взглянет (???).",
-          "Резонанс пути Сознания, пробуждающийся в эфире Физароли в Пур-Бризе.",
-          "Символ — Всевидящее Око внутри восьмиконечной звезды Небесного Порядка."
-        ],
-        biography: "Один из высших богов пути Сознания, связанный с наследием Аркона и Небесного Порядка. Долгое время оставался в тени и не появлялся перед смертными напрямую, пока перегрузка частот на радиостанции Пур-Бриза не открыла доступ к его засекреченному досье.",
-        relations: "Аркон (первый Бог Сознания), Физароли (носитель пробуждающейся силы пути Сознания), Архитектор (???)."
-      });
-    }
+      const sub = document.createElement('div');
+      sub.style.cssText = 'font-size:11px;color:#fb7185;';
+      sub.textContent = 'Нажми для связи с эфиром';
 
-    function triggerAlarisGlitch() {
-      title.textContent = '👁 АЛАРИС // ???';
-      sub.textContent = '@#&^@))@*_$@*+!)#';
-      radio.style.borderColor = '#38bdf8';
-      radio.style.boxShadow = '0 0 40px #38bdf8';
-      led.style.background = '#38bdf8';
+      info.appendChild(title);
+      info.appendChild(sub);
+      radio.appendChild(led);
+      radio.appendChild(info);
+      document.body.appendChild(radio);
 
-      const glitchStrings = [
-        '@#&^@))@*_$@*+!)#+!)#(($&',
-        '??? // @#&^@))@*_$ // ???',
-        '!@#$%^&*()_+??@#&^@))@*',
-        '??? БОГ СОЗНАНИЯ ??? @#&^'
-      ];
+      let audioCtx = null;
+      let isPlaying = false;
+      let clickCount = 0;
+      let alarisUnlocked = false;
+      const TARGET_CLICKS = 5;
 
-      const titles = document.querySelectorAll('.card-title');
-      const subs = document.querySelectorAll('.card-sub');
-      const descs = document.querySelectorAll('.card-desc');
-      const badges = document.querySelectorAll('.badge');
+      function unlockAlarisCharacter() {
+        if (alarisUnlocked || typeof characters === 'undefined') return;
+        alarisUnlocked = true;
+        characters.unshift({
+          id: "alaris",
+          name: "Аларис // ???",
+          role: "Бог Сознания • @#&^@))@*_$@*+!)#",
+          category: "villains",
+          accent: "#38bdf8",
+          vibeBg: "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.42), rgba(10,16,36,0.98) 75%)",
+          icon: buildAlarisSvg(),
+          quote: "«@#&^@))@*_$@*+!)#+!)#(($& ... Разум смертных слишком хрупок, чтобы выдержать мой истинный облик ???»",
+          shortDesc: "Тайный Бог пути Сознания. Смертные не видели его лица — попытка заглянуть в его разум оставляет лишь @#&^@))@*_$ и ???.",
+          appearance: "??? // ДАННЫЕ ПОВРЕЖДЕНЫ МЕНТАЛЬНЫМ ВЗЛОМОМ (@#&^@))@*_$@*+!)#+!)#(($&). Истинный облик скрыт от глаз смертных, а попытка вспомнить его внешность вызывает помехи в сознании.",
+          abilities: [
+            "Абсолютная власть над разумом, памятью и восприятием реальности.",
+            "Ментальное искажение: стирает свой облик из памяти любого, кто на него взглянет (???).",
+            "Резонанс пути Сознания, пробуждающийся в эфире Физароли в Пур-Бризе.",
+            "Символ — Всевидящее Око внутри восьмиконечной звезды Небесного Порядка."
+          ],
+          biography: "Один из высших богов пути Сознания, связанный с наследием Аркона и Небесного Порядка. Долгое время оставался в тени и не появлялся перед смертными напрямую, пока перегрузка частот на радиостанции Пур-Бриза не открыла доступ к его засекреченному досье.",
+          relations: "Аркон (первый Бог Сознания), Физароли (носитель пробуждающейся силы пути Сознания), Архитектор (???)."
+        });
+      }
 
-      titles.forEach(function(el, idx) {
-        el.textContent = '??? АЛАРИС ???';
-        el.style.color = '#38bdf8';
-        if (subs[idx]) subs[idx].textContent = glitchStrings[idx % glitchStrings.length];
-        if (descs[idx]) descs[idx].textContent = '@#&^@))@*_$@*+!)#+!)#(($& ??? @#&^@))@*_$@*+!)#+!)#(($& ???';
-        if (badges[idx]) badges[idx].textContent = '??? // ???';
-      });
-
-      unlockAlarisCharacter();
-
-      setTimeout(function() {
-        title.textContent = '📻 РАДИО ПУР-БРИЗ';
-        sub.textContent = '👁 Файл Алариса разблокирован!';
+      function triggerAlarisGlitch() {
+        title.textContent = '👁 АЛАРИС // ???';
+        sub.textContent = '@#&^@))@*_$@*+!)#';
         radio.style.borderColor = '#38bdf8';
-        radio.style.boxShadow = '0 0 24px rgba(56,189,248,0.65)';
+        radio.style.boxShadow = '0 0 40px #38bdf8';
         led.style.background = '#38bdf8';
-        if (typeof renderCards === 'function') renderCards();
-      }, 4200);
-    }
 
-    radio.onclick = function() {
-      clickCount++;
-      if (clickCount >= TARGET_CLICKS && !alarisUnlocked) {
-        clickCount = 0;
-        triggerAlarisGlitch();
-      } else if (!alarisUnlocked) {
-        sub.textContent = '⚡ ПОМЕХИ (' + clickCount + '/' + TARGET_CLICKS + ')...';
+        const glitchStrings = [
+          '@#&^@))@*_$@*+!)#+!)#(($&',
+          '??? // @#&^@))@*_$ // ???',
+          '!@#$%^&*()_+??@#&^@))@*',
+          '??? БОГ СОЗНАНИЯ ??? @#&^'
+        ];
+
+        const titles = document.querySelectorAll('.card-title');
+        const subs = document.querySelectorAll('.card-sub');
+        const descs = document.querySelectorAll('.card-desc');
+        const badges = document.querySelectorAll('.badge');
+
+        titles.forEach(function(el, idx) {
+          el.textContent = '??? АЛАРИС ???';
+          el.style.color = '#38bdf8';
+          if (subs[idx]) subs[idx].textContent = glitchStrings[idx % glitchStrings.length];
+          if (descs[idx]) descs[idx].textContent = '@#&^@))@*_$@*+!)#+!)#(($& ??? @#&^@))@*_$@*+!)#+!)#(($& ???';
+          if (badges[idx]) badges[idx].textContent = '??? // ???';
+        });
+
+        unlockAlarisCharacter();
+
+        setTimeout(function() {
+          title.textContent = '📻 РАДИО ПУР-БРИЗ';
+          sub.textContent = '👁 Файл Алариса разблокирован!';
+          radio.style.borderColor = '#38bdf8';
+          radio.style.boxShadow = '0 0 24px rgba(56,189,248,0.65)';
+          led.style.background = '#38bdf8';
+          if (typeof renderCards === 'function') renderCards();
+        }, 4200);
       }
 
-      if (isPlaying) return;
-      isPlaying = true;
-      radio.style.borderColor = '#facc15';
-      led.style.background = '#facc15';
-      led.style.boxShadow = '0 0 14px #facc15';
+      radio.onclick = function() {
+        clickCount++;
+        if (clickCount >= TARGET_CLICKS && !alarisUnlocked) {
+          clickCount = 0;
+          triggerAlarisGlitch();
+        } else if (!alarisUnlocked) {
+          sub.textContent = '⚡ ПОМЕХИ (' + clickCount + '/' + TARGET_CLICKS + ')...';
+        }
 
-      const shake = setInterval(function() {
-        const x = (Math.random() - 0.5) * 6;
-        const y = (Math.random() - 0.5) * 6;
-        radio.style.transform = 'translate(' + x + 'px,' + y + 'px)';
-      }, 45);
+        if (isPlaying) return;
+        isPlaying = true;
+        radio.style.borderColor = '#facc15';
+        led.style.background = '#facc15';
+        led.style.boxShadow = '0 0 14px #facc15';
 
-      if (navigator.vibrate) {
-        navigator.vibrate([120, 40, 180, 40, 250, 50, 300]);
-      }
+        const shake = setInterval(function() {
+          const x = (Math.random() - 0.5) * 6;
+          const y = (Math.random() - 0.5) * 6;
+          radio.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+        }, 45);
 
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) audioCtx = new AudioCtx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (navigator.vibrate) {
+          navigator.vibrate([120, 40, 180, 40, 250, 50, 300]);
+        }
 
-      const now = audioCtx.currentTime;
-      const duration = 1.5;
-      const bufferSize = audioCtx.sampleRate * duration;
-      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
 
-      for (let i = 0; i < bufferSize; i++) {
-        const burst = (Math.floor(i / 2200) % 2 === 0) ? 1 : 0.2;
-        const pop = Math.random() > 0.96 ? (Math.random() * 2 - 1) : 0;
-        const hiss = (Math.random() * 2 - 1) * 0.55 * burst;
-        data[i] = Math.max(-1, Math.min(1, hiss + pop));
-      }
+        const now = audioCtx.currentTime;
+        const duration = 1.5;
+        const bufferSize = audioCtx.sampleRate * duration;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
 
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = buffer;
-      const noiseGain = audioCtx.createGain();
-      noiseGain.gain.setValueAtTime(1.0, now);
-      noiseGain.gain.exponentialRampToValueAtTime(0.05, now + duration);
-      noise.connect(noiseGain);
-      noiseGain.connect(audioCtx.destination);
-      noise.start(now);
+        for (let i = 0; i < bufferSize; i++) {
+          const burst = (Math.floor(i / 2200) % 2 === 0) ? 1 : 0.2;
+          const pop = Math.random() > 0.96 ? (Math.random() * 2 - 1) : 0;
+          const hiss = (Math.random() * 2 - 1) * 0.55 * burst;
+          data[i] = Math.max(-1, Math.min(1, hiss + pop));
+        }
 
-      const osc = audioCtx.createOscillator();
-      const oscGain = audioCtx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(420, now);
-      osc.frequency.setValueAtTime(1280, now + 0.25);
-      osc.frequency.setValueAtTime(310, now + 0.55);
-      osc.frequency.setValueAtTime(1650, now + 0.85);
-      osc.frequency.setValueAtTime(540, now + 1.15);
-      oscGain.gain.setValueAtTime(0.35, now);
-      oscGain.gain.exponentialRampToValueAtTime(0.01, now + duration);
-      osc.connect(oscGain);
-      oscGain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + duration);
-
-      setTimeout(function() {
-        clearInterval(shake);
-        radio.style.transform = '';
-        radio.style.borderColor = alarisUnlocked ? '#38bdf8' : '#ff1e42';
-        led.style.background = alarisUnlocked ? '#38bdf8' : '#ff1e42';
-        led.style.boxShadow = alarisUnlocked ? '0 0 12px #38bdf8' : '0 0 10px #ff1e42';
-        if (alarisUnlocked) sub.textContent = '👁 Файл Алариса открыт';
-        isPlaying = false;
-      }, 1500);
-    };
-  })();
- </script>
- </body>
- </html>
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        const noiseGain = audioCtx.createGain();
+        noiseGain.gain.setValueAtTime(1.0, now);
+        noiseGain.gain.exponentialRampToValueAtTime(0.05, now + duration);
+noise.connect(noiseGain);
+noiseGain.connect(audioCtx.destination);
+noise.start(now);
+const osc = audioCtx.createOscillator();
+const oscGain = audioCtx.createGain();
+osc.type = 'sawtooth';
+osc.frequency.setValueAtTime(420, now);
+osc.frequency.setValueAtTime(1280, now + 0.25);
+osc.frequency.setValueAtTime(310, now + 0.55);
+osc.frequency.setValueAtTime(1650, now + 0.85);
+osc.frequency.setValueAtTime(540, now + 1.15);
+oscGain.gain.setValueAtTime(0.35, now);
+oscGain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+osc.connect(oscGain);
+oscGain.connect(audioCtx.destination);
+osc.start(now);
+osc.stop(now + duration);
+setTimeout(function() {
+clearInterval(shake);
+radio.style.transform = '';
+radio.style.borderColor = alarisUnlocked ? '#38bdf8' : '#ff1e42';
+led.style.background = alarisUnlocked ? '#38bdf8' : '#ff1e42';
+led.style.boxShadow = alarisUnlocked ? '0 0 12px #38bdf8' : '0 0 10px #ff1e42';
+if (alarisUnlocked) sub.textContent = '👁 Файл Алариса открыт';
+isPlaying = false;
+}, 1500);
+};
+})();
+</script>
+</body>
+</html>
