@@ -1516,82 +1516,21 @@ sections.insertBefore(wBox, sections.children.item(1));
 </html>
 <script>
   (function() {
+    var old = document.getElementById('astro-art-right');
+    if (old) old.remove();
+
     var banner = document.querySelector('.yt-banner');
-    if (!banner || document.getElementById('astro-art-right')) return;
+    if (!banner) return;
     banner.style.position = 'relative';
 
-    var wrap = document.createElement('div');
-    wrap.id = 'astro-art-right';
-    wrap.style.cssText = 'position:absolute;right:2%;bottom:0;width:270px;height:330px;pointer-events:none;z-index:1;opacity:0.88;filter:drop-shadow(0 0 22px rgba(250,204,21,0.35));';
+    var img = document.createElement('img');
+    img.id = 'astro-art-right';
+    img.src = 'astro.png';
+    img.alt = 'Астро';
+    img.style.cssText = 'position:absolute;right:2%;bottom:0;height:310px;width:auto;pointer-events:none;z-index:1;opacity:0.85;border-radius:16px;-webkit-mask-image:linear-gradient(to top, transparent 0%, black 18%, black 85%, transparent 100%);mask-image:linear-gradient(to top, transparent 0%, black 18%, black 85%, transparent 100%);';
+    if (window.innerWidth < 850) img.style.display = 'none';
 
-    var ns = "http://www." + "w3.org/2000/svg";
-    var svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", "0 0 260 320");
-    svg.setAttribute("width", "100%");
-    svg.setAttribute("height", "100%");
-
-    function add(tag, attrs) {
-      var el = document.createElementNS(ns, tag);
-      for (var k in attrs) el.setAttribute(k, attrs[k]);
-      svg.appendChild(el);
-      return el;
-    }
-
-    // 1. Звёздный нимб за спиной
-    add('circle', { cx: '130', cy: '95', r: '62', fill: 'none', stroke: 'rgba(250,204,21,0.28)', 'stroke-width': '1.5', 'stroke-dasharray': '5 5' });
-    add('circle', { cx: '130', cy: '95', r: '48', fill: 'rgba(250,204,21,0.06)', stroke: 'rgba(56,189,248,0.25)', 'stroke-width': '1' });
-
-    // 2. Четыре крыла из головы (2 верхних, 2 нижних)
-    add('path', { d: 'M105 78 C72 45, 42 52, 34 74 C56 72, 82 78, 102 88 Z', fill: 'rgba(254,240,138,0.22)', stroke: '#facc15', 'stroke-width': '1.6' });
-    add('path', { d: 'M155 78 C188 45, 218 52, 226 74 C204 72, 178 78, 158 88 Z', fill: 'rgba(254,240,138,0.22)', stroke: '#facc15', 'stroke-width': '1.6' });
-    add('path', { d: 'M103 92 C70 84, 48 96, 44 114 C64 108, 84 104, 104 102 Z', fill: 'rgba(250,204,21,0.18)', stroke: '#fde047', 'stroke-width': '1.4' });
-    add('path', { d: 'M157 92 C190 84, 212 96, 216 114 C196 108, 176 104, 156 102 Z', fill: 'rgba(250,204,21,0.18)', stroke: '#fde047', 'stroke-width': '1.4' });
-
-    // 3. Длинный плащ и высокий воротник
-    add('path', { d: 'M62 320 L78 148 L104 134 L130 156 L156 134 L182 148 L198 320 Z', fill: '#0b0a16', stroke: '#facc15', 'stroke-width': '2' });
-    // Высокий воротник
-    add('path', { d: 'M98 136 L88 112 L114 128 Z M162 136 L172 112 L146 128 Z', fill: '#151226', stroke: '#facc15', 'stroke-width': '1.6' });
-    // Созвездия на плаще
-    add('path', { d: 'M95 190 L115 215 L105 248 M165 185 L145 210 L158 242', fill: 'none', stroke: 'rgba(250,204,21,0.45)', 'stroke-width': '1.2', 'stroke-dasharray': '3 3' });
-    add('circle', { cx: '95', cy: '190', r: '2.5', fill: '#fef08a' });
-    add('circle', { cx: '115', cy: '215', r: '2.5', fill: '#fef08a' });
-    add('circle', { cx: '165', cy: '185', r: '2.5', fill: '#fef08a' });
-    add('circle', { cx: '145', cy: '210', r: '2.5', fill: '#fef08a' });
-
-    // 4. Шея и лицо
-    add('rect', { x: '121', y: '115', width: '18', height: '24', rx: '6', fill: '#161424', stroke: '#facc15', 'stroke-width': '1.4' });
-    add('path', { d: 'M107 82 C107 66, 153 66, 153 82 C153 104, 143 119, 130 121 C117 119, 107 104, 107 82 Z', fill: '#181629', stroke: '#fde047', 'stroke-width': '1.8' });
-
-    // Пряди волос из-под шляпы
-    add('path', { d: 'M107 78 L99 104 L108 96 Z M153 78 L161 104 L152 96 Z', fill: '#fef08a', opacity: '0.75' });
-
-    // Пустые чёрные глаза Звёздного Лорда
-    add('ellipse', { cx: '120', cy: '92', rx: '4.5', ry: '6', fill: '#020205', stroke: 'rgba(250,204,21,0.5)', 'stroke-width': '0.8' });
-    add('ellipse', { cx: '140', cy: '92', rx: '4.5', ry: '6', fill: '#020205', stroke: 'rgba(250,204,21,0.5)', 'stroke-width': '0.8' });
-
-    // 5. Широкополая шляпа Звёздного Лорда
-    add('ellipse', { cx: '130', cy: '72', rx: '56', ry: '11', fill: '#0d0b1a', stroke: '#facc15', 'stroke-width': '2' });
-    add('path', { d: 'M98 71 L106 36 Q130 28 154 36 L162 71 Z', fill: '#0d0b1a', stroke: '#facc15', 'stroke-width': '2' });
-    // Золотая лента на шляпе
-    add('path', { d: 'M100 62 Q130 68 160 62', fill: 'none', stroke: '#fde047', 'stroke-width': '3' });
-
-    // 6. Руки с ледяными шипами
-    // Левая рука
-    add('path', { d: 'M78 155 L52 205 L72 222 L92 182', fill: '#0b0a16', stroke: '#facc15', 'stroke-width': '1.8' });
-    // Ледяные шипы на левой руке
-    add('polygon', { points: '52,205 34,192 48,214 30,218 52,222 44,238 66,222', fill: 'rgba(56,189,248,0.45)', stroke: '#7dd3fc', 'stroke-width': '1.4' });
-
-    // Правая рука
-    add('path', { d: 'M182 155 L208 205 L188 222 L168 182', fill: '#0b0a16', stroke: '#facc15', 'stroke-width': '1.8' });
-    // Ледяные шипы на правой руке
-    add('polygon', { points: '208,205 226,192 212,214 230,218 208,222 216,238 194,222', fill: 'rgba(56,189,248,0.45)', stroke: '#7dd3fc', 'stroke-width': '1.4' });
-
-    // Парящие звёзды и сфера души над ладонями
-    add('circle', { cx: '205', cy: '168', r: '8', fill: 'rgba(56,189,248,0.28)', stroke: '#38bdf8', 'stroke-width': '1.5' });
-    add('path', { d: 'M48 152 L51 161 L60 164 L51 167 L48 176 L45 167 L36 164 L45 161 Z', fill: '#fef08a' });
-
-    wrap.appendChild(svg);
-    banner.appendChild(wrap);
+    banner.appendChild(img);
   })();
 </script>
 </body>
