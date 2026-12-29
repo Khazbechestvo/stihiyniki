@@ -1513,19 +1513,19 @@ sections.insertBefore(wBox, sections.children.item(1));
 })();
 </script>
 
-  <script>
+<script>
   (function() {
     var old = document.getElementById('astro-art-right');
     if (old) old.remove();
 
     var wrap = document.createElement('div');
     wrap.id = 'astro-art-right';
-    wrap.style.cssText = 'position:absolute;right:0;top:110px;width:390px;max-width:44vw;height:1760px;pointer-events:none;z-index:-1;opacity:0.93;';
+    wrap.style.cssText = 'position:absolute;right:0;top:110px;width:410px;max-width:45vw;height:2120px;pointer-events:none;z-index:-1;opacity:0.95;';
     if (window.innerWidth < 820) wrap.style.display = 'none';
 
     var ns = "http://www." + "w3.org/2000/svg";
     var svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", "0 0 400 1800");
+    svg.setAttribute("viewBox", "0 0 420 2120");
     svg.setAttribute("width", "100%");
     svg.setAttribute("height", "100%");
 
@@ -1544,100 +1544,135 @@ sections.insertBefore(wBox, sections.children.item(1));
     }
 
     // Палитра Светлого Астро
-    makeGrad('L_cloakM', [['0%', '#3b82f6'], ['45%', '#1d4ed8'], ['100%', '#091128']]);
-    makeGrad('L_cloakS', [['0%', '#172554'], ['100%', '#050914']]);
-    makeGrad('L_hatM', [['0%', '#60a5fa'], ['50%', '#2563eb'], ['100%', '#0f172a']]);
-    makeGrad('L_tunM', [['0%', '#ffffff'], ['65%', '#cbd5e1'], ['100%', '#64748b']], '100%', '0%');
+    makeGrad('L_cloakM', [['0%', '#3b82f6'], ['42%', '#1d4ed8'], ['82%', '#1e3a8a'], ['100%', '#091128']]);
+    makeGrad('L_cloakS', [['0%', '#172554'], ['100%', '#040812']]);
+    makeGrad('L_hatM', [['0%', '#60a5fa'], ['48%', '#2563eb'], ['100%', '#0f172a']]);
+    makeGrad('L_tunM', [['0%', '#ffffff'], ['60%', '#cbd5e1'], ['100%', '#64748b']], '100%', '0%');
     makeGrad('L_hairB', [['0%', '#faedcd'], ['55%', '#d5bdaf'], ['100%', '#8d6e63']]);
     makeGrad('L_skinG', [['0%', '#ffedd8'], ['70%', '#f3d5b5'], ['100%', '#d4a373']]);
 
-    // Палитра Тёмного Зеркального Астро (Бездна)
-    makeGrad('D_cloakM', [['0%', '#7e22ce'], ['45%', '#3b0764'], ['100%', '#050208']]);
-    makeGrad('D_cloakS', [['0%', '#1e0536'], ['100%', '#030105']]);
-    makeGrad('D_hatM', [['0%', '#9333ea'], ['50%', '#4c1d95'], ['100%', '#090312']]);
-    makeGrad('D_tunM', [['0%', '#27272a'], ['65%', '#18181b'], ['100%', '#09090b']], '100%', '0%');
-    makeGrad('D_hairB', [['0%', '#52525b'], ['55%', '#27272a'], ['100%', '#09090b']]);
-    makeGrad('D_skinG', [['0%', '#a1a1aa'], ['70%', '#71717a'], ['100%', '#3f3f46']]);
+    // Палитра Тёмного Бесчувственного Клона
+    makeGrad('D_cloakM', [['0%', '#4c1d95'], ['45%', '#1e1b4b'], ['100%', '#030206']]);
+    makeGrad('D_cloakS', [['0%', '#130724'], ['100%', '#020104']]);
+    makeGrad('D_hatM', [['0%', '#581c87'], ['50%', '#2e1065'], ['100%', '#05020a']]);
+    makeGrad('D_tunM', [['0%', '#18181b'], ['65%', '#09090b'], ['100%', '#030305']], '100%', '0%');
+    makeGrad('D_hairB', [['0%', '#3f3f46'], ['55%', '#18181b'], ['100%', '#09090b']]);
+    makeGrad('D_skinG', [['0%', '#71717a'], ['70%', '#52525b'], ['100%', '#27272a']]);
 
     function buildAstroFigure(parent, isDark) {
       var p = isDark ? 'D_' : 'L_';
-      var strokeMain = isDark ? '#c084fc' : '#60a5fa';
-      var strokeSub = isDark ? '#a855f7' : '#38bdf8';
-      var goldCol = isDark ? '#f43f5e' : '#facc15';
-      var goldLight = isDark ? '#fda4af' : '#fef08a';
-      var eyeGlow = isDark ? '#f43f5e' : '#7dd3fc';
+      var strokeMain = isDark ? '#7e22ce' : '#60a5fa';
+      var strokeSub = isDark ? '#6b21a8' : '#38bdf8';
+      var goldCol = isDark ? '#9f1239' : '#facc15';
+      var goldLight = isDark ? '#e11d48' : '#fef08a';
 
-      // Магические потоки на фоне
-      add(parent, 'circle', { cx: '235', cy: '195', r: '135', fill: 'none', stroke: isDark ? 'rgba(168,85,247,0.22)' : 'rgba(96,165,250,0.2)', 'stroke-width': '1.2', 'stroke-dasharray': '6 6' });
-      add(parent, 'path', { d: 'M400 130 C260 185, 130 125, 35 235 C125 165, 250 225, 400 185 Z', fill: isDark ? 'rgba(147,51,234,0.2)' : 'rgba(59,130,246,0.18)' });
+      // Магический круг и потоки на фоне
+      add(parent, 'circle', { cx: '245', cy: '195', r: '140', fill: 'none', stroke: isDark ? 'rgba(126,34,206,0.18)' : 'rgba(96,165,250,0.2)', 'stroke-width': '1.2', 'stroke-dasharray': '6 6' });
+      add(parent, 'path', { d: 'M420 130 C275 185, 135 125, 35 235 C130 165, 260 225, 420 185 Z', fill: isDark ? 'rgba(88,28,135,0.16)' : 'rgba(59,130,246,0.18)' });
 
-      // Задний шлейф плаща
-      add(parent, 'path', { d: 'M265 295 C340 400, 390 620, 400 895 L165 895 C185 680, 210 470, 232 305 Z', fill: 'url(#' + p + 'cloakS)', stroke: isDark ? '#581c87' : '#1e3a8a', 'stroke-width': '2' });
+      // Широкий задний шлейф плаща
+      add(parent, 'path', { d: 'M275 292 C355 435, 405 720, 420 1055 L155 1055 C175 790, 200 520, 225 302 Z', fill: 'url(#' + p + 'cloakS)', stroke: isDark ? '#3b0764' : '#1e3a8a', 'stroke-width': '2' });
 
-      // Туника и пояс (до линии y=895, где фигуры встречаются нога к ноге)
-      add(parent, 'path', { d: 'M188 310 L152 895 L328 895 L302 310 Z', fill: 'url(#' + p + 'tunM)' });
-      add(parent, 'path', { d: 'M200 310 L180 895 L212 895 L226 310 Z', fill: isDark ? '#090312' : '#0b132b', stroke: goldCol, 'stroke-width': '1.2' });
-      add(parent, 'path', { d: 'M245 520 C238 640, 232 760, 228 885 M274 525 C272 650, 268 770, 265 890', fill: 'none', stroke: isDark ? '#3f3f46' : '#94a3b8', 'stroke-width': '1.8', opacity: '0.7' });
-      add(parent, 'path', { d: 'M172 495 Q235 518 312 498 L317 538 Q235 558 168 536 Z', fill: isDark ? '#07020d' : '#090e1d', stroke: strokeMain, 'stroke-width': '1.4' });
-      add(parent, 'path', { d: 'M170 516 Q235 536 314 518', fill: 'none', stroke: goldCol, 'stroke-width': '1.2', 'stroke-dasharray': '8 5' });
+      // Широкая грудная клетка, туника и пояс
+      add(parent, 'path', { d: 'M172 308 L152 1055 L344 1055 L322 308 Z', fill: 'url(#' + p + 'tunM)' });
+      add(parent, 'path', { d: 'M198 308 L180 1055 L212 1055 L224 308 Z', fill: isDark ? '#050208' : '#0b132b', stroke: goldCol, 'stroke-width': '1.3' });
+      // Складки на тунике
+      add(parent, 'path', { d: 'M248 555 C242 710, 236 870, 232 1045 M278 560 C275 720, 270 880, 268 1050 M306 565 C304 720, 300 880, 298 1050', fill: 'none', stroke: isDark ? '#27272a' : '#94a3b8', 'stroke-width': '1.8', opacity: '0.7' });
+      // Пояс с золотой пряжкой и узором
+      add(parent, 'path', { d: 'M164 522 Q242 546 332 526 L337 568 Q242 588 160 564 Z', fill: isDark ? '#040208' : '#090e1d', stroke: strokeMain, 'stroke-width': '1.5' });
+      add(parent, 'path', { d: 'M162 544 Q242 566 334 546', fill: 'none', stroke: goldCol, 'stroke-width': '1.3', 'stroke-dasharray': '8 5' });
+      add(parent, 'rect', { x: '188', y: '532', width: '20', height: '24', rx: '3', fill: 'none', stroke: goldCol, 'stroke-width': '1.8' });
 
-      // Опущенная левая рука
-      add(parent, 'path', { d: 'M182 325 C158 385, 144 455, 148 535 L172 536 C172 465, 184 402, 202 342 Z', fill: isDark ? '#090312' : '#0b132b', stroke: strokeSub, 'stroke-width': '1.6' });
-      add(parent, 'path', { d: 'M146 520 L174 522 L173 538 L147 536 Z', fill: isDark ? '#3b0764' : '#1e3a8a', stroke: goldCol, 'stroke-width': '1.3' });
-      add(parent, 'circle', { cx: '153', cy: '529', r: '2.5', fill: goldCol });
-      add(parent, 'path', { d: 'M149 537 L144 562 C143 568, 148 571, 151 566 L154 554 L153 574 C153 579, 158 580, 159 574 L161 555 L162 572 C162 577, 167 577, 167 571 L168 553 L170 566 C171 570, 175 569, 175 564 L172 538 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#52525b' : '#b08968', 'stroke-width': '1.2', 'stroke-linejoin': 'round' });
+      // НОРМАЛЬНЫЕ ШИРОКИЕ МУЖСКИЕ ПЛЕЧИ И РУКИ
+      // Дальнее правое плечо и рука (слегка отведена назад)
+      add(parent, 'path', { d: 'M308 308 C345 318, 368 360, 376 465 L352 468 C344 385, 326 346, 298 332 Z', fill: isDark ? '#050208' : '#0b132b', stroke: strokeSub, 'stroke-width': '1.6' });
 
-      // Шея и воротник
-      add(parent, 'path', { d: 'M216 246 L258 254 L264 316 L208 310 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#52525b' : '#b08968', 'stroke-width': '1.4' });
-      add(parent, 'path', { d: 'M200 276 L272 284 L278 326 L195 318 Z', fill: isDark ? '#090312' : '#0f172a', stroke: strokeMain, 'stroke-width': '1.8' });
-      add(parent, 'path', { d: 'M202 284 L270 291', fill: 'none', stroke: goldCol, 'stroke-width': '1.2' });
+      // Ближнее левое широкое плечо (дельтовидный изгиб) и опущенная рука вдоль корпуса
+      add(parent, 'path', {
+        d: 'M186 306 C142 312, 118 342, 114 398 C110 462, 116 530, 124 602 L152 602 C148 532, 146 468, 152 406 C156 372, 172 348, 196 338 Z',
+        fill: isDark ? '#050208' : '#0b132b', stroke: strokeSub, 'stroke-width': '1.8'
+      });
+      // Складка на сгибе локтя
+      add(parent, 'path', { d: 'M122 458 Q136 464 148 456', fill: 'none', stroke: strokeMain, 'stroke-width': '1.4', opacity: '0.7' });
+      // Манжет рукава с золотой вышивкой
+      add(parent, 'path', { d: 'M122 584 L154 586 L153 604 L123 602 Z', fill: isDark ? '#2e1065' : '#1e3a8a', stroke: goldCol, 'stroke-width': '1.4' });
+      add(parent, 'circle', { cx: '131', cy: '594', r: '2.8', fill: goldCol });
+      // Детализированная кисть руки и пальцы
+      add(parent, 'path', {
+        d: 'M125 603 L120 632 C119 638, 124 641, 127 636 L131 622 L130 645 C130 650, 135 651, 136 645 L139 623 L140 643 C140 648, 145 648, 145 642 L147 621 L149 636 C150 640, 154 639, 154 634 L151 604 Z',
+        fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.2', 'stroke-linejoin': 'round'
+      });
+
+      // Мощная шея, ключицы и высокий воротник
+      add(parent, 'path', { d: 'M218 244 L264 252 L272 314 L210 308 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.4' });
+      add(parent, 'path', { d: 'M216 246 Q241 266 264 254 L266 272 Q241 282 214 268 Z', fill: isDark ? 'rgba(0,0,0,0.45)' : 'rgba(156,102,68,0.32)' });
+      add(parent, 'path', { d: 'M196 274 L282 282 L288 324 L190 316 Z', fill: isDark ? '#050208' : '#0f172a', stroke: strokeMain, 'stroke-width': '1.8' });
+      add(parent, 'path', { d: 'M198 282 L280 289', fill: 'none', stroke: goldCol, 'stroke-width': '1.3' });
 
       // Лицо в профиль / три четверти влево
-      add(parent, 'path', { d: 'M198 175 C198 144, 270 144, 272 182 C274 216, 262 246, 232 256 C210 258, 194 238, 190 220 L184 212 L192 202 C193 191, 198 182, 198 175 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#52525b' : '#b08968', 'stroke-width': '1.5' });
-      add(parent, 'path', { d: 'M198 191 Q207 185 218 190', fill: 'none', stroke: isDark ? '#18181b' : '#6f4e37', 'stroke-width': '2.2', 'stroke-linecap': 'round' });
-      add(parent, 'ellipse', { cx: '207', cy: '202', rx: '4.8', ry: '6.5', fill: '#030305' });
-      add(parent, 'circle', { cx: '205.5', cy: '199.5', r: '1.8', fill: eyeGlow });
-      add(parent, 'path', { d: 'M198 231 Q207 235 215 231', fill: 'none', stroke: isDark ? '#3f3f46' : '#9c6644', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
+      add(parent, 'path', { d: 'M202 175 C202 144, 272 144, 274 182 C276 216, 264 246, 234 256 C213 258, 198 238, 194 220 L188 212 L196 202 C197 191, 202 182, 202 175 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.5' });
+      // Ухо
+      add(parent, 'path', { d: 'M260 200 C270 198, 272 220, 260 222', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.4' });
 
-      // Взъерошенные волосы
-      add(parent, 'path', { d: 'M190 170 L168 186 L187 193 L172 212 L194 207 L202 186 L216 198 L225 180 L239 200 L246 182 L256 214 L249 236 L270 226 L268 244 L290 232 L278 208 L294 198 L276 178 L288 162 L264 156 Z', fill: 'url(#' + p + 'hairB)', stroke: isDark ? '#18181b' : '#8d6e63', 'stroke-width': '1.5', 'stroke-linejoin': 'round' });
+      if (isDark) {
+        // Бесчувственный клон: прямая холодная бровь, пустой чёрный провал глаза, ровная линия губ
+        add(parent, 'line', { x1: '201', y1: '190', x2: '221', y2: '192', stroke: '#09090b', 'stroke-width': '2.2', 'stroke-linecap': 'round' });
+        add(parent, 'ellipse', { cx: '211', cy: '202', rx: '4.6', ry: '6.2', fill: '#000000' });
+        add(parent, 'line', { x1: '202', y1: '232', x2: '217', y2: '232', stroke: '#18181b', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
+      } else {
+        // Светлый Астро: живой взгляд с бликами, ресницы и спокойная улыбка
+        add(parent, 'path', { d: 'M202 191 Q211 185 222 190', fill: 'none', stroke: '#6f4e37', 'stroke-width': '2.2', 'stroke-linecap': 'round' });
+        add(parent, 'path', { d: 'M203 198 Q212 194 220 198', fill: 'none', stroke: '#09090f', 'stroke-width': '2', 'stroke-linecap': 'round' });
+        add(parent, 'ellipse', { cx: '211', cy: '202', rx: '4.8', ry: '6.5', fill: '#05070f' });
+        add(parent, 'circle', { cx: '209.5', cy: '199.5', r: '1.8', fill: '#7dd3fc' });
+        add(parent, 'circle', { cx: '213', cy: '204.5', r: '1', fill: '#38bdf8' });
+        add(parent, 'path', { d: 'M202 231 Q211 235 219 231', fill: 'none', stroke: '#9c6644', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
+      }
 
-      // ДЛИННЫЙ СВИСАЮЩИЙ КОЛПАК С ПОМПОНЧИКОМ НА КОНЦЕ
+      // Взъерошенные многослойные волосы со световыми бликами
+      add(parent, 'path', { d: 'M194 170 L173 186 L191 193 L177 212 L198 207 L206 186 L219 198 L228 180 L241 200 L248 182 L258 214 L251 236 L271 226 L269 244 L290 232 L278 208 L294 198 L276 178 L288 162 L265 156 Z', fill: 'url(#' + p + 'hairB)', stroke: isDark ? '#09090b' : '#8d6e63', 'stroke-width': '1.5', 'stroke-linejoin': 'round' });
+      if (!isDark) {
+        add(parent, 'path', { d: 'M200 176 L212 186 M228 174 L238 188 M256 174 L268 196', fill: 'none', stroke: '#fff8eb', 'stroke-width': '1.8', 'stroke-linecap': 'round', opacity: '0.75' });
+      }
+
+      // Длинный свисающий колпак с прострочкой и пушистым помпончиком
       add(parent, 'path', {
-        d: 'M182 170 C198 95, 245 30, 315 22 C355 18, 378 52, 365 98 C355 68, 330 56, 295 72 C278 108, 282 142, 288 176 Q234 158 182 170 Z',
+        d: 'M186 170 C202 95, 246 30, 314 22 C354 18, 376 52, 364 98 C354 68, 330 56, 296 72 C280 108, 284 142, 290 176 Q238 158 186 170 Z',
         fill: 'url(#' + p + 'hatM)', stroke: strokeMain, 'stroke-width': '2.2', 'stroke-linejoin': 'round'
       });
-      // Отворот колпака и заклёпка
-      add(parent, 'path', { d: 'M188 168 Q228 118 278 174 Q232 158 188 168 Z', fill: isDark ? '#6b21a8' : '#3b82f6', stroke: isDark ? '#e9d5ff' : '#bfdbfe', 'stroke-width': '1.6' });
-      add(parent, 'circle', { cx: '226', cy: '144', r: '4.2', fill: goldCol, stroke: goldLight, 'stroke-width': '1.2' });
-      // Пушистый помпончик на свисающем кончике колпака
-      add(parent, 'circle', { cx: '364', cy: '104', r: '12', fill: goldCol, stroke: goldLight, 'stroke-width': '1.6' });
-      add(parent, 'circle', { cx: '360', cy: '100', r: '4', fill: goldLight, opacity: '0.8' });
-
-      // Накидка-плащ с золотыми пуговицами и брошью-кисточкой
-      add(parent, 'path', { d: 'M196 306 C142 332, 98 425, 82 615 C135 592, 178 562, 214 512 L230 342 Z', fill: 'url(#' + p + 'cloakM)', stroke: strokeMain, 'stroke-width': '2' });
-      add(parent, 'path', { d: 'M264 308 C324 338, 368 455, 384 710 C324 682, 278 625, 246 535 L232 342 Z', fill: 'url(#' + p + 'cloakM)', stroke: strokeMain, 'stroke-width': '2' });
-      add(parent, 'path', { d: 'M152 362 C130 442, 118 515, 114 585 M302 375 C325 468, 342 565, 348 665', fill: 'none', stroke: isDark ? '#d8b4fe' : '#93c5fd', 'stroke-width': '1.8', opacity: '0.55' });
-      add(parent, 'circle', { cx: '176', cy: '362', r: '5', fill: goldCol });
-      add(parent, 'circle', { cx: '170', cy: '384', r: '5', fill: goldCol });
-      add(parent, 'circle', { cx: '214', cy: '356', r: '10', fill: goldCol, stroke: goldLight, 'stroke-width': '1.8' });
-      add(parent, 'path', { d: 'M214 366 L201 416 L227 416 Z', fill: goldCol, stroke: goldLight, 'stroke-width': '1.2' });
-    }
-
-    // 1. Верхний Светлый Астро
-    var lightGroup = add(svg, 'g', {});
-    buildAstroFigure(lightGroup, false);
-
-    // 2. Граница отражения «нога к ноге» (световой разлом между мирами)
-    add(svg, 'line', { x1: '120', y1: '898', x2: '400', y2: '898', stroke: '#38bdf8', 'stroke-width': '2', 'stroke-dasharray': '10 6', opacity: '0.65' });
-
-    // 3. Нижний Тёмный Астро (перевёрнут зеркально нога к ноге!)
-    var darkGroup = add(svg, 'g', { transform: 'translate(0, 1796) scale(1, -1)', opacity: '0.88' });
-    buildAstroFigure(darkGroup, true);
-
-    wrap.appendChild(svg);
-    document.body.appendChild(wrap);
-  })();
+      add(parent, 'path', { d: 'M215 110 C245 65, 285 42, 335 44', fill: 'none', stroke: strokeMain, 'stroke-width': '1.2', 'stroke-dasharray': '5 5', opacity: '0.6' });
+      add(parent, 'path', { d: 'M192 168 Q230 118 280 174 Q236 158 192 168 Z', fill: isDark ? '#3b0764' : '#3b82f6', stroke: isDark ? '#9333ea' : '#bfdbfe', 'stroke-width': '1.6' });
+      add(parent, 'circle', { cx: '228', cy: '144', r: '4.5', fill: goldCol, stroke: goldLight, 'stroke-width': '1.2' });
+      // Пушистый помпончик на кончике колпака
+      add(parent, 'circle', { cx: '363', cy: '104', r: '13', fill: goldCol, stroke: goldLight, 'stroke-width': '1.6' });
+      add(parent, 'circle', { cx: '359', cy: '99', r: '4.5', fill: goldLight, opacity: '0.85' });
+// Широкая плечевая накидка-плащ с эполетами, складками и золотой кисточкой
+// Левая передняя пола плаща (огибает широкое плечо)
+add(parent, 'path', { d: 'M194 304 C132 314, 96 365, 84 685 C136 658, 178 622, 212 562 L228 342 Z', fill: 'url(#' + p + 'cloakM)', stroke: strokeMain, 'stroke-width': '2' });
+// Правая (дальняя) пола плаща (огибает правое плечо)
+add(parent, 'path', { d: 'M278 306 C338 318, 376 385, 392 790 C334 758, 288 692, 254 585 L234 342 Z', fill: 'url(#' + p + 'cloakM)', stroke: strokeMain, 'stroke-width': '2' });
+// Глубокие складки ткани
+add(parent, 'path', { d: 'M146 365 C124 468, 112 562, 108 650 M174 388 C158 475, 148 555, 144 620 M316 378 C338 492, 354 610, 360 735', fill: 'none', stroke: isDark ? '#7e22ce' : '#93c5fd', 'stroke-width': '1.8', opacity: '0.55' });
+// Золотой кант по подолу плаща
+add(parent, 'path', { d: 'M98 668 C144 644, 180 612, 208 558', fill: 'none', stroke: goldCol, 'stroke-width': '1.6', 'stroke-dasharray': '6 6', opacity: '0.85' });
+// Наплечные пуговицы-эполеты, витой шнур и золотая брошь-кисточка на груди
+add(parent, 'circle', { cx: '154', cy: '342', r: '5.5', fill: goldCol, stroke: goldLight, 'stroke-width': '1.1' });
+add(parent, 'circle', { cx: '148', cy: '366', r: '5.5', fill: goldCol, stroke: goldLight, 'stroke-width': '1.1' });
+add(parent, 'path', { d: 'M154 342 Q184 358 214 356 M148 366 Q182 376 214 356', fill: 'none', stroke: goldCol, 'stroke-width': '1.6' });
+add(parent, 'circle', { cx: '214', cy: '356', r: '10.5', fill: goldCol, stroke: goldLight, 'stroke-width': '1.8' });
+add(parent, 'path', { d: 'M214 366 L201 424 L227 424 Z', fill: goldCol, stroke: goldLight, 'stroke-width': '1.2' });
+}
+// 1. Верхний Светлый Астро
+var lightGroup = add(svg, 'g', {});
+buildAstroFigure(lightGroup, false);
+// 2. Граница отражения «нога к ноге»
+add(svg, 'line', { x1: '100', y1: '1058', x2: '420', y2: '1058', stroke: '#38bdf8', 'stroke-width': '2', 'stroke-dasharray': '10 6', opacity: '0.6' });
+// 3. Нижний Бесчувственный Клон (зеркально нога к ноге)
+var darkGroup = add(svg, 'g', { transform: 'translate(0, 2116) scale(1, -1)', opacity: '0.88' });
+buildAstroFigure(darkGroup, true);
+wrap.appendChild(svg);
+document.body.appendChild(wrap);
+})();
 </script>
 </body>
 </html>    
