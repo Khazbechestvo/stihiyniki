@@ -816,7 +816,38 @@ renderCards();
   (function() {
     if (document.getElementById('purbreeze-radio')) return;
 
-    const alarisEyeSvg = '<svg viewBox="0 0 100 100"><polygon points="50,4 59,36 91,22 72,50 96,70 62,72 68,96 50,74 32,96 38,72 4,70 28,50 9,22 41,36" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.7"/><path d="M16 50c11-17 23-24 34-24s23 7 34 24c-11 17-23 24-34 24S27 67 16 50z"/><circle cx="50" cy="50" r="11" fill="#050508"/><circle cx="50" cy="50" r="5"/></svg>';
+    function buildAlarisSvg() {
+      const ns = "http://w3.org";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 100 100");
+
+      const star = document.createElementNS(ns, "polygon");
+      star.setAttribute("points", "50,4 59,36 91,22 72,50 96,70 62,72 68,96 50,74 32,96 38,72 4,70 28,50 9,22 41,36");
+      star.setAttribute("fill", "none");
+      star.setAttribute("stroke", "currentColor");
+      star.setAttribute("stroke-width", "2.5");
+      star.setAttribute("opacity", "0.75");
+
+      const eye = document.createElementNS(ns, "path");
+      eye.setAttribute("d", "M16 50c11-17 23-24 34-24s23 7 34 24c-11 17-23 24-34 24S27 67 16 50z");
+
+      const pupilOut = document.createElementNS(ns, "circle");
+      pupilOut.setAttribute("cx", "50");
+      pupilOut.setAttribute("cy", "50");
+      pupilOut.setAttribute("r", "11");
+      pupilOut.setAttribute("fill", "#050508");
+
+      const pupilIn = document.createElementNS(ns, "circle");
+      pupilIn.setAttribute("cx", "50");
+      pupilIn.setAttribute("cy", "50");
+      pupilIn.setAttribute("r", "5");
+
+      svg.appendChild(star);
+      svg.appendChild(eye);
+      svg.appendChild(pupilOut);
+      svg.appendChild(pupilIn);
+      return svg.outerHTML;
+    }
 
     const radio = document.createElement('div');
     radio.id = 'purbreeze-radio';
@@ -855,7 +886,7 @@ renderCards();
         category: "villains",
         accent: "#38bdf8",
         vibeBg: "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.42), rgba(10,16,36,0.98) 75%)",
-        icon: alarisEyeSvg,
+        icon: buildAlarisSvg(),
         quote: "«@#&^@))@*_$@*+!)#+!)#(($& ... Разум смертных слишком хрупок, чтобы выдержать мой истинный облик ???»",
         shortDesc: "Тайный Бог пути Сознания. Смертные не видели его лица — попытка заглянуть в его разум оставляет лишь @#&^@))@*_$ и ???.",
         appearance: "??? // ДАННЫЕ ПОВРЕЖДЕНЫ МЕНТАЛЬНЫМ ВЗЛОМОМ (@#&^@))@*_$@*+!)#+!)#(($&). Истинный облик скрыт от глаз смертных, а попытка вспомнить его внешность вызывает помехи в сознании.",
@@ -987,5 +1018,6 @@ renderCards();
       }, 1500);
     };
   })();
-</script>
-
+ </script>
+ </body>
+ </html>
