@@ -1706,125 +1706,120 @@ document.body.appendChild(wrap);
       stops.forEach(function(s) { add(g, 'stop', { offset: s[0], 'stop-color': s[1] }); });
     }
 
-    // Палитра Светлого Архитектора (тускло-розовый костюм, тёмно-бордовый жилет)
-    makeGrad('AL_suitM', [['0%', '#f472b6'], ['42%', '#db2777'], ['82%', '#9d174d'], ['100%', '#3b0722']]);
-    makeGrad('AL_suitS', [['0%', '#831843'], ['100%', '#1f0412']]);
-    makeGrad('AL_shirtM', [['0%', '#fdf2f8'], ['65%', '#fbcfe8'], ['100%', '#f472b6']], '100%', '0%');
-    makeGrad('AL_hairB', [['0%', '#78350f'], ['55%', '#451a03'], ['100%', '#1c0a00']]);
+    // Палитра Светлого Архитектора
+    makeGrad('AL_suitM', [['0%', '#f472b6'], ['45%', '#db2777'], ['85%', '#9d174d'], ['100%', '#4c0519']]);
+    makeGrad('AL_suitS', [['0%', '#831843'], ['100%', '#270414']]);
+    makeGrad('AL_shirtM', [['0%', '#fdf2f8'], ['70%', '#fbcfe8'], ['100%', '#f472b6']], '100%', '0%');
+    makeGrad('AL_hairB', [['0%', '#78350f'], ['60%', '#451a03'], ['100%', '#1c0a00']]);
     makeGrad('AL_skinG', [['0%', '#ffedd8'], ['70%', '#f3d5b5'], ['100%', '#d4a373']]);
 
-    // Палитра Тёмного Бесчувственного Архитектора (искажённая симуляция)
-    makeGrad('AD_suitM', [['0%', '#701a75'], ['45%', '#3b0764'], ['100%', '#05010a']]);
-    makeGrad('AD_suitS', [['0%', '#2e1065'], ['100%', '#020005']]);
-    makeGrad('AD_shirtM', [['0%', '#27272a'], ['65%', '#18181b'], ['100%', '#09090b']], '100%', '0%');
-    makeGrad('AD_hairB', [['0%', '#27272a'], ['55%', '#18181b'], ['100%', '#050507']]);
+    // Палитра Тёмного Бесчувственного Клона
+    makeGrad('AD_suitM', [['0%', '#581c87'], ['45%', '#2e1065'], ['100%', '#05010a']]);
+    makeGrad('AD_suitS', [['0%', '#1e0536'], ['100%', '#020005']]);
+    makeGrad('AD_shirtM', [['0%', '#27272a'], ['70%', '#18181b'], ['100%', '#09090b']], '100%', '0%');
+    makeGrad('AD_hairB', [['0%', '#27272a'], ['60%', '#18181b'], ['100%', '#050507']]);
     makeGrad('AD_skinG', [['0%', '#71717a'], ['70%', '#52525b'], ['100%', '#27272a']]);
 
     function buildArchitectFigure(parent, isDark) {
       var p = isDark ? 'AD_' : 'AL_';
-      var strokeMain = isDark ? '#c026d3' : '#f9a8d4';
-      var strokeSub = isDark ? '#9333ea' : '#f472b6';
-      var accentCol = isDark ? '#e11d48' : '#fef08a';
+      var strokeMain = isDark ? '#9333ea' : '#f9a8d4';
+      var strokeSub = isDark ? '#6b21a8' : '#f472b6';
+      var accentCol = isDark ? '#be123c' : '#fef08a';
       var glitchCol = isDark ? '#f43f5e' : '#38bdf8';
 
-      // Магические кубы симуляции на фоне
-      add(parent, 'rect', { x: '65', y: '95', width: '190', height: '190', fill: 'none', stroke: isDark ? 'rgba(192,38,211,0.2)' : 'rgba(244,114,182,0.22)', 'stroke-width': '1.3', 'stroke-dasharray': '7 5', transform: 'rotate(15 160 190)' });
-      add(parent, 'rect', { x: '310', y: '140', width: '34', height: '34', fill: 'none', stroke: glitchCol, 'stroke-width': '1.5', opacity: '0.6', transform: 'rotate(24 327 157)' });
-      add(parent, 'rect', { x: '295', y: '375', width: '24', height: '24', fill: 'rgba(236,72,153,0.18)', stroke: strokeMain, 'stroke-width': '1.2' });
+      // Магические кубы на фоне
+      add(parent, 'rect', { x: '65', y: '95', width: '185', height: '185', fill: 'none', stroke: isDark ? 'rgba(147,51,234,0.2)' : 'rgba(244,114,182,0.22)', 'stroke-width': '1.3', 'stroke-dasharray': '7 5', transform: 'rotate(15 157 187)' });
+      add(parent, 'rect', { x: '305', y: '145', width: '30', height: '30', fill: 'none', stroke: glitchCol, 'stroke-width': '1.5', opacity: '0.6', transform: 'rotate(24 320 160)' });
 
-      // Широкие брюки розового костюма (до линии y=1055)
-      add(parent, 'path', { d: 'M105 555 L92 1055 L176 1055 L186 670 L198 1055 L278 1055 L262 555 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeSub, 'stroke-width': '1.8' });
-      // Стрелки на брюках
-      add(parent, 'path', { d: 'M138 585 L132 1045 M234 585 L238 1045', fill: 'none', stroke: strokeMain, 'stroke-width': '1.4', opacity: '0.55' });
+      // 1. Строгие брюки костюма (цельный силуэт до y=1055)
+      add(parent, 'path', { d: 'M108 580 L96 1055 L182 1055 L192 695 L204 1055 L278 1055 L264 580 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeSub, 'stroke-width': '1.8' });
+      add(parent, 'path', { d: 'M140 600 L135 1045 M236 600 L240 1045', fill: 'none', stroke: strokeMain, 'stroke-width': '1.4', opacity: '0.5' });
 
-      // Широкая грудная клетка, жилет и рубашка с галстуком
-      add(parent, 'path', { d: 'M98 308 L88 575 L276 575 L264 308 Z', fill: 'url(#' + p + 'shirtM)' });
-      // Галстук с геометрическим узором
-      add(parent, 'path', { d: 'M208 316 L224 316 L232 495 L216 520 L200 495 Z', fill: isDark ? '#09090b' : '#500724', stroke: accentCol, 'stroke-width': '1.3' });
-      // Ремень с пряжкой
-      add(parent, 'path', { d: 'M92 548 L272 548 L274 576 L90 576 Z', fill: '#09090f', stroke: strokeMain, 'stroke-width': '1.4' });
-      add(parent, 'rect', { x: '204', y: '546', width: '22', height: '32', rx: '3', fill: 'none', stroke: accentCol, 'stroke-width': '1.8' });
+      // 2. Дальняя левая рука вдоль корпуса
+      add(parent, 'path', { d: 'M102 310 C68 322, 50 375, 48 525 L76 528 C80 398, 92 352, 118 334 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeSub, 'stroke-width': '1.6' });
 
-      // Дальняя левая рука (уходит за спину / вдоль левого борта)
-      add(parent, 'path', { d: 'M98 310 C64 322, 44 375, 40 485 L66 488 C72 395, 86 352, 112 334 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeSub, 'stroke-width': '1.6' });
+      // 3. Цельный застёгнутый двубортный розовый пиджак (без дыр и разрывов!)
+      add(parent, 'path', {
+        d: 'M102 306 L268 306 L284 645 C235 655, 145 655, 88 645 Z',
+        fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '2', 'stroke-linejoin': 'round'
+      });
 
-      // Распахнутые полы длинного розового пиджака с широкими лацканами
-      add(parent, 'path', { d: 'M94 306 C68 360, 56 540, 52 765 L146 755 L168 320 Z', fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '2' });
-      add(parent, 'path', { d: 'M234 308 L224 755 L312 775 C304 545, 292 365, 266 308 Z', fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '2' });
-      // Широкие лацканы пиджака и пуговицы
-      add(parent, 'path', { d: 'M158 310 L188 455 L144 435 Z M246 310 L226 455 L264 435 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeMain, 'stroke-width': '1.6' });
-      add(parent, 'circle', { cx: '238', cy: '482', r: '5', fill: accentCol });
-      add(parent, 'circle', { cx: '238', cy: '512', r: '5', fill: accentCol });
+      // V-образный вырез рубашки и галстук сверху пиджака
+      add(parent, 'path', { d: 'M162 306 L204 445 L234 306 Z', fill: 'url(#' + p + 'shirtM)', stroke: strokeMain, 'stroke-width': '1.4' });
+      add(parent, 'path', { d: 'M192 314 L208 314 L214 422 L202 440 L188 422 Z', fill: isDark ? '#09090b' : '#500724', stroke: accentCol, 'stroke-width': '1.2' });
 
-      // БЛИЖНЯЯ ПРАВАЯ РУКА С ГЛЮЧАЩЕЙ ТРОСТЬЮ РЕАЛЬНОСТИ
-      // Широкое правое плечо и рука, согнутая к набалдашнику трости
+      // Цельные лацканы пиджака и линия застёжки с пуговицами
+      add(parent, 'path', { d: 'M158 306 L196 450 L146 420 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeMain, 'stroke-width': '1.6' });
+      add(parent, 'path', { d: 'M238 306 L208 450 L252 420 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeMain, 'stroke-width': '1.6' });
+      add(parent, 'line', { x1: '204', y1: '445', x2: '202', y2: '652', stroke: strokeSub, 'stroke-width': '1.8' });
+      add(parent, 'circle', { cx: '216', cy: '478', r: '4.5', fill: accentCol });
+      add(parent, 'circle', { cx: '215', cy: '518', r: '4.5', fill: accentCol });
+      add(parent, 'circle', { cx: '214', cy: '558', r: '4.5', fill: accentCol });
+      // Нагрудный карман с платком
+      add(parent, 'path', { d: 'M228 388 L256 388 L254 396 L228 396 Z', fill: accentCol, opacity: '0.85' });
+
+      // 4. Ближняя правая рука на трости
       add(parent, 'path', {
         d: 'M252 306 C294 314, 316 346, 318 402 C320 442, 312 478, 304 504 L276 502 C282 472, 286 438, 282 404 C278 372, 264 348, 240 338 Z',
         fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '1.8'
       });
-      // Белый манжет рубашки с запонкой
       add(parent, 'path', { d: 'M275 492 L306 494 L304 510 L274 508 Z', fill: 'url(#' + p + 'shirtM)', stroke: accentCol, 'stroke-width': '1.3' });
-      // Кисть руки на набалдашнике трости
       add(parent, 'path', {
         d: 'M276 509 C274 524, 284 534, 298 532 C308 530, 312 518, 305 509 Z',
         fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.3'
       });
 
-      // ДЛИННАЯ ТРОСТЬ С ГЛЮЧАЩЕЙ ТЕКСТУРОЙ (до самого низа y=1055)
+      // 5. Глючащая трость реальности
       add(parent, 'circle', { cx: '292', cy: '514', r: '13', fill: accentCol, stroke: strokeMain, 'stroke-width': '2' });
       add(parent, 'line', { x1: '292', y1: '527', x2: '292', y2: '1055', stroke: '#09090f', 'stroke-width': '7' });
       add(parent, 'line', { x1: '292', y1: '527', x2: '292', y2: '1055', stroke: strokeMain, 'stroke-width': '2.4', 'stroke-dasharray': '18 6 5 6' });
-      // Пиксельные глитч-полосы вокруг трости
       add(parent, 'rect', { x: '276', y: '615', width: '32', height: '5', fill: glitchCol, opacity: '0.85' });
       add(parent, 'rect', { x: '282', y: '740', width: '28', height: '4', fill: strokeMain, opacity: '0.85' });
       add(parent, 'rect', { x: '272', y: '885', width: '36', height: '6', fill: glitchCol, opacity: '0.8' });
 
-      // Шея и воротник рубашки
-      add(parent, 'path', { d: 'M158 244 L204 252 L198 314 L150 308 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.4' });
-      add(parent, 'path', { d: 'M144 282 L182 324 L208 308 L234 324 L242 284 L182 276 Z', fill: 'url(#' + p + 'shirtM)', stroke: strokeMain, 'stroke-width': '1.6' });
+      // 6. Шея и воротник рубашки
+      add(parent, 'path', { d: 'M162 246 L206 254 L200 312 L156 306 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.4' });
+      add(parent, 'path', { d: 'M152 284 L186 322 L204 308 L224 322 L236 286 L184 278 Z', fill: 'url(#' + p + 'shirtM)', stroke: strokeMain, 'stroke-width': '1.6' });
 
-      // Голова в три четверти вправо (смотрит на заголовок и на Астро!)
-      add(parent, 'path', { d: 'M148 175 C148 144, 218 144, 220 182 C222 216, 210 246, 182 256 C161 258, 146 238, 142 220 L136 212 L144 202 C145 191, 148 182, 148 175 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.5' });
-      // Ухо слева
-      add(parent, 'path', { d: 'M154 200 C144 198, 142 220, 154 222', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.4' });
-
-      // Очки Архитектора (прямоугольная оправа с дужкой)
-      add(parent, 'line', { x1: '154', y1: '198', x2: '184', y2: '198', stroke: strokeMain, 'stroke-width': '2' });
-      add(parent, 'rect', { x: '184', y: '191', width: '24', height: '15', rx: '3', fill: isDark ? 'rgba(0,0,0,0.75)' : 'rgba(255,255,255,0.2)', stroke: accentCol, 'stroke-width': '2' });
-      add(parent, 'rect', { x: '212', y: '191', width: '16', height: '15', rx: '3', fill: isDark ? 'rgba(0,0,0,0.75)' : 'rgba(255,255,255,0.2)', stroke: accentCol, 'stroke-width': '2' });
-      add(parent, 'line', { x1: '208', y1: '197', x2: '212', y2: '197', stroke: accentCol, 'stroke-width': '2' });
+      // 7. Лицо в профиль / три четверти вправо (БЕЗ ОЧКОВ!)
+      add(parent, 'path', { d: 'M152 178 C152 148, 218 148, 220 184 C222 216, 210 246, 184 256 C164 258, 150 238, 146 220 L140 212 L148 202 C149 191, 152 184, 152 178 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.5' });
+      add(parent, 'path', { d: 'M156 202 C146 200, 144 220, 156 222', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.4' });
 
       if (isDark) {
-        // Бесчувственный тёмный Архитектор: холодный взгляд сквозь тёмные линзы и ровный рот
-        add(parent, 'ellipse', { cx: '196', cy: '199', rx: '3.8', ry: '5', fill: '#000000' });
-        add(parent, 'line', { x1: '198', y1: '232', x2: '214', y2: '232', stroke: '#18181b', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
+        // Бесчувственный тёмный клон: прямая холодная бровь, пустой чёрный глаз и ровный рот
+        add(parent, 'line', { x1: '188', y1: '190', x2: '208', y2: '192', stroke: '#09090b', 'stroke-width': '2.2', 'stroke-linecap': 'round' });
+        add(parent, 'ellipse', { cx: '198', cy: '201', rx: '4.4', ry: '6', fill: '#000000' });
+        add(parent, 'line', { x1: '196', y1: '232', x2: '212', y2: '232', stroke: '#18181b', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
       } else {
-        // Светлый Архитектор: живой взгляд с бликом и загадочная ухмылка демиурга
-        add(parent, 'ellipse', { cx: '196', cy: '199', rx: '4', ry: '5.5', fill: '#1e1b4b' });
-        add(parent, 'circle', { cx: '198', cy: '197', r: '1.6', fill: '#f9a8d4' });
-        add(parent, 'path', { d: 'M198 231 Q207 236 216 230', fill: 'none', stroke: '#9c6644', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
+        // Светлый Архитектор: живой взгляд без очков и лёгкая ухмылка
+        add(parent, 'path', { d: 'M188 190 Q198 184 209 189', fill: 'none', stroke: '#451a03', 'stroke-width': '2.2', 'stroke-linecap': 'round' });
+        add(parent, 'ellipse', { cx: '198', cy: '201', rx: '4.6', ry: '6.2', fill: '#1e1b4b' });
+        add(parent, 'circle', { cx: '200', cy: '198.5', r: '1.7', fill: '#f9a8d4' });
+        add(parent, 'path', { d: 'M196 231 Q205 236 214 230', fill: 'none', stroke: '#9c6644', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
       }
 
-      // Пышные кудрявые волосы Архитектора (облако кудрей)
+      // 8. Аккуратные, компактные кудрявые волосы по форме головы
       add(parent, 'path', {
-        d: 'M142 184 C126 176, 126 154, 142 146 C138 128, 158 116, 174 126 C186 112, 212 114, 218 132 C234 134, 240 154, 226 168 C232 180, 222 192, 212 186 C204 176, 188 174, 176 184 C166 192, 154 202, 146 214 Z',
-        fill: 'url(#' + p + 'hairB)', stroke: strokeSub, 'stroke-width': '1.6', 'stroke-linejoin': 'round'
+        d: 'M148 186 C140 176, 142 158, 154 150 C158 138, 174 134, 186 140 C198 134, 214 140, 218 154 C226 160, 226 174, 218 180 C210 172, 194 170, 180 176 C168 182, 158 194, 152 208 Z',
+        fill: 'url(#' + p + 'hairB)', stroke: strokeSub, 'stroke-width': '1.5', 'stroke-linejoin': 'round'
       });
-      // Завитки кудрей внутри шевелюры
-      add(parent, 'path', { d: 'M154 148 Q166 138 176 148 M186 142 Q198 134 208 144 M146 168 Q158 160 166 170', fill: 'none', stroke: isDark ? '#3f3f46' : '#b45309', 'stroke-width': '1.6', 'stroke-linecap': 'round' });
+      add(parent, 'path', { d: 'M162 154 Q172 146 182 154 M190 152 Q200 144 210 154', fill: 'none', stroke: isDark ? '#3f3f46' : '#b45309', 'stroke-width': '1.5', 'stroke-linecap': 'round' });
     }
 
     // 1. Верхний Светлый Архитектор
     var lightGroup = add(svg, 'g', {});
-buildArchitectFigure(lightGroup, false);
-// 2. Граница отражения «нога к ноге»
-add(svg, 'line', { x1: '0', y1: '1058', x2: '340', y2: '1058', stroke: '#f472b6', 'stroke-width': '2', 'stroke-dasharray': '10 6', opacity: '0.65' });
-// 3. Нижний Бесчувственный Клон Архитектора (зеркально нога к ноге)
-var darkGroup = add(svg, 'g', { transform: 'translate(0, 2116) scale(1, -1)', opacity: '0.88' });
-buildArchitectFigure(darkGroup, true);
-wrap.appendChild(svg);
-document.body.appendChild(wrap);
-})();
+    buildArchitectFigure(lightGroup, false);
+
+    // 2. Граница отражения «нога к ноге»
+    add(svg, 'line', { x1: '0', y1: '1058', x2: '340', y2: '1058', stroke: '#f472b6', 'stroke-width': '2', 'stroke-dasharray': '10 6', opacity: '0.65' });
+
+    // 3. Нижний Бесчувственный Клон Архитектора
+    var darkGroup = add(svg, 'g', { transform: 'translate(0, 2116) scale(1, -1)', opacity: '0.88' });
+    buildArchitectFigure(darkGroup, true);
+
+    wrap.appendChild(svg);
+    document.body.appendChild(wrap);
+  })();
 </script>
 </body>
 </html>
