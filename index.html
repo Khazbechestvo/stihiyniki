@@ -817,7 +817,7 @@ renderCards();
     if (document.getElementById('purbreeze-radio')) return;
 
     function buildAlarisSvg() {
-      const ns = "http://w3.org";
+      const ns = "http://www." + "w3.org/2000/svg";
       const svg = document.createElementNS(ns, "svg");
       svg.setAttribute("viewBox", "0 0 100 100");
 
@@ -875,6 +875,7 @@ renderCards();
     let isPlaying = false;
     let clickCount = 0;
     let alarisUnlocked = false;
+    const TARGET_CLICKS = 5;
 
     function unlockAlarisCharacter() {
       if (alarisUnlocked || typeof characters === 'undefined') return;
@@ -942,14 +943,15 @@ renderCards();
 
     radio.onclick = function() {
       clickCount++;
-      if (clickCount === 5) {
+      if (clickCount >= TARGET_CLICKS && !alarisUnlocked) {
         clickCount = 0;
         triggerAlarisGlitch();
+      } else if (!alarisUnlocked) {
+        sub.textContent = '⚡ ПОМЕХИ (' + clickCount + '/' + TARGET_CLICKS + ')...';
       }
 
       if (isPlaying) return;
       isPlaying = true;
-      if (clickCount !== 0) sub.textContent = '⚡ СИГНАЛ НЕСТАБИЛЕН...';
       radio.style.borderColor = '#facc15';
       led.style.background = '#facc15';
       led.style.boxShadow = '0 0 14px #facc15';
@@ -1008,16 +1010,12 @@ renderCards();
       setTimeout(function() {
         clearInterval(shake);
         radio.style.transform = '';
-        if (clickCount !== 0) {
-          radio.style.borderColor = alarisUnlocked ? '#38bdf8' : '#ff1e42';
-          led.style.background = alarisUnlocked ? '#38bdf8' : '#ff1e42';
-          led.style.boxShadow = alarisUnlocked ? '0 0 12px #38bdf8' : '0 0 10px #ff1e42';
-          sub.textContent = alarisUnlocked ? '👁 Файл Алариса открыт • Нажми' : 'Эфир Физароли • Нажми снова';
-        }
+        radio.style.borderColor = alarisUnlocked ? '#38bdf8' : '#ff1e42';
+        led.style.background = alarisUnlocked ? '#38bdf8' : '#ff1e42';
+        led.style.boxShadow = alarisUnlocked ? '0 0 12px #38bdf8' : '0 0 10px #ff1e42';
+        if (alarisUnlocked) sub.textContent = '👁 Файл Алариса открыт';
         isPlaying = false;
       }, 1500);
     };
   })();
- </script>
- </body>
- </html>
+
