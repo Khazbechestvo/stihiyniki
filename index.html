@@ -623,71 +623,152 @@ window.scrollTo({ top: 0, behavior: "smooth" });
 renderCards();
 </script>
 <script>
-(function(){
-  const b=document.querySelector('.yt-banner');
-  if(b&&!document.querySelector('.heavenly-sigil')){
-    const s=document.createElement('div');
-    s.className='heavenly-sigil';
-    s.style.cssText='position:absolute;top:50%;left:50%;width:420px;height:420px;transform:translate(-50%,-50%);pointer-events:none;z-index:0;opacity:0.42;';
-    const ns="http://www."+"w3.org/2000/svg";
-    const svg=document.createElementNS(ns,"svg");
-    svg.setAttribute("viewBox","0 0 200 200");svg.setAttribute("width","100%");svg.setAttribute("height","100%");
-    const c1=document.createElementNS(ns,"circle");c1.setAttribute("cx","100");c1.setAttribute("cy","100");c1.setAttribute("r","88");c1.setAttribute("fill","none");c1.setAttribute("stroke","#facc15");c1.setAttribute("stroke-width","1.5");c1.setAttribute("stroke-dasharray","6 4");
-    const c2=document.createElementNS(ns,"circle");c2.setAttribute("cx","100");c2.setAttribute("cy","100");c2.setAttribute("r","68");c2.setAttribute("fill","none");c2.setAttribute("stroke","#c084fc");c2.setAttribute("stroke-width","1.8");
-    const st=document.createElementNS(ns,"polygon");st.setAttribute("points","100,6 108,88 194,100 108,112 100,194 92,112 6,100 92,88");st.setAttribute("fill","rgba(250,204,21,0.25)");st.setAttribute("stroke","#fde047");st.setAttribute("stroke-width","1.2");
-    svg.appendChild(c1);svg.appendChild(c2);svg.appendChild(st);s.appendChild(svg);
-    b.style.overflow='hidden';b.insertBefore(s,b.firstChild);
-    let a=0;setInterval(function(){a=(a+0.3)%360;s.style.transform='translate(-50%,-50%) rotate('+a+'deg)';},40);
-  }
-  if(document.getElementById('purbreeze-radio'))return;
-  function getAlarisSvg(){
-    const ns="http://www."+"w3.org/2000/svg";
-    const svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 100 100");
-    const star=document.createElementNS(ns,"polygon");star.setAttribute("points","50,4 59,36 91,22 72,50 96,70 62,72 68,96 50,74 32,96 38,72 4,70 28,50 9,22 41,36");star.setAttribute("fill","none");star.setAttribute("stroke","currentColor");star.setAttribute("stroke-width","2.5");star.setAttribute("opacity","0.75");
-    const eye=document.createElementNS(ns,"path");eye.setAttribute("d","M16 50c11-17 23-24 34-24s23 7 34 24c-11 17-23 24-34 24S27 67 16 50z");
-    const p1=document.createElementNS(ns,"circle");p1.setAttribute("cx","50");p1.setAttribute("cy","50");p1.setAttribute("r","11");p1.setAttribute("fill","#050508");
-    const p2=document.createElementNS(ns,"circle");p2.setAttribute("cx","50");p2.setAttribute("cy","50");p2.setAttribute("r","5");
-    svg.appendChild(star);svg.appendChild(eye);svg.appendChild(p1);svg.appendChild(p2);
-    return svg.outerHTML;
-  }
-  const r=document.createElement('div');r.id='purbreeze-radio';
-  r.style.cssText='position:fixed;bottom:22px;right:22px;z-index:9999;width:auto;max-width:255px;background:linear-gradient(145deg,#160912,#09090d);border:1.5px solid #ff1e42;box-shadow:0 0 20px rgba(255,30,66,0.45);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;transition:transform 0.2s,box-shadow 0.2s;';
-  const led=document.createElement('div');led.style.cssText='width:10px;height:10px;border-radius:50%;background:#ff1e42;box-shadow:0 0 10px #ff1e42;flex-shrink:0;';
-  const info=document.createElement('div');
-  const title=document.createElement('div');title.style.cssText='font-size:13px;font-weight:700;color:#ffe4e6;letter-spacing:0.5px;';title.textContent='📻 РАДИО ПУР-БРИЗ';
-  const sub=document.createElement('div');sub.style.cssText='font-size:11px;color:#fb7185;';sub.textContent='Нажми для связи с эфиром';
-  info.appendChild(title);info.appendChild(sub);r.appendChild(led);r.appendChild(info);document.body.appendChild(r);
-  let ctx=null,play=false,cnt=0,done=false;
-  r.onclick=function(){
-    cnt++;
-    if(cnt>=5&&!done){
-      cnt=0;done=true;
-      title.textContent='👁 АЛАРИС // ???';sub.textContent='@#&^@))@*_$@*+!)#';
-      r.style.borderColor='#38bdf8';r.style.boxShadow='0 0 40px #38bdf8';led.style.background='#38bdf8';
-      const gs=['@#&^@))@*_$@*+!)#+!)#(($&','??? // @#&^@))@*_$ // ???','!@#$%^&*()_+??@#&^@))@*','??? БОГ СОЗНАНИЯ ??? @#&^'];
-      document.querySelectorAll('.card-title').forEach(function(el,i){
-        el.textContent='??? АЛАРИС ???';el.style.color='#38bdf8';
-        const s=document.querySelectorAll('.card-sub')[i];if(s)s.textContent=gs[i%4];
-        const d=document.querySelectorAll('.card-desc')[i];if(d)d.textContent='@#&^@))@*_$@*+!)#+!)#(($& ??? @#&^@))@*_$@*+!)#+!)#(($& ???';
-        const bg=document.querySelectorAll('.badge')[i];if(bg)bg.textContent='??? // ???';
-      });
-      if(typeof characters!=='undefined'){
-        characters.unshift({id:"alaris",name:"Аларис // ???",role:"Бог Сознания • @#&^@))@*_$@*+!)#",category:"villains",accent:"#38bdf8",vibeBg:"radial-gradient(circle at 50% 45%, rgba(56,189,248,0.42), rgba(10,16,36,0.98) 75%)",icon:getAlarisSvg(),quote:"«@#&^@))@*_$@*+!)#+!)#(($& ... Разум смертных слишком хрупок, чтобы выдержать мой истинный облик ???»",shortDesc:"Тайный Бог пути Сознания. Смертные не видели его лица — попытка заглянуть в его разум оставляет лишь @#&^@))@*_$ и ???.",appearance:"??? // ДАННЫЕ ПОВРЕЖДЕНЫ МЕНТАЛЬНЫМ ВЗЛОМОМ (@#&^@))@*_$@*+!)#+!)#(($&). Истинный облик скрыт от глаз смертных.",abilities:["Абсолютная власть над разумом, памятью и восприятием реальности.","Ментальное искажение: стирает свой облик из памяти любого, кто на него взглянет (???).","Резонанс пути Сознания, пробуждающийся в эфире Физароли в Пур-Бризе.","Символ — Всевидящее Око внутри восьмиконечной звезды Небесного Порядка."],biography:"Один из высших богов пути Сознания, связанный с наследием Аркона и Небесного Порядка. Долгое время оставался в тени, пока перегрузка частот на радиостанции Пур-Бриза не открыла доступ к его досье.",relations:"Аркон (первый Бог Сознания), Физароли (носитель пробуждающейся силы пути Сознания), Архитектор (???)."});
+  (function() {
+    if (document.getElementById('purbreeze-radio')) return;
+
+    function getAlarisSvg() {
+      const ns = "http://www." + "w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 100 100");
+      const star = document.createElementNS(ns, "polygon");
+      star.setAttribute("points", "50,4 59,36 91,22 72,50 96,70 62,72 68,96 50,74 32,96 38,72 4,70 28,50 9,22 41,36");
+      star.setAttribute("fill", "none");
+      star.setAttribute("stroke", "currentColor");
+      star.setAttribute("stroke-width", "2.5");
+      star.setAttribute("opacity", "0.75");
+      const eye = document.createElementNS(ns, "path");
+      eye.setAttribute("d", "M16 50c11-17 23-24 34-24s23 7 34 24c-11 17-23 24-34 24S27 67 16 50z");
+      const p1 = document.createElementNS(ns, "circle");
+      p1.setAttribute("cx", "50"); p1.setAttribute("cy", "50"); p1.setAttribute("r", "11");
+      p1.setAttribute("fill", "#050508");
+      const p2 = document.createElementNS(ns, "circle");
+      p2.setAttribute("cx", "50"); p2.setAttribute("cy", "50"); p2.setAttribute("r", "5");
+      svg.appendChild(star); svg.appendChild(eye); svg.appendChild(p1); svg.appendChild(p2);
+      return svg.outerHTML;
+    }
+
+    const r = document.createElement('div');
+    r.id = 'purbreeze-radio';
+    r.style.cssText = 'position:fixed;bottom:22px;right:22px;z-index:9999;max-width:255px;background:linear-gradient(145deg,#160912,#09090d);border:1.5px solid #ff1e42;box-shadow:0 0 20px rgba(255,30,66,0.45);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;';
+
+    const led = document.createElement('div');
+    led.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#ff1e42;box-shadow:0 0 10px #ff1e42;flex-shrink:0;';
+
+    const info = document.createElement('div');
+    const title = document.createElement('div');
+    title.style.cssText = 'font-size:13px;font-weight:700;color:#ffe4e6;';
+    title.textContent = '📻 РАДИО ПУР-БРИЗ';
+
+    const sub = document.createElement('div');
+    sub.style.cssText = 'font-size:11px;color:#fb7185;';
+    sub.textContent = 'Нажми для связи с эфиром';
+
+    info.appendChild(title); info.appendChild(sub);
+    r.appendChild(led); r.appendChild(info);
+    document.body.appendChild(r);
+
+    let ctx = null, play = false, cnt = 0, done = false;
+
+    r.onclick = function() {
+      cnt++;
+      if (cnt >= 5 && !done) {
+        cnt = 0; done = true;
+        title.textContent = '👁 АЛАРИС // ???';
+        sub.textContent = '@#&^@))@*_$@*+!)#';
+        r.style.borderColor = '#38bdf8';
+        r.style.boxShadow = '0 0 40px #38bdf8';
+        led.style.background = '#38bdf8';
+
+        const gs = ['@#&^@))@*_$@*+!)#+!)#(($&', '??? // @#&^@))@*_$ // ???', '!@#$%^&*()_+??@#&^@))@*', '??? БОГ СОЗНАНИЯ ??? @#&^'];
+        document.querySelectorAll('.card-title').forEach(function(el, i) {
+          el.textContent = '??? АЛАРИС ???';
+          el.style.color = '#38bdf8';
+          const s = document.querySelectorAll('.card-sub')[i]; if (s) s.textContent = gs[i % 4];
+          const d = document.querySelectorAll('.card-desc')[i]; if (d) d.textContent = '@#&^@))@*_$@*+!)#+!)#(($& ??? @#&^@))@*_$@*+!)#+!)#(($& ???';
+          const bg = document.querySelectorAll('.badge')[i]; if (bg) bg.textContent = '??? // ???';
+        });
+
+        if (typeof characters !== 'undefined') {
+          characters.unshift({
+            id: "alaris",
+            name: "Аларис // ???",
+            role: "Бог Сознания • @#&^@))@*_$@*+!)#",
+            category: "villains",
+            accent: "#38bdf8",
+            vibeBg: "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.42), rgba(10,16,36,0.98) 75%)",
+            icon: getAlarisSvg(),
+            quote: "«@#&^@))@*_$@*+!)#+!)#(($& ... Разум смертных слишком хрупок, чтобы выдержать мой истинный облик ???»",
+            shortDesc: "Тайный Бог пути Сознания. Смертные не видели его лица — попытка заглянуть в его разум оставляет лишь @#&^@))@*_$ и ???.",
+            appearance: "??? // ДАННЫЕ ПОВРЕЖДЕНЫ МЕНТАЛЬНЫМ ВЗЛОМОМ (@#&^@))@*_$@*+!)#+!)#(($&). Истинный облик скрыт от глаз смертных.",
+            abilities: [
+              "Абсолютная власть над разумом, памятью и восприятием реальности.",
+              "Ментальное искажение: стирает свой облик из памяти любого, кто на него взглянет (???).",
+              "Резонанс пути Сознания, пробуждающийся в эфире Физароли в Пур-Бризе.",
+              "Символ — Всевидящее Око внутри восьмиконечной звезды Небесного Порядка."
+            ],
+            biography: "Один из высших богов пути Сознания, связанный с наследием Аркона и Небесного Порядка. Долгое время оставался в тени, пока перегрузка частот на радиостанции Пур-Бриза не открыла доступ к его досье.",
+            relations: "Аркон (первый Бог Сознания), Физароли (носитель пробуждающейся силы пути Сознания), Архитектор (???)."
+          });
+        }
+
+        setTimeout(function() {
+          title.textContent = '📻 РАДИО ПУР-БРИЗ';
+          sub.textContent = '👁 Файл Алариса разблокирован!';
+          r.style.borderColor = '#38bdf8';
+          led.style.background = '#38bdf8';
+          if (typeof renderCards === 'function') renderCards();
+        }, 4200);
+      } else if (!done) {
+        sub.textContent = '⚡ ПОМЕХИ (' + cnt + '/5)...';
       }
-      setTimeout(function(){title.textContent='📻 РАДИО ПУР-БРИЗ';sub.textContent='👁 Файл Алариса разблокирован!';r.style.borderColor='#38bdf8';led.style.background='#38bdf8';if(typeof renderCards==='function')renderCards();},4200);
-    }else if(!done){sub.textContent='⚡ ПОМЕХИ ('+cnt+'/5)...';}
-    if(play)return;play=true;
-    const sh=setInterval(function(){r.style.transform='translate('+((Math.random()-0.5)*6)+'px,'+((Math.random()-0.5)*6)+'px)';},45);
-    if(navigator.vibrate)navigator.vibrate([120,40,180,40,250,50,300]);
-    const AC=window.AudioContext||window.webkitAudioContext;
-    if(!ctx)ctx=new AC();if(ctx.state==='suspended')ctx.resume();
-    const now=ctx.currentTime,dur=1.5,bs=ctx.sampleRate*dur,buf=ctx.createBuffer(1,bs,ctx.sampleRate),dt=buf.getChannelData(0);
-    for(let i=0;i<bs;i++){const b=(Math.floor(i/2200)%2===0)?1:0.2,p=Math.random()>0.96?(Math.random()*2-1):0,h=(Math.random()*2-1)*0.55*b;dt[i]=Math.max(-1,Math.min(1,h+p));}
-    const ns=ctx.createBufferSource();ns.buffer=buf;const ng=ctx.createGain();ng.gain.setValueAtTime(1.0,now);ng.gain.exponentialRampToValueAtTime(0.05,now+dur);ns.connect(ng);ng.connect(ctx.destination);ns.start(now);
-    const osc=ctx.createOscillator(),og=ctx.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(420,now);osc.frequency.setValueAtTime(1280,now+0.25);osc.frequency.setValueAtTime(310,now+0.55);osc.frequency.setValueAtTime(1650,now+0.85);osc.frequency.setValueAtTime(540,now+1.15);og.gain.setValueAtTime(0.35,now);og.gain.exponentialRampToValueAtTime(0.01,now+dur);osc.connect(og);og.connect(ctx.destination);osc.start(now);osc.stop(now+dur);
-    setTimeout(function(){clearInterval(sh);r.style.transform='';if(done)sub.textContent='👁 Файл Алариса открыт';play=false;},1500);
-  };
-})();
- </script>
- </body>
- </html>
+
+      if (play) return;
+      play = true;
+      const sh = setInterval(function() {
+        r.style.transform = 'translate(' + ((Math.random() - 0.5) * 6) + 'px,' + ((Math.random() - 0.5) * 6) + 'px)';
+      }, 45);
+
+      if (navigator.vibrate) navigator.vibrate([120, 40, 180, 40, 250, 50, 300]);
+
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume();
+
+      const now = ctx.currentTime, dur = 1.5, bs = ctx.sampleRate * dur;
+      const buf = ctx.createBuffer(1, bs, ctx.sampleRate), dt = buf.getChannelData(0);
+      for (let i = 0; i < bs; i++) {
+        const b = (Math.floor(i / 2200) % 2 === 0) ? 1 : 0.2;
+        const p = Math.random() > 0.96 ? (Math.random() * 2 - 1) : 0;
+        const h = (Math.random() * 2 - 1) * 0.55 * b;
+        dt[i] = Math.max(-1, Math.min(1, h + p));
+      }
+
+      const ns = ctx.createBufferSource(); ns.buffer = buf;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(1.0, now);
+      ng.gain.exponentialRampToValueAtTime(0.05, now + dur);
+      ns.connect(ng); ng.connect(ctx.destination); ns.start(now);
+
+      const osc = ctx.createOscillator(), og = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.setValueAtTime(1280, now + 0.25);
+      osc.frequency.setValueAtTime(310, now + 0.55);
+      osc.frequency.setValueAtTime(1650, now + 0.85);
+      osc.frequency.setValueAtTime(540, now + 1.15);
+      og.gain.setValueAtTime(0.35, now);
+      og.gain.exponentialRampToValueAtTime(0.01, now + dur);
+      osc.connect(og); og.connect(ctx.destination);
+      osc.start(now); osc.stop(now + dur);
+
+      setTimeout(function() {
+        clearInterval(sh);
+        r.style.transform = '';
+        if (done) sub.textContent = '👁 Файл Алариса открыт';
+        play = false;
+      }, 1500);
+    };
+  })();
+</script>
+</body>
+</html>
