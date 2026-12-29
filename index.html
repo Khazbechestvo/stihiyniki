@@ -1153,9 +1153,7 @@ renderCards();
     target.parentNode.insertBefore(wrap, target);
   })();
 </script>
-
-
-  <script>
+<script>
   (function() {
     var radio = document.getElementById('purbreeze-radio');
     if (!radio || document.getElementById('repair-radio-btn')) return;
@@ -1171,16 +1169,19 @@ renderCards();
     fixBtn.style.cssText = 'display:none;margin-top:6px;background:linear-gradient(135deg,#0284c7,#38bdf8);color:#050508;border:none;border-radius:8px;padding:4px 10px;font-size:11px;font-weight:800;cursor:pointer;box-shadow:0 0 12px rgba(56,189,248,0.6);';
     if (info) info.appendChild(fixBtn);
 
+    var clicks = 0;
     var repaired = false;
     var currentCh = 0;
     var musicTimer = null;
     var mCtx = null;
 
-    var watcher = setInterval(function() {
-      if (!repaired && sub && sub.textContent.indexOf('Аларис') !== -1) {
+    radio.addEventListener('click', function() {
+      if (repaired) return;
+      clicks++;
+      if (clicks >= 5) {
         fixBtn.style.display = 'inline-block';
       }
-    }, 500);
+    });
 
     function stopAudio() {
       currentCh = 0;
@@ -1195,12 +1196,8 @@ renderCards();
       if (mCtx.state === 'suspended') mCtx.resume();
 
       var step = 0;
-
-      // Канал 1: Ночной чилл Пур-Бриза
       var ch1Notes = [220, 261.63, 329.63, 493.88, 174.61, 220, 261.63, 349.23, 261.63, 329.63, 392, 523.25, 196, 246.94, 293.66, 392];
-      // Канал 2: Жёсткий рок-рифф (низкие квинты)
       var ch2Riff = [110, 110, 130.81, 146.83, 110, 110, 164.81, 146.83, 98, 98, 110, 130.81, 87.31, 98, 110, 110];
-      // Канал 3: Спокойный космический эмбиент Небесного Порядка
       var ch3Notes = [329.63, 392.00, 493.88, 587.33, 659.25, 493.88, 392.00, 329.63];
 
       function tick() {
@@ -1220,7 +1217,6 @@ renderCards();
           step++;
           musicTimer = setTimeout(tick, 420);
         } else if (ch === 2) {
-          // Жёсткий рок с дисторшном и ударом
           var freq = ch2Riff[step % ch2Riff.length];
           var osc1 = mCtx.createOscillator();
           var osc2 = mCtx.createOscillator();
@@ -1237,7 +1233,6 @@ renderCards();
           osc2.type = 'square';
           osc1.frequency.setValueAtTime(freq, now);
           osc2.frequency.setValueAtTime(freq * 1.5, now);
-
           gain.gain.setValueAtTime(0.28, now);
           gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
 
@@ -1267,7 +1262,6 @@ renderCards();
     fixBtn.onclick = function(e) {
       e.stopPropagation();
       repaired = true;
-      clearInterval(watcher);
       fixBtn.remove();
 
       if (title) title.textContent = '📻 РАДИО ПУР-БРИЗА [3 FM]';
@@ -1317,3 +1311,5 @@ renderCards();
 </script>
 </body>
 </html>
+
+ 
