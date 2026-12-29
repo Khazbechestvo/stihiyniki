@@ -911,66 +911,109 @@ renderCards();
 </script>
 </body>
 </html>
-  
+  <script>
   (function() {
-    var banner = document.querySelector('.yt-banner');
-    if (!banner || document.getElementById('astro-side')) return;
-    banner.style.position = 'relative';
+    var footer = document.querySelector('.site-footer');
+    if (!footer || document.getElementById('world-atlas')) return;
 
-    function makeChar(id, side, color, paths) {
-      var box = document.createElement('div');
-      box.id = id;
-      box.style.cssText = 'position:absolute;bottom:0;' + side + ':3%;width:210px;height:280px;pointer-events:none;z-index:1;opacity:0.42;filter:drop-shadow(0 0 18px ' + color + ');transition:opacity 0.3s;';
-      if (window.innerWidth < 920) box.style.display = 'none';
+    var wrap = document.createElement('div');
+    wrap.id = 'world-atlas';
+    wrap.style.cssText = 'max-width:1240px;margin:70px auto 0;padding:0 20px;';
 
-      var ns = "http://www." + "w3.org/2000/svg";
-      var svg = document.createElementNS(ns, "svg");
-      svg.setAttribute("viewBox", "0 0 200 260");
-      svg.setAttribute("width", "100%");
-      svg.setAttribute("height", "100%");
+    var head = document.createElement('div');
+    head.style.cssText = 'text-align:center;margin-bottom:32px;';
 
-      paths.forEach(function(p) {
-        var el = document.createElementNS(ns, p.tag);
-        for (var k in p.attrs) el.setAttribute(k, p.attrs[k]);
-        svg.appendChild(el);
-      });
+    var tag = document.createElement('div');
+    tag.style.cssText = 'display:inline-block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#facc15;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);padding:5px 16px;border-radius:999px;margin-bottom:12px;font-weight:700;';
+    tag.textContent = '✦ Атлас Мироздания ✦';
 
-      box.appendChild(svg);
-      banner.appendChild(box);
-      return box;
-    }
+    var h2 = document.createElement('h2');
+    h2.style.cssText = 'font-size:2.1rem;font-weight:900;color:#ffffff;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;';
+    h2.textContent = 'Карта локаций и фракций';
 
-    // Слева: Астро (Звёздный Лорд — шляпа, 4 крыла на голове, пустые чёрные глаза, плащ и звёзды)
-    var astro = makeChar('astro-side', 'left', '#facc15', [
-      { tag: 'path', attrs: { d: 'M45 255 L60 115 L140 115 L155 255 Z', fill: '#0b0a14', stroke: '#facc15', 'stroke-width': '2' } },
-      { tag: 'path', attrs: { d: 'M60 115 L100 145 L140 115', fill: 'none', stroke: '#facc15', 'stroke-width': '2' } },
-      { tag: 'circle', attrs: { cx: '100', cy: '82', r: '24', fill: '#0b0a14', stroke: '#facc15', 'stroke-width': '2' } },
-      { tag: 'path', attrs: { d: 'M52 66 Q100 76 148 66 L124 44 L76 44 Z', fill: '#0b0a14', stroke: '#facc15', 'stroke-width': '2' } },
-      { tag: 'path', attrs: { d: 'M76 68 L44 52 L66 76 Z M124 68 L156 52 L134 76 Z M78 82 L48 80 L68 90 Z M122 82 L152 80 L132 90 Z', fill: '#facc15', opacity: '0.85' } },
-      { tag: 'ellipse', attrs: { cx: '91', cy: '83', rx: '4', ry: '5', fill: '#000' } },
-      { tag: 'ellipse', attrs: { cx: '109', cy: '83', rx: '4', ry: '5', fill: '#000' } },
-      { tag: 'path', attrs: { d: 'M32 135 L36 148 L49 152 L36 156 L32 169 L28 156 L15 152 L28 148 Z', fill: '#fef08a' } }
-    ]);
+    var sub = document.createElement('p');
+    sub.style.cssText = 'color:#94a3b8;font-size:0.98rem;max-width:660px;margin:0 auto;';
+    sub.textContent = 'Ключевые точки «Стихийников» и «Звёздного Наследия» — от глубин Бездны до вершин Небесного Порядка.';
 
-    // Справа: Архитектор (кудри, очки, розовый костюм, глючащая трость и кубический глитч)
-    var arch = makeChar('arch-side', 'right', '#ec4899', [
-      { tag: 'path', attrs: { d: 'M55 255 L65 118 L135 118 L145 255 Z', fill: '#180914', stroke: '#ec4899', 'stroke-width': '2' } },
-      { tag: 'path', attrs: { d: 'M82 118 L100 155 L118 118', fill: 'none', stroke: '#f472b6', 'stroke-width': '2' } },
-      { tag: 'circle', attrs: { cx: '100', cy: '84', r: '23', fill: '#180914', stroke: '#ec4899', 'stroke-width': '2' } },
-      { tag: 'path', attrs: { d: 'M75 74 Q72 52 90 54 Q100 44 112 54 Q128 52 125 74', fill: 'none', stroke: '#ec4899', 'stroke-width': '3' } },
-      { tag: 'rect', attrs: { x: '82', y: '78', width: '14', height: '10', rx: '2', fill: 'none', stroke: '#f9a8d4', 'stroke-width': '2' } },
-      { tag: 'rect', attrs: { x: '104', y: '78', width: '14', height: '10', rx: '2', fill: 'none', stroke: '#f9a8d4', 'stroke-width': '2' } },
-      { tag: 'line', attrs: { x1: '96', y1: '83', x2: '104', y2: '83', stroke: '#f9a8d4', 'stroke-width': '2' } },
-      { tag: 'line', attrs: { x1: '42', y1: '130', x2: '42', y2: '255', stroke: '#ec4899', 'stroke-width': '3', 'stroke-dasharray': '10 4 4 4' } },
-      { tag: 'circle', attrs: { cx: '42', cy: '126', r: '6', fill: '#f9a8d4' } },
-      { tag: 'rect', attrs: { x: '150', y: '140', width: '14', height: '14', fill: 'none', stroke: '#ec4899', 'stroke-width': '1.5' } }
-    ]);
+    head.appendChild(tag);
+    head.appendChild(h2);
+    head.appendChild(sub);
+    wrap.appendChild(head);
 
-    window.addEventListener('resize', function() {
-      var show = window.innerWidth >= 920 ? 'block' : 'none';
-      astro.style.display = show;
-      arch.style.display = show;
+    var grid = document.createElement('div');
+    grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;';
+
+    var locations = [
+      {
+        title: '🌑 Бездна',
+        region: 'Первородная тьма • Родина Дракона',
+        color: '#a855f7',
+        desc: 'Суровый, погружённый во мрак мир, из которого родом Хранитель Тьмы. Место древних войн, где закалилась воля Дракона и дремлет сила первородных зверей.'
+      },
+      {
+        title: '🏛️ Павшая Кория',
+        region: 'Оплот Грешников Семи-Архата',
+        color: '#dc2626',
+        desc: 'Рухнувшая древняя цивилизация, ставшая базой для Рэки, Кирены, Кукловода и Вендиго. Здесь хранился Кристалл Свободы и прошла решающая битва с Грешниками.'
+      },
+      {
+        title: '🌃 Пур-Бриз',
+        region: 'Криминальная столица • «Звёздное Наследие»',
+        color: '#ff1e42',
+        desc: 'Ночной мегаполис, поделённый между синдикатами. На юге правят Парт и Лилия, в старом театре севера сидел Маэстро, а ночной эфир держит радиостанция и Отель Физароли.'
+      },
+      {
+        title: '❄️ Сноу-град',
+        region: 'Северный край • Старая гвардия',
+        color: '#38bdf8',
+        desc: 'Ледяной и беспощадный город, где выросли Парт и Василий. Суровые уличные законы и заветы предков выковали здесь самых стойких бойцов.'
+      },
+      {
+        title: '🏡 Дом Стихийников',
+        region: 'Убежище героев • Нейтральная земля',
+        color: '#2dd4bf',
+        desc: 'Главная база Дракона, Астро, Защитника и Арины, где под одной крышей уживаются даже бывшие враги вроде Кирены, строятся планы и залечиваются раны после битв.'
+      },
+      {
+        title: '☀️ Небесный Порядок',
+        region: 'Вершина мира • Четыре пути богов',
+        color: '#facc15',
+        desc: 'Высшая карающая структура, созданная Арконом, Вейром, Зордом и Минаром. Отсюда сбрасываются Небесные Шипы и рождаются существа вроде Омлера.'
+      }
+    ];
+
+    locations.forEach(function(loc) {
+      var card = document.createElement('div');
+      card.style.cssText = 'background:rgba(12,12,20,0.92);border:1px solid rgba(255,255,255,0.08);border-left:4px solid ' + loc.color + ';border-radius:16px;padding:22px;transition:transform 0.25s ease,box-shadow 0.25s ease;';
+      card.onmouseenter = function() {
+        card.style.transform = 'translateY(-4px)';
+        card.style.boxShadow = '0 10px 28px -10px ' + loc.color;
+      };
+      card.onmouseleave = function() {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+      };
+
+      var t = document.createElement('div');
+      t.style.cssText = 'font-size:1.3rem;font-weight:800;color:#ffffff;margin-bottom:6px;';
+      t.textContent = loc.title;
+
+      var r = document.createElement('div');
+      r.style.cssText = 'font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:' + loc.color + ';margin-bottom:12px;';
+      r.textContent = loc.region;
+
+      var d = document.createElement('p');
+      d.style.cssText = 'font-size:0.94rem;color:#d4d4d8;line-height:1.58;';
+      d.textContent = loc.desc;
+
+      card.appendChild(t);
+      card.appendChild(r);
+      card.appendChild(d);
+      grid.appendChild(card);
     });
+
+    wrap.appendChild(grid);
+    footer.parentNode.insertBefore(wrap, footer);
   })();
 </script>
 </body>
