@@ -1021,113 +1021,105 @@ renderCards();
 <script>
   (function() {
     var atlas = document.getElementById('world-atlas');
-    if (!atlas || document.getElementById('visual-world-map')) return;
+    if (!atlas || document.getElementById('canvas-world-map')) return;
 
-    var mapBox = document.createElement('div');
-    mapBox.id = 'visual-world-map';
-    mapBox.style.cssText = 'background:radial-gradient(circle at 50% 45%, #121024 0%, #06060b 85%);border:1px solid rgba(250,204,21,0.28);box-shadow:0 0 40px rgba(0,0,0,0.85),inset 0 0 60px rgba(168,85,247,0.12);border-radius:20px;padding:18px;margin-bottom:28px;position:relative;overflow:hidden;';
+    var box = document.createElement('div');
+    box.id = 'canvas-world-map';
+    box.style.cssText = 'background:#07070d;border:1px solid rgba(250,204,21,0.3);border-radius:18px;padding:14px;margin-bottom:26px;text-align:center;';
 
     var hint = document.createElement('div');
-    hint.style.cssText = 'text-align:center;font-size:12px;color:#94a3b8;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase;';
-    hint.textContent = '🧭 Нажми на любую точку на карте, чтобы подсветить описание мира';
-    mapBox.appendChild(hint);
+    hint.style.cssText = 'font-size:12px;color:#94a3b8;margin-bottom:10px;letter-spacing:1px;text-transform:uppercase;';
+    hint.textContent = '🧭 Интерактивная карта миров (нажми на любую точку)';
+    box.appendChild(hint);
 
-    var ns = "http://www." + "w3.org/2000/svg";
-    var svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", "0 0 900 460");
-    svg.style.cssText = 'width:100%;height:auto;display:block;border-radius:14px;background:#050509;';
+    var c = document.createElement('canvas');
+    c.width = 900;
+    c.height = 440;
+    c.style.cssText = 'width:100%;height:auto;border-radius:12px;background:#050509;cursor:pointer;display:block;';
+    box.appendChild(c);
 
-    function el(tag, attrs, text) {
-      var node = document.createElementNS(ns, tag);
-      for (var k in attrs) node.setAttribute(k, attrs[k]);
-      if (text) node.textContent = text;
-      return node;
+    var ctx = c.getContext('2d');
+    var pts = [
+      { idx: 5, name: '☀️ НЕБЕСНЫЙ ПОРЯДОК', x: 450, y: 65, col: '#facc15' },
+      { idx: 3, name: '❄️ СНОУ-ГРАД', x: 210, y: 165, col: '#38bdf8' },
+      { idx: 2, name: '🌃 ПУР-БРИЗ', x: 690, y: 170, col: '#ff1e42' },
+      { idx: 4, name: '🏡 ДОМ СТИХИЙНИКОВ', x: 355, y: 275, col: '#2dd4bf' },
+      { idx: 1, name: '🏛️ ПАВШАЯ КОРИЯ', x: 555, y: 275, col: '#dc2626' },
+      { idx: 0, name: '🌑 БЕЗДНА', x: 450, y: 390, col: '#a855f7' }
+    ];
+
+    function drawMap() {
+      ctx.fillStyle = '#05050a';
+      ctx.fillRect(0, 0, 900, 440);
+
+      // Континенты и области
+      ctx.lineWidth = 1.5;
+      ctx.fillStyle = 'rgba(250,204,21,0.12)'; ctx.strokeStyle = '#facc15';
+      ctx.beginPath(); ctx.ellipse(450, 65, 130, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = 'rgba(56,189,248,0.1)'; ctx.strokeStyle = '#38bdf8';
+      ctx.beginPath(); ctx.ellipse(210, 170, 115, 52, -0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = 'rgba(255,30,66,0.12)'; ctx.strokeStyle = '#ff1e42';
+      ctx.beginPath(); ctx.ellipse(690, 175, 115, 54, 0.15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = 'rgba(45,212,191,0.09)'; ctx.strokeStyle = '#2dd4bf';
+      ctx.beginPath(); ctx.ellipse(455, 275, 175, 52, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = 'rgba(168,85,247,0.16)'; ctx.strokeStyle = '#a855f7';
+      ctx.beginPath(); ctx.ellipse(450, 392, 210, 34, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+      // Дороги и разломы
+      ctx.setLineDash([6, 6]);
+      ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+      ctx.beginPath();
+      ctx.moveTo(450, 65); ctx.lineTo(355, 275);
+      ctx.moveTo(450, 65); ctx.lineTo(555, 275);
+      ctx.moveTo(210, 165); ctx.lineTo(355, 275);
+      ctx.moveTo(690, 170); ctx.lineTo(555, 275);
+      ctx.moveTo(355, 275); ctx.lineTo(555, 275);
+      ctx.moveTo(355, 275); ctx.lineTo(450, 390);
+      ctx.moveTo(555, 275); ctx.lineTo(450, 390);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Точки и названия
+      ctx.font = 'bold 14px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      pts.forEach(function(p) {
+        ctx.fillStyle = p.col;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 13, 0, Math.PI * 2); ctx.globalAlpha = 0.25; ctx.fill();
+        ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(p.name, p.x, p.y - 16);
+      });
     }
+    drawMap();
 
-    // Сетка координат и континенты
-    svg.appendChild(el('circle', { cx: '450', cy: '75', r: '180', fill: 'none', stroke: 'rgba(250,204,21,0.12)', 'stroke-dasharray': '6 6' }));
-    svg.appendChild(el('circle', { cx: '450', cy: '410', r: '210', fill: 'none', stroke: 'rgba(168,85,247,0.14)', 'stroke-dasharray': '4 8' }));
-
-    // Остров Небесного Порядка (верх)
-    svg.appendChild(el('polygon', { points: '370,55 450,25 530,55 495,95 405,95', fill: 'rgba(250,204,21,0.16)', stroke: '#facc15', 'stroke-width': '1.5' }));
-
-    // Северный материк (Сноу-град и Пур-Бриз)
-    svg.appendChild(el('path', { d: 'M110,130 Q210,95 310,145 Q330,210 240,235 Q130,225 110,130 Z', fill: 'rgba(56,189,248,0.1)', stroke: '#38bdf8', 'stroke-width': '1.3' }));
-    svg.appendChild(el('path', { d: 'M590,135 Q710,105 795,165 Q785,245 670,240 Q575,215 590,135 Z', fill: 'rgba(255,30,66,0.12)', stroke: '#ff1e42', 'stroke-width': '1.3' }));
-
-    // Центральные земли (Дом Стихийников и Павшая Кория)
-    svg.appendChild(el('path', { d: 'M290,260 Q450,225 610,265 Q590,340 450,345 Q310,335 290,260 Z', fill: 'rgba(45,212,191,0.09)', stroke: '#2dd4bf', 'stroke-width': '1.3' }));
-
-    // Разлом Бездны (низ)
-    svg.appendChild(el('path', { d: 'M240,415 Q450,365 660,415 L610,448 L290,448 Z', fill: 'rgba(168,85,247,0.18)', stroke: '#a855f7', 'stroke-width': '1.5' }));
-
-    // Пути и разломы между мирами
-    var routes = [
-      'M450,95 L450,255',
-      'M230,185 L370,275',
-      'M670,190 L530,275',
-      'M370,285 L530,285',
-      'M450,315 L450,395'
-    ];
-    routes.forEach(function(d) {
-      svg.appendChild(el('path', { d: d, fill: 'none', stroke: 'rgba(255,255,255,0.22)', 'stroke-width': '1.5', 'stroke-dasharray': '5 5' }));
+    var cards = [];
+    atlas.querySelectorAll('div > div').forEach(function(el) {
+      if (el.style && el.style.borderLeft) cards.push(el);
     });
 
-    var points = [
-      { idx: 5, name: '☀️ НЕБЕСНЫЙ ПОРЯДОК', x: 450, y: 65, color: '#facc15' },
-      { idx: 3, name: '❄️ СНОУ-ГРАД', x: 215, y: 175, color: '#38bdf8' },
-      { idx: 2, name: '🌃 ПУР-БРИЗ', x: 685, y: 180, color: '#ff1e42' },
-      { idx: 4, name: '🏡 ДОМ СТИХИЙНИКОВ', x: 365, y: 285, color: '#2dd4bf' },
-      { idx: 1, name: '🏛️ ПАВШАЯ КОРИЯ', x: 545, y: 285, color: '#dc2626' },
-      { idx: 0, name: '🌑 БЕЗДНА', x: 450, y: 412, color: '#a855f7' }
-    ];
+    c.onclick = function(e) {
+      var rect = c.getBoundingClientRect();
+      var mx = (e.clientX - rect.left) * (900 / rect.width);
+      var my = (e.clientY - rect.top) * (440 / rect.height);
+      pts.forEach(function(p) {
+        if (Math.hypot(mx - p.x, my - p.y) < 38 && cards[p.idx]) {
+          cards.forEach(function(card, i) {
+            card.style.boxShadow = i === p.idx ? ('0 0 28px ' + p.col) : '';
+            card.style.transform = i === p.idx ? 'translateY(-5px)' : '';
+          });
+          cards[p.idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    };
 
-    var cards = atlas.querySelectorAll('div > div');
-    var locCards = [];
-    cards.forEach(function(c) {
-      if (c.style && c.style.borderLeft) locCards.push(c);
-    });
-
-    points.forEach(function(pt) {
-      var g = el('g', { style: 'cursor:pointer;' });
-      var pulse = el('circle', { cx: pt.x, cy: pt.y, r: '14', fill: pt.color, opacity: '0.25' });
-      var dot = el('circle', { cx: pt.x, cy: pt.y, r: '6.5', fill: pt.color, stroke: '#ffffff', 'stroke-width': '2' });
-      var lbl = el('text', {
-        x: pt.x,
-        y: pt.y - 16,
-        'text-anchor': 'middle',
-        fill: '#ffffff',
-        'font-size': '13',
-        'font-weight': '800',
-        'letter-spacing': '0.8'
-      }, pt.name);
-
-      g.appendChild(pulse);
-      g.appendChild(dot);
-      g.appendChild(lbl);
-
-      g.onclick = function() {
-        locCards.forEach(function(card, i) {
-          if (i === pt.idx) {
-            card.style.transform = 'translateY(-6px) scale(1.02)';
-            card.style.boxShadow = '0 0 30px ' + pt.color;
-            card.style.borderColor = pt.color;
-            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          } else {
-            card.style.transform = '';
-            card.style.boxShadow = '';
-            card.style.borderColor = 'rgba(255,255,255,0.08)';
-          }
-        });
-      };
-
-      svg.appendChild(g);
-    });
-
-    mapBox.appendChild(svg);
-    var grid = atlas.lastChild;
-    atlas.insertBefore(mapBox, grid);
+    atlas.insertBefore(box, atlas.lastChild);
   })();
-</script>
-</body>
-</html>
+ </script>
+ </body>
+ </html>
