@@ -1511,23 +1511,9 @@ sections.insertBefore(wBox, sections.children.item(1));
 };
 }
 })();
-</script>
-
 <script>
   (function() {
-    var old = document.getElementById('arch-art-left');
-    if (old) old.remove();
-
-    var wrap = document.createElement('div');
-    wrap.id = 'arch-art-left';
-    wrap.style.cssText = 'position:absolute;left:0;top:110px;width:420px;max-width:45vw;height:2120px;pointer-events:none;z-index:-1;opacity:0.96;';
-    if (window.innerWidth < 820) wrap.style.display = 'none';
-
     var ns = "http://www." + "w3.org/2000/svg";
-    var svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", "0 0 420 2120");
-    svg.setAttribute("width", "100%");
-    svg.setAttribute("height", "100%");
 
     function add(parent, tag, attrs) {
       var el = document.createElementNS(ns, tag);
@@ -1536,122 +1522,198 @@ sections.insertBefore(wBox, sections.children.item(1));
       return el;
     }
 
-    var defs = add(svg, 'defs', {});
-
-    function makeGrad(id, stops, x2, y2) {
+    function makeGrad(defs, id, stops, x2, y2) {
       var g = add(defs, 'linearGradient', { id: id, x1: '0%', y1: '0%', x2: x2 || '100%', y2: y2 || '100%' });
       stops.forEach(function(s) { add(g, 'stop', { offset: s[0], 'stop-color': s[1] }); });
     }
 
-    makeGrad('AL_suitM', [['0%', '#f472b6'], ['45%', '#db2777'], ['85%', '#9d174d'], ['100%', '#4c0519']]);
-    makeGrad('AL_suitS', [['0%', '#831843'], ['100%', '#270414']]);
-    makeGrad('AL_vestM', [['0%', '#500724'], ['100%', '#1f020e']]);
-    makeGrad('AL_hatM', [['0%', '#3f1128'], ['50%', '#1f0613'], ['100%', '#090206']]);
-    makeGrad('AL_shirtM', [['0%', '#ffffff'], ['70%', '#fbcfe8'], ['100%', '#f472b6']], '100%', '0%');
-    makeGrad('AL_hairB', [['0%', '#78350f'], ['60%', '#451a03'], ['100%', '#1c0a00']]);
-    makeGrad('AL_skinG', [['0%', '#ffedd8'], ['70%', '#f3d5b5'], ['100%', '#d4a373']]);
+    // 1. АСТРО СПРАВА
+    var oldR = document.getElementById('astro-art-right');
+    if (oldR) oldR.remove();
 
-    makeGrad('AD_suitM', [['0%', '#581c87'], ['45%', '#2e1065'], ['100%', '#05010a']]);
-    makeGrad('AD_suitS', [['0%', '#1e0536'], ['100%', '#020005']]);
-    makeGrad('AD_vestM', [['0%', '#18181b'], ['100%', '#050507']]);
-    makeGrad('AD_hatM', [['0%', '#2e1065'], ['50%', '#13052b'], ['100%', '#030108']]);
-    makeGrad('AD_shirtM', [['0%', '#27272a'], ['70%', '#18181b'], ['100%', '#09090b']], '100%', '0%');
-    makeGrad('AD_hairB', [['0%', '#27272a'], ['60%', '#18181b'], ['100%', '#050507']]);
-    makeGrad('AD_skinG', [['0%', '#71717a'], ['70%', '#52525b'], ['100%', '#27272a']]);
+    var wrapR = document.createElement('div');
+    wrapR.id = 'astro-art-right';
+    wrapR.style.cssText = 'position:absolute;right:0;top:110px;width:410px;max-width:45vw;height:2120px;pointer-events:none;z-index:-1;opacity:0.95;';
+    if (window.innerWidth < 820) wrapR.style.display = 'none';
 
-    function buildArchitectFigure(parent, isDark) {
-      var p = isDark ? 'AD_' : 'AL_';
-      var strokeMain = isDark ? '#9333ea' : '#f9a8d4';
-      var strokeSub = isDark ? '#6b21a8' : '#f472b6';
-      var accentCol = isDark ? '#be123c' : '#fef08a';
-      var glitchCol = isDark ? '#f43f5e' : '#38bdf8';
+    var svgR = document.createElementNS(ns, "svg");
+    svgR.setAttribute("viewBox", "0 0 420 2120");
+    svgR.setAttribute("width", "100%");
+    svgR.setAttribute("height", "100%");
+    var defsR = add(svgR, 'defs', {});
 
-      add(parent, 'rect', { x: '65', y: '95', width: '185', height: '185', fill: 'none', stroke: isDark ? 'rgba(147,51,234,0.2)' : 'rgba(244,114,182,0.22)', 'stroke-width': '1.3', 'stroke-dasharray': '7 5', transform: 'rotate(15 157 187)' });
-      add(parent, 'rect', { x: '310', y: '145', width: '30', height: '30', fill: 'none', stroke: glitchCol, 'stroke-width': '1.5', opacity: '0.6', transform: 'rotate(24 325 160)' });
+    makeGrad(defsR, 'L_cloakM', [['0%', '#3b82f6'], ['42%', '#1d4ed8'], ['82%', '#1e3a8a'], ['100%', '#091128']]);
+    makeGrad(defsR, 'L_cloakS', [['0%', '#172554'], ['100%', '#040812']]);
+    makeGrad(defsR, 'L_hatM', [['0%', '#60a5fa'], ['48%', '#2563eb'], ['100%', '#0f172a']]);
+    makeGrad(defsR, 'L_tunM', [['0%', '#ffffff'], ['60%', '#cbd5e1'], ['100%', '#64748b']], '100%', '0%');
+    makeGrad(defsR, 'L_hairB', [['0%', '#faedcd'], ['55%', '#d5bdaf'], ['100%', '#8d6e63']]);
+    makeGrad(defsR, 'L_skinG', [['0%', '#ffedd8'], ['70%', '#f3d5b5'], ['100%', '#d4a373']]);
 
-      add(parent, 'path', { d: 'M116 580 L104 1055 L186 1055 L196 695 L208 1055 L284 1055 L270 580 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeSub, 'stroke-width': '1.8' });
-      add(parent, 'path', { d: 'M146 600 L141 1045 M242 600 L246 1045', fill: 'none', stroke: strokeMain, 'stroke-width': '1.5', opacity: '0.55' });
-      add(parent, 'path', { d: 'M165 690 L196 710 L225 690', fill: 'none', stroke: '#09090f', 'stroke-width': '1.5', opacity: '0.5' });
+    makeGrad(defsR, 'D_cloakM', [['0%', '#4c1d95'], ['45%', '#1e1b4b'], ['100%', '#030206']]);
+    makeGrad(defsR, 'D_cloakS', [['0%', '#130724'], ['100%', '#020104']]);
+    makeGrad(defsR, 'D_hatM', [['0%', '#581c87'], ['50%', '#2e1065'], ['100%', '#05020a']]);
+    makeGrad(defsR, 'D_tunM', [['0%', '#18181b'], ['65%', '#09090b'], ['100%', '#030305']], '100%', '0%');
+    makeGrad(defsR, 'D_hairB', [['0%', '#3f3f46'], ['55%', '#18181b'], ['100%', '#09090b']]);
+    makeGrad(defsR, 'D_skinG', [['0%', '#71717a'], ['70%', '#52525b'], ['100%', '#27272a']]);
 
-      add(parent, 'path', { d: 'M104 316 L154 304 L236 304 L286 316 L296 648 L202 658 L96 648 Z', fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '2', 'stroke-linejoin': 'round' });
-      add(parent, 'path', { d: 'M146 340 L140 620 M248 340 L254 620', fill: 'none', stroke: strokeSub, 'stroke-width': '1.3', opacity: '0.7' });
+    function buildAstro(parent, isDark) {
+      var p = isDark ? 'D_' : 'L_';
+      var strokeMain = isDark ? '#7e22ce' : '#60a5fa';
+      var strokeSub = isDark ? '#6b21a8' : '#38bdf8';
+      var goldCol = isDark ? '#9f1239' : '#facc15';
+      var goldLight = isDark ? '#e11d48' : '#fef08a';
 
-      add(parent, 'path', { d: 'M160 304 L232 304 L224 468 L198 486 L172 468 Z', fill: 'url(#' + p + 'vestM)', stroke: strokeMain, 'stroke-width': '1.4' });
-      add(parent, 'path', { d: 'M172 304 L220 304 L208 386 L186 386 Z', fill: 'url(#' + p + 'shirtM)' });
-      add(parent, 'path', { d: 'M190 310 L204 310 L209 384 L197 396 L186 384 Z', fill: isDark ? '#09090b' : '#831843', stroke: accentCol, 'stroke-width': '1.2' });
-      add(parent, 'path', { d: 'M174 432 Q198 452 222 430', fill: 'none', stroke: accentCol, 'stroke-width': '1.6', 'stroke-dasharray': '3 2' });
-      add(parent, 'circle', { cx: '198', cy: '442', r: '3', fill: accentCol });
+      add(parent, 'circle', { cx: '245', cy: '195', r: '140', fill: 'none', stroke: isDark ? 'rgba(126,34,206,0.18)' : 'rgba(96,165,250,0.2)', 'stroke-width': '1.2', 'stroke-dasharray': '6 6' });
+      add(parent, 'path', { d: 'M420 130 C275 185, 135 125, 35 235 C130 165, 260 225, 420 185 Z', fill: isDark ? 'rgba(88,28,135,0.16)' : 'rgba(59,130,246,0.18)' });
+      add(parent, 'path', { d: 'M275 292 C355 435, 405 720, 420 1055 L155 1055 C175 790, 200 520, 225 302 Z', fill: 'url(#' + p + 'cloakS)', stroke: isDark ? '#3b0764' : '#1e3a8a', 'stroke-width': '2' });
+      add(parent, 'path', { d: 'M172 308 L152 1055 L344 1055 L322 308 Z', fill: 'url(#' + p + 'tunM)' });
+      add(parent, 'path', { d: 'M198 308 L180 1055 L212 1055 L224 308 Z', fill: isDark ? '#050208' : '#0b132b', stroke: goldCol, 'stroke-width': '1.3' });
+      add(parent, 'path', { d: 'M164 522 Q242 546 332 526 L337 568 Q242 588 160 564 Z', fill: isDark ? '#040208' : '#090e1d', stroke: strokeMain, 'stroke-width': '1.5' });
+      add(parent, 'rect', { x: '188', y: '532', width: '20', height: '24', rx: '3', fill: 'none', stroke: goldCol, 'stroke-width': '1.8' });
 
-      add(parent, 'path', { d: 'M154 304 L198 486 L142 426 L156 392 L144 378 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeMain, 'stroke-width': '1.6', 'stroke-linejoin': 'round' });
-      add(parent, 'path', { d: 'M238 304 L198 486 L252 426 L238 392 L250 378 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeMain, 'stroke-width': '1.6', 'stroke-linejoin': 'round' });
-      add(parent, 'line', { x1: '198', y1: '486', x2: '198', y2: '656', stroke: strokeSub, 'stroke-width': '1.8' });
-      add(parent, 'circle', { cx: '214', cy: '510', r: '4.5', fill: accentCol });
-      add(parent, 'circle', { cx: '214', cy: '550', r: '4.5', fill: accentCol });
-      add(parent, 'circle', { cx: '214', cy: '590', r: '4.5', fill: accentCol });
-      add(parent, 'circle', { cx: '182', cy: '510', r: '4.5', fill: accentCol });
-      add(parent, 'circle', { cx: '182', cy: '550', r: '4.5', fill: accentCol });
-      add(parent, 'path', { d: 'M228 386 L262 386 L260 396 L228 396 Z', fill: accentCol, opacity: '0.85' });
+      add(parent, 'path', { d: 'M308 308 C345 318, 368 360, 376 465 L352 468 C344 385, 326 346, 298 332 Z', fill: isDark ? '#050208' : '#0b132b', stroke: strokeSub, 'stroke-width': '1.6' });
+      add(parent, 'path', { d: 'M186 306 C142 312, 118 342, 114 398 C110 462, 116 530, 124 602 L152 602 C148 532, 146 468, 152 406 C156 372, 172 348, 196 338 Z', fill: isDark ? '#050208' : '#0b132b', stroke: strokeSub, 'stroke-width': '1.8' });
+      add(parent, 'path', { d: 'M122 584 L154 586 L153 604 L123 602 Z', fill: isDark ? '#2e1065' : '#1e3a8a', stroke: goldCol, 'stroke-width': '1.4' });
+      add(parent, 'path', { d: 'M125 603 L120 632 C119 638, 124 641, 127 636 L131 622 L130 645 C130 650, 135 651, 136 645 L139 623 L140 643 C140 648, 145 648, 145 642 L147 621 L149 636 C150 640, 154 639, 154 634 L151 604 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.2', 'stroke-linejoin': 'round' });
 
-      add(parent, 'polygon', { points: '104,316 74,328 66,458 98,460 112,350', fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '1.8', 'stroke-linejoin': 'round' });
-      add(parent, 'polygon', { points: '66,458 68,594 96,594 98,460', fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '1.8', 'stroke-linejoin': 'round' });
-      add(parent, 'path', { d: 'M68 456 L96 462 M72 466 L94 470', stroke: strokeSub, 'stroke-width': '1.5' });
-      add(parent, 'rect', { x: '68', y: '584', width: '28', height: '14', fill: 'url(#' + p + 'shirtM)', stroke: accentCol, 'stroke-width': '1.3' });
-      add(parent, 'circle', { cx: '75', cy: '591', r: '2.5', fill: accentCol });
-      add(parent, 'path', { d: 'M70 598 L67 628 L72 630 L74 614 L75 638 L80 638 L81 615 L83 636 L88 636 L88 614 L91 628 L95 626 L94 598 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.2', 'stroke-linejoin': 'round' });
+      add(parent, 'path', { d: 'M218 244 L264 252 L272 314 L210 308 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.4' });
+      add(parent, 'path', { d: 'M196 274 L282 282 L288 324 L190 316 Z', fill: isDark ? '#050208' : '#0f172a', stroke: strokeMain, 'stroke-width': '1.8' });
 
-      add(parent, 'polygon', { points: '286,316 322,332 332,452 298,454 278,354', fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '1.8', 'stroke-linejoin': 'round' });
-      add(parent, 'polygon', { points: '332,452 316,512 288,506 298,454', fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '1.8', 'stroke-linejoin': 'round' });
-      add(parent, 'path', { d: 'M300 452 L330 456', stroke: strokeSub, 'stroke-width': '1.6' });
-      add(parent, 'polygon', { points: '316,502 313,516 286,510 289,496', fill: 'url(#' + p + 'shirtM)', stroke: accentCol, 'stroke-width': '1.3' });
-      add(parent, 'path', { d: 'M286 510 L284 528 L312 530 L314 514 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.3', 'stroke-linejoin': 'round' });
-
-      add(parent, 'circle', { cx: '298', cy: '518', r: '13', fill: accentCol, stroke: strokeMain, 'stroke-width': '2' });
-      add(parent, 'line', { x1: '298', y1: '531', x2: '298', y2: '1055', stroke: '#09090f', 'stroke-width': '7' });
-      add(parent, 'line', { x1: '298', y1: '531', x2: '298', y2: '1055', stroke: strokeMain, 'stroke-width': '2.4', 'stroke-dasharray': '18 6 5 6' });
-      add(parent, 'rect', { x: '282', y: '615', width: '32', height: '5', fill: glitchCol, opacity: '0.85' });
-      add(parent, 'rect', { x: '288', y: '740', width: '28', height: '4', fill: strokeMain, opacity: '0.85' });
-      add(parent, 'rect', { x: '278', y: '885', width: '36', height: '6', fill: glitchCol, opacity: '0.8' });
-
-      add(parent, 'rect', { x: '178', y: '242', width: '36', height: '66', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.4' });
-      add(parent, 'path', { d: 'M178 244 Q196 264 214 248 L214 268 Q196 276 178 264 Z', fill: isDark ? 'rgba(0,0,0,0.5)' : 'rgba(156,102,68,0.36)' });
-      add(parent, 'line', { x1: '188', y1: '266', x2: '186', y2: '296', stroke: isDark ? '#3f3f46' : '#c68b59', 'stroke-width': '1.2' });
-      add(parent, 'polygon', { points: '166,282 196,318 226,282 216,274 196,296 176,274', fill: 'url(#' + p + 'shirtM)', stroke: strokeMain, 'stroke-width': '1.6', 'stroke-linejoin': 'round' });
-
-      add(parent, 'path', {
-        d: 'M162 178 C162 134, 228 134, 230 178 C232 214, 222 246, 198 256 C174 248, 160 220, 162 178 Z',
-        fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.6'
-      });
-      add(parent, 'path', { d: 'M162 192 C152 190, 152 214, 163 216', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.4' });
-      add(parent, 'path', { d: 'M216 196 L223 213 L214 217', fill: 'none', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.6', 'stroke-linecap': 'round' });
+      add(parent, 'path', { d: 'M202 175 C202 144, 272 144, 274 182 C276 216, 264 246, 234 256 C213 258, 198 238, 194 220 L188 212 L196 202 C197 191, 202 182, 202 175 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.5' });
+      add(parent, 'path', { d: 'M260 200 C270 198, 272 220, 260 222', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.4' });
 
       if (isDark) {
-        add(parent, 'line', { x1: '198', y1: '188', x2: '222', y2: '192', stroke: '#09090b', 'stroke-width': '2.4', 'stroke-linecap': 'round' });
-        add(parent, 'ellipse', { cx: '210', cy: '199', rx: '4.4', ry: '5', fill: '#000000' });
-        add(parent, 'line', { x1: '200', y1: '234', x2: '216', y2: '234', stroke: '#18181b', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
+        add(parent, 'line', { x1: '201', y1: '190', x2: '221', y2: '192', stroke: '#09090b', 'stroke-width': '2.2', 'stroke-linecap': 'round' });
+        add(parent, 'ellipse', { cx: '211', cy: '202', rx: '4.6', ry: '6.2', fill: '#000000' });
+        add(parent, 'line', { x1: '202', y1: '232', x2: '217', y2: '232', stroke: '#18181b', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
       } else {
-        add(parent, 'line', { x1: '196', y1: '186', x2: '224', y2: '193', stroke: '#290d02', 'stroke-width': '2.6', 'stroke-linecap': 'round' });
-        add(parent, 'line', { x1: '198', y1: '196', x2: '222', y2: '198', stroke: '#09090f', 'stroke-width': '2.2', 'stroke-linecap': 'round' });
-add(parent, 'ellipse', { cx: '210', cy: '201', rx: '4.5', ry: '4.2', fill: '#1e1b4b' });
-add(parent, 'circle', { cx: '212', cy: '200', r: '1.3', fill: '#f43f5e' });
-add(parent, 'path', { d: 'M200 234 L211 234 L220 229', fill: 'none', stroke: '#7c2d12', 'stroke-width': '1.9', 'stroke-linecap': 'round' });
+        add(parent, 'path', { d: 'M202 191 Q211 185 222 190', fill: 'none', stroke: '#6f4e37', 'stroke-width': '2.2', 'stroke-linecap': 'round' });
+        add(parent, 'ellipse', { cx: '211', cy: '202', rx: '4.8', ry: '6.5', fill: '#05070f' });
+        add(parent, 'circle', { cx: '209.5', cy: '199.5', r: '1.8', fill: '#7dd3fc' });
+        add(parent, 'path', { d: 'M202 231 Q211 235 219 231', fill: 'none', stroke: '#9c6644', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
+      }
+
+      add(parent, 'path', { d: 'M194 170 L173 186 L191 193 L177 212 L198 207 L206 186 L219 198 L228 180 L241 200 L248 182 L258 214 L251 236 L271 226 L269 244 L290 232 L278 208 L294 198 L276 178 L288 162 L265 156 Z', fill: 'url(#' + p + 'hairB)', stroke: isDark ? '#09090b' : '#8d6e63', 'stroke-width': '1.5', 'stroke-linejoin': 'round' });
+      add(parent, 'path', { d: 'M186 170 C202 95, 246 30, 314 22 C354 18, 376 52, 364 98 C354 68, 330 56, 296 72 C280 108, 284 142, 290 176 Q238 158 186 170 Z', fill: 'url(#' + p + 'hatM)', stroke: strokeMain, 'stroke-width': '2.2', 'stroke-linejoin': 'round' });
+      add(parent, 'path', { d: 'M192 168 Q230 118 280 174 Q236 158 192 168 Z', fill: isDark ? '#3b0764' : '#3b82f6', stroke: isDark ? '#9333ea' : '#bfdbfe', 'stroke-width': '1.6' });
+      add(parent, 'circle', { cx: '228', cy: '144', r: '4.5', fill: goldCol, stroke: goldLight, 'stroke-width': '1.2' });
+      add(parent, 'circle', { cx: '363', cy: '104', r: '13', fill: goldCol, stroke: goldLight, 'stroke-width': '1.6' });
+
+      add(parent, 'path', { d: 'M194 304 C132 314, 96 365, 84 685 C136 658, 178 622, 212 562 L228 342 Z', fill: 'url(#' + p + 'cloakM)', stroke: strokeMain, 'stroke-width': '2' });
+      add(parent, 'path', { d: 'M278 306 C338 318, 376 385, 392 790 C334 758, 288 692, 254 585 L234 342 Z', fill: 'url(#' + p + 'cloakM)', stroke: strokeMain, 'stroke-width': '2' });
+      add(parent, 'circle', { cx: '154', cy: '342', r: '5.5', fill: goldCol });
+      add(parent, 'circle', { cx: '148', cy: '366', r: '5.5', fill: goldCol });
+      add(parent, 'circle', { cx: '214', cy: '356', r: '10.5', fill: goldCol, stroke: goldLight, 'stroke-width': '1.8' });
+      add(parent, 'path', { d: 'M214 366 L201 424 L227 424 Z', fill: goldCol, stroke: goldLight, 'stroke-width': '1.2' });
+    }
+
+    buildAstro(add(svgR, 'g', {}), false);
+    add(svgR, 'line', { x1: '100', y1: '1058', x2: '420', y2: '1058', stroke: '#38bdf8', 'stroke-width': '2', 'stroke-dasharray': '10 6', opacity: '0.6' });
+    buildAstro(add(svgR, 'g', { transform: 'translate(0, 2116) scale(1, -1)', opacity: '0.88' }), true);
+    wrapR.appendChild(svgR);
+    document.body.appendChild(wrapR);
+
+    // 2. АРХИТЕКТОР СЛЕВА
+    var oldL = document.getElementById('arch-art-left');
+    if (oldL) oldL.remove();
+
+    var wrapL = document.createElement('div');
+    wrapL.id = 'arch-art-left';
+    wrapL.style.cssText = 'position:absolute;left:0;top:110px;width:420px;max-width:45vw;height:2120px;pointer-events:none;z-index:-1;opacity:0.96;';
+    if (window.innerWidth < 820) wrapL.style.display = 'none';
+
+    var svgL = document.createElementNS(ns, "svg");
+    svgL.setAttribute("viewBox", "0 0 420 2120");
+    svgL.setAttribute("width", "100%");
+    svgL.setAttribute("height", "100%");
+    var defsL = add(svgL, 'defs', {});
+
+    makeGrad(defsL, 'AL_suitM', [['0%', '#f472b6'], ['45%', '#db2777'], ['85%', '#9d174d'], ['100%', '#4c0519']]);
+    makeGrad(defsL, 'AL_suitS', [['0%', '#831843'], ['100%', '#270414']]);
+    makeGrad(defsL, 'AL_vestM', [['0%', '#500724'], ['100%', '#1f020e']]);
+    makeGrad(defsL, 'AL_hatM', [['0%', '#3f1128'], ['50%', '#1f0613'], ['100%', '#090206']]);
+    makeGrad(defsL, 'AL_shirtM', [['0%', '#ffffff'], ['70%', '#fbcfe8'], ['100%', '#f472b6']], '100%', '0%');
+    makeGrad(defsL, 'AL_hairB', [['0%', '#78350f'], ['60%', '#451a03'], ['100%', '#1c0a00']]);
+    makeGrad(defsL, 'AL_skinG', [['0%', '#ffedd8'], ['70%', '#f3d5b5'], ['100%', '#d4a373']]);
+
+    makeGrad(defsL, 'AD_suitM', [['0%', '#581c87'], ['45%', '#2e1065'], ['100%', '#05010a']]);
+    makeGrad(defsL, 'AD_suitS', [['0%', '#1e0536'], ['100%', '#020005']]);
+makeGrad(defsL, 'AD_vestM', [['0%', '#18181b'], ['100%', '#050507']]);
+makeGrad(defsL, 'AD_hatM', [['0%', '#2e1065'], ['50%', '#13052b'], ['100%', '#030108']]);
+makeGrad(defsL, 'AD_shirtM', [['0%', '#27272a'], ['70%', '#18181b'], ['100%', '#09090b']], '100%', '0%');
+makeGrad(defsL, 'AD_hairB', [['0%', '#27272a'], ['60%', '#18181b'], ['100%', '#050507']]);
+makeGrad(defsL, 'AD_skinG', [['0%', '#71717a'], ['70%', '#52525b'], ['100%', '#27272a']]);
+function buildArchitect(parent, isDark) {
+var p = isDark ? 'AD_' : 'AL_';
+var strokeMain = isDark ? '#9333ea' : '#f9a8d4';
+var strokeSub = isDark ? '#6b21a8' : '#f472b6';
+var accentCol = isDark ? '#be123c' : '#fef08a';
+var glitchCol = isDark ? '#f43f5e' : '#38bdf8';
+add(parent, 'rect', { x: '65', y: '95', width: '185', height: '185', fill: 'none', stroke: isDark ? 'rgba(147,51,234,0.2)' : 'rgba(244,114,182,0.22)', 'stroke-width': '1.3', 'stroke-dasharray': '7 5', transform: 'rotate(15 157 187)' });
+add(parent, 'rect', { x: '310', y: '145', width: '30', height: '30', fill: 'none', stroke: glitchCol, 'stroke-width': '1.5', opacity: '0.6', transform: 'rotate(24 325 160)' });
+add(parent, 'path', { d: 'M116 580 L104 1055 L186 1055 L196 695 L208 1055 L284 1055 L270 580 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeSub, 'stroke-width': '1.8' });
+add(parent, 'path', { d: 'M146 600 L141 1045 M242 600 L246 1045', fill: 'none', stroke: strokeMain, 'stroke-width': '1.5', opacity: '0.55' });
+add(parent, 'path', { d: 'M104 316 L154 304 L236 304 L286 316 L296 648 L202 658 L96 648 Z', fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '2', 'stroke-linejoin': 'round' });
+add(parent, 'path', { d: 'M160 304 L232 304 L224 468 L198 486 L172 468 Z', fill: 'url(#' + p + 'vestM)', stroke: strokeMain, 'stroke-width': '1.4' });
+add(parent, 'path', { d: 'M172 304 L220 304 L208 386 L186 386 Z', fill: 'url(#' + p + 'shirtM)' });
+add(parent, 'path', { d: 'M190 310 L204 310 L209 384 L197 396 L186 384 Z', fill: isDark ? '#09090b' : '#831843', stroke: accentCol, 'stroke-width': '1.2' });
+add(parent, 'path', { d: 'M174 432 Q198 452 222 430', fill: 'none', stroke: accentCol, 'stroke-width': '1.6', 'stroke-dasharray': '3 2' });
+add(parent, 'path', { d: 'M154 304 L198 486 L142 426 L156 392 L144 378 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeMain, 'stroke-width': '1.6', 'stroke-linejoin': 'round' });
+add(parent, 'path', { d: 'M238 304 L198 486 L252 426 L238 392 L250 378 Z', fill: 'url(#' + p + 'suitS)', stroke: strokeMain, 'stroke-width': '1.6', 'stroke-linejoin': 'round' });
+add(parent, 'line', { x1: '198', y1: '486', x2: '198', y2: '656', stroke: strokeSub, 'stroke-width': '1.8' });
+add(parent, 'circle', { cx: '214', cy: '510', r: '4.5', fill: accentCol });
+add(parent, 'circle', { cx: '214', cy: '550', r: '4.5', fill: accentCol });
+add(parent, 'circle', { cx: '182', cy: '510', r: '4.5', fill: accentCol });
+add(parent, 'circle', { cx: '182', cy: '550', r: '4.5', fill: accentCol });
+add(parent, 'polygon', { points: '104,316 74,328 66,458 98,460 112,350', fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '1.8', 'stroke-linejoin': 'round' });
+add(parent, 'polygon', { points: '66,458 68,594 96,594 98,460', fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '1.8', 'stroke-linejoin': 'round' });
+add(parent, 'rect', { x: '68', y: '584', width: '28', height: '14', fill: 'url(#' + p + 'shirtM)', stroke: accentCol, 'stroke-width': '1.3' });
+add(parent, 'path', { d: 'M70 598 L67 628 L72 630 L74 614 L75 638 L80 638 L81 615 L83 636 L88 636 L88 614 L91 628 L95 626 L94 598 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.2', 'stroke-linejoin': 'round' });
+add(parent, 'polygon', { points: '286,316 322,332 332,452 298,454 278,354', fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '1.8', 'stroke-linejoin': 'round' });
+add(parent, 'polygon', { points: '332,452 316,512 288,506 298,454', fill: 'url(#' + p + 'suitM)', stroke: strokeMain, 'stroke-width': '1.8', 'stroke-linejoin': 'round' });
+add(parent, 'polygon', { points: '316,502 313,516 286,510 289,496', fill: 'url(#' + p + 'shirtM)', stroke: accentCol, 'stroke-width': '1.3' });
+add(parent, 'path', { d: 'M286 510 L284 528 L312 530 L314 514 Z', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.3', 'stroke-linejoin': 'round' });
+add(parent, 'circle', { cx: '298', cy: '518', r: '13', fill: accentCol, stroke: strokeMain, 'stroke-width': '2' });
+add(parent, 'line', { x1: '298', y1: '531', x2: '298', y2: '1055', stroke: '#09090f', 'stroke-width': '7' });
+add(parent, 'line', { x1: '298', y1: '531', x2: '298', y2: '1055', stroke: strokeMain, 'stroke-width': '2.4', 'stroke-dasharray': '18 6 5 6' });
+add(parent, 'rect', { x: '282', y: '615', width: '32', height: '5', fill: glitchCol, opacity: '0.85' });
+add(parent, 'rect', { x: '288', y: '740', width: '28', height: '4', fill: strokeMain, opacity: '0.85' });
+add(parent, 'rect', { x: '278', y: '885', width: '36', height: '6', fill: glitchCol, opacity: '0.8' });
+add(parent, 'rect', { x: '178', y: '242', width: '36', height: '66', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.4' });
+add(parent, 'path', { d: 'M178 244 Q196 264 214 248 L214 268 Q196 276 178 264 Z', fill: isDark ? 'rgba(0,0,0,0.5)' : 'rgba(156,102,68,0.36)' });
+add(parent, 'polygon', { points: '166,282 196,318 226,282 216,274 196,296 176,274', fill: 'url(#' + p + 'shirtM)', stroke: strokeMain, 'stroke-width': '1.6', 'stroke-linejoin': 'round' });
+add(parent, 'path', {
+d: 'M166 172 C166 138, 224 138, 226 174 C227 196, 224 218, 214 234 L198 252 L176 238 C166 222, 165 196, 166 172 Z',
+fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.6', 'stroke-linejoin': 'round'
+});
+add(parent, 'path', { d: 'M166 190 C157 188, 157 212, 167 214', fill: 'url(#' + p + 'skinG)', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.4' });
+add(parent, 'path', { d: 'M214 192 L221 209 L213 213', fill: 'none', stroke: isDark ? '#3f3f46' : '#b08968', 'stroke-width': '1.6', 'stroke-linecap': 'round' });
+if (isDark) {
+add(parent, 'line', { x1: '194', y1: '186', x2: '220', y2: '188', stroke: '#09090b', 'stroke-width': '2.4', 'stroke-linecap': 'round' });
+add(parent, 'ellipse', { cx: '207', cy: '198', rx: '4.3', ry: '4.5', fill: '#000000' });
+add(parent, 'line', { x1: '199', y1: '230', x2: '215', y2: '230', stroke: '#18181b', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
+} else {
+add(parent, 'line', { x1: '194', y1: '183', x2: '222', y2: '189', stroke: '#290d02', 'stroke-width': '2.6', 'stroke-linecap': 'round' });
+add(parent, 'line', { x1: '195', y1: '193', x2: '220', y2: '195', stroke: '#09090f', 'stroke-width': '2.2', 'stroke-linecap': 'round' });
+add(parent, 'ellipse', { cx: '207', cy: '198', rx: '4.5', ry: '4', fill: '#1e1b4b' });
+add(parent, 'circle', { cx: '209', cy: '197', r: '1.3', fill: '#f43f5e' });
+add(parent, 'path', { d: 'M199 229 L210 229 L218 225', fill: 'none', stroke: '#7c2d12', 'stroke-width': '1.9', 'stroke-linecap': 'round' });
 }
 add(parent, 'path', {
-d: 'M158 182 C152 152, 166 130, 194 128 C218 126, 234 142, 232 162 C220 150, 200 148, 184 154 C172 160, 166 176, 162 194 Z',
+d: 'M162 184 C156 164, 164 142, 186 138 C206 134, 226 144, 230 164 C222 156, 212 156, 204 166 C198 156, 186 156, 178 168 C172 178, 168 192, 165 206 Z',
 fill: 'url(#' + p + 'hairB)', stroke: strokeSub, 'stroke-width': '1.5', 'stroke-linejoin': 'round'
 });
-var hatGroup = add(parent, 'g', { transform: 'rotate(-26 176 144)' });
-add(hatGroup, 'path', { d: 'M136 142 L144 32 L208 32 L216 142 Z', fill: 'url(#' + p + 'hatM)', stroke: strokeMain, 'stroke-width': '2', 'stroke-linejoin': 'round' });
-add(hatGroup, 'rect', { x: '138', y: '122', width: '76', height: '16', fill: strokeSub });
-add(hatGroup, 'rect', { x: '184', y: '120', width: '16', height: '20', rx: '2', fill: 'none', stroke: accentCol, 'stroke-width': '2.2' });
-add(hatGroup, 'ellipse', { cx: '176', cy: '142', rx: '64', ry: '12', fill: 'url(#' + p + 'hatM)', stroke: strokeMain, 'stroke-width': '2' });
+var hatGroup = add(parent, 'g', { transform: 'rotate(-24 176 146)' });
+add(hatGroup, 'path', { d: 'M142 144 L148 42 L204 42 L210 144 Z', fill: 'url(#' + p + 'hatM)', stroke: strokeMain, 'stroke-width': '2', 'stroke-linejoin': 'round' });
+add(hatGroup, 'rect', { x: '144', y: '126', width: '64', height: '14', fill: strokeSub });
+add(hatGroup, 'rect', { x: '184', y: '124', width: '14', height: '18', rx: '2', fill: 'none', stroke: accentCol, 'stroke-width': '2.2' });
+add(hatGroup, 'ellipse', { cx: '176', cy: '144', rx: '56', ry: '10', fill: 'url(#' + p + 'hatM)', stroke: strokeMain, 'stroke-width': '2' });
 }
-var lightGroup = add(svg, 'g', {});
-buildArchitectFigure(lightGroup, false);
-add(svg, 'line', { x1: '0', y1: '1058', x2: '340', y2: '1058', stroke: '#f472b6', 'stroke-width': '2', 'stroke-dasharray': '10 6', opacity: '0.65' });
-var darkGroup = add(svg, 'g', { transform: 'translate(0, 2116) scale(1, -1)', opacity: '0.88' });
-buildArchitectFigure(darkGroup, true);
-wrap.appendChild(svg);
-document.body.appendChild(wrap);
+buildArchitect(add(svgL, 'g', {}), false);
+add(svgL, 'line', { x1: '0', y1: '1058', x2: '340', y2: '1058', stroke: '#f472b6', 'stroke-width': '2', 'stroke-dasharray': '10 6', opacity: '0.65' });
+buildArchitect(add(svgL, 'g', { transform: 'translate(0, 2116) scale(1, -1)', opacity: '0.88' }), true);
+wrapL.appendChild(svgL);
+document.body.appendChild(wrapL);
 })();
 </script>
 </body>
