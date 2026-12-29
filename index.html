@@ -911,3 +911,67 @@ renderCards();
 </script>
 </body>
 </html>
+<script>
+  (function() {
+    var banner = document.querySelector('.yt-banner');
+    if (!banner || document.getElementById('astro-side')) return;
+    banner.style.position = 'relative';
+
+    function makeChar(id, side, color, paths) {
+      var box = document.createElement('div');
+      box.id = id;
+      box.style.cssText = 'position:absolute;bottom:0;' + side + ':3%;width:210px;height:280px;pointer-events:none;z-index:1;opacity:0.42;filter:drop-shadow(0 0 18px ' + color + ');transition:opacity 0.3s;';
+      if (window.innerWidth < 920) box.style.display = 'none';
+
+      var ns = "http://www." + "w3.org/2000/svg";
+      var svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 200 260");
+      svg.setAttribute("width", "100%");
+      svg.setAttribute("height", "100%");
+
+      paths.forEach(function(p) {
+        var el = document.createElementNS(ns, p.tag);
+        for (var k in p.attrs) el.setAttribute(k, p.attrs[k]);
+        svg.appendChild(el);
+      });
+
+      box.appendChild(svg);
+      banner.appendChild(box);
+      return box;
+    }
+
+    // Слева: Астро (Звёздный Лорд — шляпа, 4 крыла на голове, пустые чёрные глаза, плащ и звёзды)
+    var astro = makeChar('astro-side', 'left', '#facc15', [
+      { tag: 'path', attrs: { d: 'M45 255 L60 115 L140 115 L155 255 Z', fill: '#0b0a14', stroke: '#facc15', 'stroke-width': '2' } },
+      { tag: 'path', attrs: { d: 'M60 115 L100 145 L140 115', fill: 'none', stroke: '#facc15', 'stroke-width': '2' } },
+      { tag: 'circle', attrs: { cx: '100', cy: '82', r: '24', fill: '#0b0a14', stroke: '#facc15', 'stroke-width': '2' } },
+      { tag: 'path', attrs: { d: 'M52 66 Q100 76 148 66 L124 44 L76 44 Z', fill: '#0b0a14', stroke: '#facc15', 'stroke-width': '2' } },
+      { tag: 'path', attrs: { d: 'M76 68 L44 52 L66 76 Z M124 68 L156 52 L134 76 Z M78 82 L48 80 L68 90 Z M122 82 L152 80 L132 90 Z', fill: '#facc15', opacity: '0.85' } },
+      { tag: 'ellipse', attrs: { cx: '91', cy: '83', rx: '4', ry: '5', fill: '#000' } },
+      { tag: 'ellipse', attrs: { cx: '109', cy: '83', rx: '4', ry: '5', fill: '#000' } },
+      { tag: 'path', attrs: { d: 'M32 135 L36 148 L49 152 L36 156 L32 169 L28 156 L15 152 L28 148 Z', fill: '#fef08a' } }
+    ]);
+
+    // Справа: Архитектор (кудри, очки, розовый костюм, глючащая трость и кубический глитч)
+    var arch = makeChar('arch-side', 'right', '#ec4899', [
+      { tag: 'path', attrs: { d: 'M55 255 L65 118 L135 118 L145 255 Z', fill: '#180914', stroke: '#ec4899', 'stroke-width': '2' } },
+      { tag: 'path', attrs: { d: 'M82 118 L100 155 L118 118', fill: 'none', stroke: '#f472b6', 'stroke-width': '2' } },
+      { tag: 'circle', attrs: { cx: '100', cy: '84', r: '23', fill: '#180914', stroke: '#ec4899', 'stroke-width': '2' } },
+      { tag: 'path', attrs: { d: 'M75 74 Q72 52 90 54 Q100 44 112 54 Q128 52 125 74', fill: 'none', stroke: '#ec4899', 'stroke-width': '3' } },
+      { tag: 'rect', attrs: { x: '82', y: '78', width: '14', height: '10', rx: '2', fill: 'none', stroke: '#f9a8d4', 'stroke-width': '2' } },
+      { tag: 'rect', attrs: { x: '104', y: '78', width: '14', height: '10', rx: '2', fill: 'none', stroke: '#f9a8d4', 'stroke-width': '2' } },
+      { tag: 'line', attrs: { x1: '96', y1: '83', x2: '104', y2: '83', stroke: '#f9a8d4', 'stroke-width': '2' } },
+      { tag: 'line', attrs: { x1: '42', y1: '130', x2: '42', y2: '255', stroke: '#ec4899', 'stroke-width': '3', 'stroke-dasharray': '10 4 4 4' } },
+      { tag: 'circle', attrs: { cx: '42', cy: '126', r: '6', fill: '#f9a8d4' } },
+      { tag: 'rect', attrs: { x: '150', y: '140', width: '14', height: '14', fill: 'none', stroke: '#ec4899', 'stroke-width': '1.5' } }
+    ]);
+
+    window.addEventListener('resize', function() {
+      var show = window.innerWidth >= 920 ? 'block' : 'none';
+      astro.style.display = show;
+      arch.style.display = show;
+    });
+  })();
+</script>
+</body>
+</html>
