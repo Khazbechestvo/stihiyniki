@@ -1387,7 +1387,7 @@ renderCards();
       lonard: {
         weaponName: 'Великий Кристальный Меч Дерева Жизни',
         weaponDesc: 'Огромный двуручный клинок из чистого живого кристалла, резонирующий с каждым листом Дерева Жизни и способный рассекать тёмную магию.',
-        extraBio: ' После гибели от подлого удара тени в собственной покоях душа Лонарда была спасена Астро — теперь его возвращение в мир остаётся одной из главных надежд Стихийников.'
+        extraBio: ' После гибели от подлого удара тени в собственных покоях душа Лонарда была спасена Астро — теперь его возвращение в мир остаётся одной из главных надежд Стихийников.'
       },
       defender: {
         weaponName: 'Двухтонный экзокостюм «Бастион» с ракетными установками',
@@ -1504,7 +1504,7 @@ wDesc.textContent = char.weaponDesc;
 wBox.appendChild(h3);
 wBox.appendChild(wTitle);
 wBox.appendChild(wDesc);
-sections.insertBefore(wBox, sections.children[1] || null);
+sections.insertBefore(wBox, sections.children.item(1));
 }
 };
 }
@@ -1512,4 +1512,5 @@ sections.insertBefore(wBox, sections.children[1] || null);
 </script>
 </body>
 </html>
- 
+
+    
