@@ -1519,74 +1519,136 @@ sections.insertBefore(wBox, sections.children.item(1));
     var old = document.getElementById('astro-art-right');
     if (old) old.remove();
 
-    var banner = document.querySelector('.yt-banner');
-    if (!banner) return;
-    banner.style.position = 'relative';
-
     var wrap = document.createElement('div');
     wrap.id = 'astro-art-right';
-    wrap.style.cssText = 'position:absolute;right:2%;bottom:0;width:250px;height:320px;pointer-events:none;z-index:1;opacity:0.92;filter:drop-shadow(0 0 20px rgba(56,189,248,0.4));';
-    if (window.innerWidth < 860) wrap.style.display = 'none';
+    wrap.style.cssText = 'position:fixed;right:0;top:0;height:100vh;width:360px;max-width:42vw;pointer-events:none;z-index:-1;opacity:0.88;filter:drop-shadow(-8px 0 28px rgba(37,99,235,0.35));';
+    if (window.innerWidth < 820) wrap.style.display = 'none';
 
     var ns = "http://www." + "w3.org/2000/svg";
     var svg = document.createElementNS(ns, "svg");
-    svg.setAttribute("viewBox", "0 0 260 330");
+    svg.setAttribute("viewBox", "0 0 360 800");
+    svg.setAttribute("preserveAspectRatio", "xMaxYMid slice");
     svg.setAttribute("width", "100%");
     svg.setAttribute("height", "100%");
 
-    function add(tag, attrs) {
+    function add(parent, tag, attrs) {
       var el = document.createElementNS(ns, tag);
       for (var k in attrs) el.setAttribute(k, attrs[k]);
-      svg.appendChild(el);
+      parent.appendChild(el);
       return el;
     }
 
-    // 1. Развевающиеся тёмно-синие ленты на фоне (как на референсе)
-    add('path', { d: 'M15 175 Q90 155 145 190 T250 165', fill: 'none', stroke: '#1e3a8a', 'stroke-width': '5', opacity: '0.75' });
-    add('path', { d: 'M25 225 Q110 245 165 210 T245 235', fill: 'none', stroke: '#38bdf8', 'stroke-width': '2.5', opacity: '0.55' });
+    // Градиенты для объёма и теней
+    var defs = add(svg, 'defs', {});
+    var cloakGrad = add(defs, 'linearGradient', { id: 'cloakG', x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
+    add(cloakGrad, 'stop', { offset: '0%', 'stop-color': '#2563eb' });
+    add(cloakGrad, 'stop', { offset: '55%', 'stop-color': '#1e3a8a' });
+    add(cloakGrad, 'stop', { offset: '100%', 'stop-color': '#091128' });
 
-    // 2. Задняя часть синего плаща
-    add('path', { d: 'M68 158 L42 330 L218 330 L192 158 Z', fill: '#0b1736', stroke: '#38bdf8', 'stroke-width': '1.6' });
+    var hatGrad = add(defs, 'linearGradient', { id: 'hatG', x1: '0%', y1: '0%', x2: '100%', y2: '80%' });
+    add(hatGrad, 'stop', { offset: '0%', 'stop-color': '#3b82f6' });
+    add(hatGrad, 'stop', { offset: '60%', 'stop-color': '#1d4ed8' });
+    add(hatGrad, 'stop', { offset: '100%', 'stop-color': '#0f172a' });
 
-    // 3. Белая туника и тёмный пояс внутри
-    add('path', { d: 'M98 154 L88 330 L172 330 L162 154 Z', fill: '#e2e8f0' });
-    add('path', { d: 'M93 248 Q130 256 167 248 L169 264 Q130 272 91 264 Z', fill: '#0f172a' });
+    var tunicGrad = add(defs, 'linearGradient', { id: 'tunicG', x1: '0%', y1: '0%', x2: '100%', y2: '0%' });
+    add(tunicGrad, 'stop', { offset: '0%', 'stop-color': '#f8fafc' });
+    add(tunicGrad, 'stop', { offset: '100%', 'stop-color': '#94a3b8' });
 
-    // 4. Шея и высокий тёмно-синий воротник
-    add('path', { d: 'M116 128 L144 128 L148 156 L112 156 Z', fill: '#172554', stroke: '#60a5fa', 'stroke-width': '1.4' });
+    var hairGrad = add(defs, 'linearGradient', { id: 'hairG', x1: '0%', y1: '0%', x2: '100%', y2: '100%' });
+    add(hairGrad, 'stop', { offset: '0%', 'stop-color': '#f5ebe0' });
+    add(hairGrad, 'stop', { offset: '65%', 'stop-color': '#d5bdaf' });
+    add(hairGrad, 'stop', { offset: '100%', 'stop-color': '#9c6644' });
 
-    // 5. Лицо (аккуратный аниме-овал без очков)
-    add('path', { d: 'M111 94 C111 78, 149 78, 149 94 C149 114, 141 129, 130 131 C119 129, 111 114, 111 94 Z', fill: '#fde6d2', stroke: '#d4a373', 'stroke-width': '1.2' });
+    // 1. Магические синие ленты и звёзды на фоне
+    add(svg, 'path', { d: 'M360 120 C240 160, 120 110, 40 210 C110 150, 230 200, 360 165 Z', fill: 'rgba(59,130,246,0.22)' });
+    add(svg, 'path', { d: 'M360 460 C210 410, 90 480, 20 390', fill: 'none', stroke: '#38bdf8', 'stroke-width': '3', opacity: '0.45' });
+    add(svg, 'path', { d: 'M360 540 C240 590, 130 530, 55 610', fill: 'none', stroke: '#1d4ed8', 'stroke-width': '6', opacity: '0.5' });
 
-    // Пустые чёрные глаза и лёгкая улыбка
-    add('ellipse', { cx: '122', cy: '104', rx: '3.6', ry: '4.5', fill: '#09090f' });
-    add('ellipse', { cx: '138', cy: '104', rx: '3.6', ry: '4.5', fill: '#09090f' });
-    add('path', { d: 'M121 97 Q124 95 127 97 M133 97 Q136 95 139 97', fill: 'none', stroke: '#9c6644', 'stroke-width': '1.4', 'stroke-linecap': 'round' });
-    add('path', { d: 'M125 118 Q130 122 135 118', fill: 'none', stroke: '#9c6644', 'stroke-width': '1.5', 'stroke-linecap': 'round' });
+    // 2. Развевающийся задний шлейф синего плаща (в профиль влево)
+    add(svg, 'path', { d: 'M245 270 C310 360, 355 560, 360 800 L155 800 C175 610, 195 420, 215 280 Z', fill: '#081026', stroke: '#1e40af', 'stroke-width': '2' });
 
-    // 6. Взъерошенные бежевые волосы (пряди по бокам и чёлка)
-    add('path', { d: 'M108 88 L95 96 L106 102 L97 112 L111 110 L114 96 L123 102 L130 92 L137 102 L146 96 L149 110 L163 112 L154 102 L165 96 L152 88 Z', fill: '#e6ccb2', stroke: '#b08968', 'stroke-width': '1.2', 'stroke-linejoin': 'round' });
+    // 3. Белая туника, тёмный пояс и складки одежды
+    add(svg, 'path', { d: 'M175 285 L142 800 L295 800 L275 285 Z', fill: 'url(#tunicG)' });
+    // Вертикальная тёмная полоса на тунике и складки
+    add(svg, 'path', { d: 'M186 285 L168 800 L192 800 L205 285 Z', fill: '#0f172a' });
+    add(svg, 'path', { d: 'M225 460 L212 780 M248 470 L242 790', fill: 'none', stroke: '#94a3b8', 'stroke-width': '2' });
+    // Широкий тёмный пояс на талии
+    add(svg, 'path', { d: 'M158 455 Q215 475 282 458 L286 492 Q215 510 154 490 Z', fill: '#090d1a', stroke: '#38bdf8', 'stroke-width': '1.2' });
 
-    // 7. Высокий остроконечный синий колпак (как у Кифли!)
-    add('path', { d: 'M103 88 L132 12 L158 88 Q130 80 103 88 Z', fill: '#1e3a8a', stroke: '#60a5fa', 'stroke-width': '1.8', 'stroke-linejoin': 'round' });
-    // Светлая вставка-отворот спереди и золотая заклёпка
-    add('path', { d: 'M108 87 Q130 62 153 87 Q130 79 108 87 Z', fill: '#3b82f6', stroke: '#93c5fd', 'stroke-width': '1.2' });
-    add('circle', { cx: '130', cy: '76', r: '2.5', fill: '#facc15' });
+    // 4. Шея и высокий тёмный воротник (поворот в три четверти влево)
+    add(svg, 'path', { d: 'M198 228 L236 234 L242 292 L192 286 Z', fill: '#e6ccb2', stroke: '#b08968', 'stroke-width': '1.5' });
+    add(svg, 'path', { d: 'M186 254 L248 260 L254 298 L182 292 Z', fill: '#0f172a', stroke: '#60a5fa', 'stroke-width': '1.8' });
 
-    // 8. Передние полы синей накидки-плаща и золотая брошь с кисточкой
-    add('path', { d: 'M112 152 L72 174 L58 295 L106 275 L122 168 Z', fill: '#1d4ed8', stroke: '#60a5fa', 'stroke-width': '1.6' });
-    add('path', { d: 'M148 152 L192 174 L208 295 L154 275 L138 168 Z', fill: '#1e40af', stroke: '#60a5fa', 'stroke-width': '1.6' });
-    // Золотая застёжка и кисточка на груди
-    add('circle', { cx: '126', cy: '176', r: '6', fill: '#facc15', stroke: '#fef08a', 'stroke-width': '1.2' });
-    add('path', { d: 'M126 182 L120 204 L132 204 Z', fill: '#eab308' });
+    // 5. Голова в профиль / три четверти влево (без очков!)
+    add(svg, 'path', {
+      d: 'M182 162 C182 135, 246 135, 248 168 C250 198, 240 225, 214 234 C194 236, 179 218, 176 202 L171 195 L178 186 C179 176, 182 168, 182 162 Z',
+      fill: '#fde6d2', stroke: '#c68b59', 'stroke-width': '1.6'
+    });
+    // Детали лица: выразительный тёмный глаз, бровь, ресницы, спокойная улыбка и ухо
+    add(svg, 'path', { d: 'M183 176 Q191 171 200 175', fill: 'none', stroke: '#7f4f24', 'stroke-width': '2', 'stroke-linecap': 'round' });
+    add(svg, 'ellipse', { cx: '191', cy: '185', rx: '4.5', ry: '6', fill: '#05050a' });
+    add(svg, 'circle', { cx: '189.5', cy: '183', r: '1.5', fill: '#38bdf8' });
+    add(svg, 'path', { d: 'M184 212 Q192 216 199 212', fill: 'none', stroke: '#9c6644', 'stroke-width': '1.8', 'stroke-linecap': 'round' });
+    add(svg, 'path', { d: 'M236 184 C244 182, 246 202, 236 204', fill: '#f5d0b5', stroke: '#c68b59', 'stroke-width': '1.4' });
 
-    // 9. Поднятая к колпаку рука в тёмном рукаве (фирменная поза с референса!)
-    add('path', { d: 'M96 164 L66 136 L94 74 L106 78 L84 134 L108 154 Z', fill: '#0f172a', stroke: '#38bdf8', 'stroke-width': '1.4', 'stroke-linejoin': 'round' });
-    // Кисть руки у поля колпака
-    add('path', { d: 'M94 74 L92 56 L98 56 L100 68 L112 64 L114 70 L104 78 Z', fill: '#fde6d2', stroke: '#d4a373', 'stroke-width': '1' });
+    // 6. Объёмные взъерошенные бежевые волосы (многослойные пряди)
+    add(svg, 'path', {
+      d: 'M175 158 L156 172 L173 178 L160 194 L179 190 L185 172 L198 182 L205 166 L218 184 L224 168 L234 196 L228 216 L246 208 L244 224 L264 214 L254 192 L268 184 L252 166 L262 152 L242 146 Z',
+      fill: 'url(#hairG)', stroke: '#9c6644', 'stroke-width': '1.5', 'stroke-linejoin': 'round'
+    });
+
+    // 7. Высокий остроконечный синий колпак (наклонён в профиль)
+    add(svg, 'path', {
+      d: 'M168 158 L226 18 L262 162 Q214 146 168 158 Z',
+      fill: 'url(#hatG)', stroke: '#60a5fa', 'stroke-width': '2.2', 'stroke-linejoin': 'round'
+    });
+    // Светлый отворот колпака и золотая заклёпка
+    add(svg, 'path', {
+      d: 'M174 156 Q210 112 254 160 Q212 146 174 156 Z',
+      fill: '#3b82f6', stroke: '#93c5fd', 'stroke-width': '1.5'
+    });
+    add(svg, 'circle', { cx: '208', cy: '134', r: '3.5', fill: '#facc15', stroke: '#fef08a', 'stroke-width': '1' });
+
+    // 8. Многослойная синяя накидка-плащ на плечах с золотыми пуговицами и кисточкой
+    add(svg, 'path', {
+      d: 'M182 282 C135 305, 95 385, 78 555 C125 535, 165 510, 198 465 L212 315 Z',
+      fill: 'url(#cloakG)', stroke: '#60a5fa', 'stroke-width': '2'
+    });
+    add(svg, 'path', {
+      d: 'M242 284 C295 310, 335 415, 348 640 C295 615, 255 565, 226 485 L214 315 Z',
+      fill: 'url(#cloakG)', stroke: '#60a5fa', 'stroke-width': '2'
+    });
+    // Складки на плаще
+    add(svg, 'path', { d: 'M142 330 C122 400, 112 465, 108 525 M278 345 C298 425, 312 510, 318 595', fill: 'none', stroke: '#93c5fd', 'stroke-width': '1.6', opacity: '0.6' });
+    // Золотые пуговицы на плече и золотая брошь-кисточка на груди
+    add(svg, 'circle', { cx: '164', cy: '332', r: '4.5', fill: '#facc15' });
+    add(svg, 'circle', { cx: '158', cy: '350', r: '4.5', fill: '#facc15' });
+    add(svg, 'circle', { cx: '198', cy: '326', r: '9', fill: '#facc15', stroke: '#fef08a', 'stroke-width': '1.5' });
+    add(svg, 'path', { d: 'M198 335 L186 378 L210 378 Z', fill: '#eab308', stroke: '#fde047', 'stroke-width': '1' });
+
+    // 9. Поднятая к полям колпака рука (фирменная поза с твоей картинки!)
+    add(svg, 'path', {
+      d: 'M172 308 L112 254 L154 136 L172 142 L138 248 L188 292 Z',
+      fill: '#0f172a', stroke: '#38bdf8', 'stroke-width': '1.8', 'stroke-linejoin': 'round'
+    });
+    // Изящная кисть руки у козырька колпака
+    add(svg, 'path', {
+      d: 'M154 136 L152 104 L161 104 L163 125 L182 118 L185 127 L169 140 Z',
+      fill: '#fde6d2', stroke: '#c68b59', 'stroke-width': '1.4', 'stroke-linejoin': 'round'
+    });
+
+    // 10. Сияющие звёздные искры вокруг Астро
+    var sparks = [[72, 160, 7], [115, 95, 5], [48, 310, 6], [95, 610, 8], [130, 440, 4]];
+    sparks.forEach(function(sp) {
+      var x = sp[0], y = sp[1], r = sp[2];
+      add(svg, 'path', {
+        d: 'M' + x + ' ' + (y - r * 1.8) + ' L' + (x + r * 0.45) + ' ' + (y - r * 0.45) + ' L' + (x + r * 1.8) + ' ' + y + ' L' + (x + r * 0.45) + ' ' + (y + r * 0.45) + ' L' + x + ' ' + (y + r * 1.8) + ' L' + (x - r * 0.45) + ' ' + (y + r * 0.45) + ' L' + (x - r * 1.8) + ' ' + y + ' L' + (x - r * 0.45) + ' ' + (y - r * 0.45) + ' Z',
+        fill: '#bae6fd', opacity: '0.85'
+      });
+    });
 
     wrap.appendChild(svg);
-    banner.appendChild(wrap);
+    document.body.appendChild(wrap);
   })();
 </script>
 </body>
