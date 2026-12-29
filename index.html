@@ -726,7 +726,7 @@ renderCards();
     const info = document.createElement('div');
     const title = document.createElement('div');
     title.style.cssText = 'font-size:13px;font-weight:700;color:#ffe4e6;letter-spacing:0.5px;';
-    title.textContent = '📻 РАДИО ПУР-БРИЗ';
+    title.textContent = '📻 РАДИО';
 
     const sub = document.createElement('div');
     sub.style.cssText = 'font-size:11px;color:#fb7185;';
@@ -812,5 +812,180 @@ renderCards();
     };
   })();
 </script>
+<script>
+  (function() {
+    if (document.getElementById('purbreeze-radio')) return;
 
+    const alarisEyeSvg = '<svg viewBox="0 0 100 100"><polygon points="50,4 59,36 91,22 72,50 96,70 62,72 68,96 50,74 32,96 38,72 4,70 28,50 9,22 41,36" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.7"/><path d="M16 50c11-17 23-24 34-24s23 7 34 24c-11 17-23 24-34 24S27 67 16 50z"/><circle cx="50" cy="50" r="11" fill="#050508"/><circle cx="50" cy="50" r="5"/></svg>';
+
+    const radio = document.createElement('div');
+    radio.id = 'purbreeze-radio';
+    radio.style.cssText = 'position:fixed;bottom:22px;right:22px;z-index:9999;width:auto;max-width:255px;background:linear-gradient(145deg,#160912,#09090d);border:1.5px solid #ff1e42;box-shadow:0 0 20px rgba(255,30,66,0.45);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;transition:transform 0.2s,box-shadow 0.2s;';
+
+    const led = document.createElement('div');
+    led.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#ff1e42;box-shadow:0 0 10px #ff1e42;flex-shrink:0;';
+
+    const info = document.createElement('div');
+    const title = document.createElement('div');
+    title.style.cssText = 'font-size:13px;font-weight:700;color:#ffe4e6;letter-spacing:0.5px;';
+    title.textContent = '📻 РАДИО ПУР-БРИЗ';
+
+    const sub = document.createElement('div');
+    sub.style.cssText = 'font-size:11px;color:#fb7185;';
+    sub.textContent = 'Нажми для связи с эфиром';
+
+    info.appendChild(title);
+    info.appendChild(sub);
+    radio.appendChild(led);
+    radio.appendChild(info);
+    document.body.appendChild(radio);
+
+    let audioCtx = null;
+    let isPlaying = false;
+    let clickCount = 0;
+    let alarisUnlocked = false;
+
+    function unlockAlarisCharacter() {
+      if (alarisUnlocked || typeof characters === 'undefined') return;
+      alarisUnlocked = true;
+      characters.unshift({
+        id: "alaris",
+        name: "Аларис // ???",
+        role: "Бог Сознания • @#&^@))@*_$@*+!)#",
+        category: "villains",
+        accent: "#38bdf8",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.42), rgba(10,16,36,0.98) 75%)",
+        icon: alarisEyeSvg,
+        quote: "«@#&^@))@*_$@*+!)#+!)#(($& ... Разум смертных слишком хрупок, чтобы выдержать мой истинный облик ???»",
+        shortDesc: "Тайный Бог пути Сознания. Смертные не видели его лица — попытка заглянуть в его разум оставляет лишь @#&^@))@*_$ и ???.",
+        appearance: "??? // ДАННЫЕ ПОВРЕЖДЕНЫ МЕНТАЛЬНЫМ ВЗЛОМОМ (@#&^@))@*_$@*+!)#+!)#(($&). Истинный облик скрыт от глаз смертных, а попытка вспомнить его внешность вызывает помехи в сознании.",
+        abilities: [
+          "Абсолютная власть над разумом, памятью и восприятием реальности.",
+          "Ментальное искажение: стирает свой облик из памяти любого, кто на него взглянет (???).",
+          "Резонанс пути Сознания, пробуждающийся в эфире Физароли в Пур-Бризе.",
+          "Символ — Всевидящее Око внутри восьмиконечной звезды Небесного Порядка."
+        ],
+        biography: "Один из высших богов пути Сознания, связанный с наследием Аркона и Небесного Порядка. Долгое время оставался в тени и не появлялся перед смертными напрямую, пока перегрузка частот на радиостанции Пур-Бриза не открыла доступ к его засекреченному досье.",
+        relations: "Аркон (первый Бог Сознания), Физароли (носитель пробуждающейся силы пути Сознания), Архитектор (???)."
+      });
+    }
+
+    function triggerAlarisGlitch() {
+      title.textContent = '👁 АЛАРИС // ???';
+      sub.textContent = '@#&^@))@*_$@*+!)#';
+      radio.style.borderColor = '#38bdf8';
+      radio.style.boxShadow = '0 0 40px #38bdf8';
+      led.style.background = '#38bdf8';
+
+      const glitchStrings = [
+        '@#&^@))@*_$@*+!)#+!)#(($&',
+        '??? // @#&^@))@*_$ // ???',
+        '!@#$%^&*()_+??@#&^@))@*',
+        '??? БОГ СОЗНАНИЯ ??? @#&^'
+      ];
+
+      const titles = document.querySelectorAll('.card-title');
+      const subs = document.querySelectorAll('.card-sub');
+      const descs = document.querySelectorAll('.card-desc');
+      const badges = document.querySelectorAll('.badge');
+
+      titles.forEach(function(el, idx) {
+        el.textContent = '??? АЛАРИС ???';
+        el.style.color = '#38bdf8';
+        if (subs[idx]) subs[idx].textContent = glitchStrings[idx % glitchStrings.length];
+        if (descs[idx]) descs[idx].textContent = '@#&^@))@*_$@*+!)#+!)#(($& ??? @#&^@))@*_$@*+!)#+!)#(($& ???';
+        if (badges[idx]) badges[idx].textContent = '??? // ???';
+      });
+
+      unlockAlarisCharacter();
+
+      setTimeout(function() {
+        title.textContent = '📻 РАДИО ПУР-БРИЗ';
+        sub.textContent = '👁 Файл Алариса разблокирован!';
+        radio.style.borderColor = '#38bdf8';
+        radio.style.boxShadow = '0 0 24px rgba(56,189,248,0.65)';
+        led.style.background = '#38bdf8';
+        if (typeof renderCards === 'function') renderCards();
+      }, 4200);
+    }
+
+    radio.onclick = function() {
+      clickCount++;
+      if (clickCount === 15) {
+        clickCount = 0;
+        triggerAlarisGlitch();
+      }
+
+      if (isPlaying) return;
+      isPlaying = true;
+      if (clickCount !== 0) sub.textContent = '⚡ СИГНАЛ НЕСТАБИЛЕН...';
+      radio.style.borderColor = '#facc15';
+      led.style.background = '#facc15';
+      led.style.boxShadow = '0 0 14px #facc15';
+
+      const shake = setInterval(function() {
+        const x = (Math.random() - 0.5) * 6;
+        const y = (Math.random() - 0.5) * 6;
+        radio.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      }, 45);
+
+      if (navigator.vibrate) {
+        navigator.vibrate([120, 40, 180, 40, 250, 50, 300]);
+      }
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AudioCtx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const duration = 1.5;
+      const bufferSize = audioCtx.sampleRate * duration;
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+
+      for (let i = 0; i < bufferSize; i++) {
+        const burst = (Math.floor(i / 2200) % 2 === 0) ? 1 : 0.2;
+        const pop = Math.random() > 0.96 ? (Math.random() * 2 - 1) : 0;
+        const hiss = (Math.random() * 2 - 1) * 0.55 * burst;
+        data[i] = Math.max(-1, Math.min(1, hiss + pop));
+      }
+
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(1.0, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.05, now + duration);
+      noise.connect(noiseGain);
+      noiseGain.connect(audioCtx.destination);
+      noise.start(now);
+
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.setValueAtTime(1280, now + 0.25);
+      osc.frequency.setValueAtTime(310, now + 0.55);
+      osc.frequency.setValueAtTime(1650, now + 0.85);
+      osc.frequency.setValueAtTime(540, now + 1.15);
+      oscGain.gain.setValueAtTime(0.35, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.01, now + duration);
+      osc.connect(oscGain);
+      oscGain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+
+      setTimeout(function() {
+        clearInterval(shake);
+        radio.style.transform = '';
+        if (clickCount !== 0) {
+          radio.style.borderColor = alarisUnlocked ? '#38bdf8' : '#ff1e42';
+          led.style.background = alarisUnlocked ? '#38bdf8' : '#ff1e42';
+          led.style.boxShadow = alarisUnlocked ? '0 0 12px #38bdf8' : '0 0 10px #ff1e42';
+          sub.textContent = alarisUnlocked ? '👁 Файл Алариса открыт • Нажми' : 'Эфир Физароли • Нажми снова';
+        }
+        isPlaying = false;
+      }, 1500);
+    };
+  })();
+</script>
 
