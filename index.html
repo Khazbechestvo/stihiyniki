@@ -12,60 +12,87 @@
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
     body {
-      background-color: #050507;
+      background-color: #050508;
       color: #e5e5ea;
       min-height: 100vh;
       padding-bottom: 80px;
       overflow-x: hidden;
+      position: relative;
     }
-
-    /* Ютуб-шапка / Баннер */
+    .celestial-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% -5%, rgba(234, 179, 8, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 15% 35%, rgba(168, 85, 247, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(239, 68, 68, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 50% 105%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+        #050508;
+    }
+    .celestial-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+        radial-gradient(rgba(250, 204, 21, 0.2) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 95px 95px, 145px 145px, 45px 45px, 45px 45px;
+      background-position: 0 0, 40px 55px, 0 0, 0 0;
+    }
+    .celestial-ring {
+      position: fixed;
+      top: -280px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 860px;
+      height: 860px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 204, 21, 0.15);
+      box-shadow:
+        0 0 90px rgba(250, 204, 21, 0.07),
+        inset 0 0 90px rgba(168, 85, 247, 0.09);
+      z-index: -1;
+      pointer-events: none;
+    }
+    .celestial-ring::after {
+      content: "";
+      position: absolute;
+      inset: 60px;
+      border-radius: 50%;
+      border: 1px dashed rgba(192, 132, 252, 0.18);
+    }
     .yt-banner {
       position: relative;
       width: 100%;
-      min-height: 340px;
+      min-height: 330px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 50px 20px;
-      background: 
-        radial-gradient(circle at 20% 20%, rgba(168, 85, 247, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 80% 30%, rgba(239, 68, 68, 0.2) 0%, transparent 45%),
-        radial-gradient(circle at 50% 80%, rgba(234, 179, 8, 0.14) 0%, transparent 50%),
-        linear-gradient(180deg, #0c0914 0%, #050507 100%);
-      border-bottom: 1px solid #1f1f2b;
-      overflow: hidden;
-    }
-    .yt-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: 
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 40px 40px;
-      pointer-events: none;
+      padding: 54px 20px 44px;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.18);
+      background: linear-gradient(180deg, rgba(14, 10, 24, 0.78) 0%, rgba(5, 5, 8, 0.25) 100%);
     }
     .yt-tag {
-      position: relative;
-      z-index: 1;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       letter-spacing: 4px;
       text-transform: uppercase;
-      color: #c084fc;
-      background: rgba(168, 85, 247, 0.12);
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      padding: 6px 18px;
+      color: #fde047;
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.2);
+      padding: 6px 20px;
       border-radius: 999px;
       margin-bottom: 20px;
       font-weight: 700;
     }
     .yt-banner h1 {
-      position: relative;
-      z-index: 1;
-      font-size: clamp(3rem, 9vw, 6.8rem);
+      font-size: clamp(3rem, 9vw, 6.6rem);
       font-weight: 900;
       letter-spacing: 6px;
       text-transform: uppercase;
@@ -73,142 +100,200 @@
       background: linear-gradient(90deg, #ffffff 0%, #d8b4fe 35%, #facc15 70%, #f87171 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 35px rgba(168, 85, 247, 0.45));
+      filter: drop-shadow(0 0 34px rgba(168, 85, 247, 0.45));
       margin-bottom: 18px;
     }
     .yt-banner p {
-      position: relative;
-      z-index: 1;
-      color: #a1a1aa;
-      max-width: 740px;
+      color: #cbd5e1;
+      max-width: 720px;
       font-size: 1.05rem;
-      line-height: 1.55;
+      line-height: 1.6;
     }
-
-    /* Вкладки */
+    .controls-wrap {
+      max-width: 1240px;
+      margin: 32px auto 36px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .search-box {
+      width: 100%;
+      max-width: 480px;
+    }
+    .search-input {
+      width: 100%;
+      background: rgba(13, 13, 20, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+    .search-input::placeholder {
+      color: #71717a;
+    }
+    .search-input:focus {
+      border-color: #facc15;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.25);
+    }
     .tabs {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 12px;
-      margin: 35px 20px;
+      gap: 10px;
     }
     .tab-btn {
-      background: #0d0d12;
+      background: rgba(14, 14, 22, 0.85);
       color: #a1a1aa;
       border: 1px solid #27272a;
-      padding: 12px 24px;
+      padding: 11px 22px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 600;
       transition: all 0.25s ease;
     }
     .tab-btn:hover {
-      border-color: #52525b;
+      border-color: #71717a;
       color: #ffffff;
     }
     .tab-btn.active {
-      background: #181822;
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.38), rgba(24, 24, 36, 0.95));
       color: #ffffff;
-      border-color: #a855f7;
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+      border-color: #c084fc;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
     }
-
-    /* Сетка карточек */
     .grid {
       max-width: 1240px;
       margin: 0 auto;
       padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 26px;
     }
     .card {
-      background: #000000;
-      border: 1px solid #1f1f27;
-      border-radius: 16px;
+      background: rgba(10, 10, 16, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
       display: flex;
       flex-direction: column;
     }
     .card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-7px);
       border-color: var(--accent);
-      box-shadow: 0 10px 32px -10px var(--accent);
+      box-shadow: 0 14px 36px -10px var(--accent);
     }
     .emblem-box {
-      background: #000000;
-      height: 220px;
+      height: 225px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-bottom: 1px solid #14141a;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       position: relative;
+      overflow: hidden;
+      background: var(--vibe-bg, #07070c);
+    }
+    .emblem-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px, 24px 24px, 24px 24px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .emblem-ring {
+      position: absolute;
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      opacity: 0.3;
+      box-shadow: 0 0 28px var(--accent), inset 0 0 22px var(--accent);
+      transition: transform 0.45s ease, opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .emblem-ring::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 1px dashed var(--accent);
+      opacity: 0.65;
+    }
+    .card:hover .emblem-ring {
+      transform: scale(1.12) rotate(25deg);
+      opacity: 0.6;
     }
     .emblem-box svg {
-      width: 135px;
-      height: 135px;
+      position: relative;
+      z-index: 2;
+      width: 132px;
+      height: 132px;
       fill: var(--accent);
       filter: drop-shadow(0 0 18px var(--accent));
-      transition: transform 0.3s ease;
+      transition: transform 0.32s ease;
     }
     .card:hover .emblem-box svg {
-      transform: scale(1.08);
+      transform: scale(1.09);
     }
     .card-body {
-      padding: 20px;
+      padding: 20px 22px 22px;
       flex: 1;
       display: flex;
       flex-direction: column;
-      background: #09090d;
+      background: linear-gradient(180deg, rgba(12, 12, 19, 0.96) 0%, rgba(8, 8, 13, 0.99) 100%);
     }
     .badge {
       display: inline-block;
       align-self: flex-start;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.2px;
       padding: 4px 10px;
       border-radius: 6px;
       background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--accent);
       margin-bottom: 10px;
       font-weight: 700;
     }
     .card-title {
-      font-size: 1.45rem;
-      font-weight: 700;
+      font-size: 1.48rem;
+      font-weight: 800;
       color: #ffffff;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .card-sub {
-      font-size: 0.85rem;
-      color: #71717a;
+      font-size: 0.84rem;
+      color: #94a3b8;
       margin-bottom: 12px;
     }
     .card-desc {
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: #d4d4d8;
-      line-height: 1.5;
-      margin-bottom: 16px;
+      line-height: 1.55;
+      margin-bottom: 18px;
       flex: 1;
     }
     .card-more {
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
-
-    /* Полноэкранная страница досье персонажа */
     .dossier-view {
       display: none;
-      max-width: 1000px;
+      max-width: 1020px;
       margin: 40px auto 0;
       padding: 0 20px;
       animation: fadeIn 0.25s ease;
@@ -217,29 +302,37 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .dossier-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
     .back-btn {
-      background: #12121a;
+      background: rgba(18, 18, 28, 0.92);
       color: #ffffff;
       border: 1px solid #2e2e3d;
-      padding: 12px 22px;
+      padding: 11px 20px;
       border-radius: 12px;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      margin-bottom: 28px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
       transition: all 0.2s ease;
     }
     .back-btn:hover {
       border-color: var(--accent, #a855f7);
-      background: #1a1a26;
+      background: #1a1a28;
+    }
+    .dossier-nav-group {
+      display: flex;
+      gap: 10px;
     }
     .dossier-header {
-      background: #000000;
+      background: var(--vibe-bg, #09090f);
       border: 1px solid var(--accent);
-      box-shadow: 0 0 40px -15px var(--accent);
+      box-shadow: 0 0 45px -15px var(--accent);
       border-radius: 20px;
       padding: 32px;
       display: flex;
@@ -249,21 +342,21 @@
       margin-bottom: 24px;
     }
     .dossier-emblem {
-      width: 170px;
-      height: 170px;
-      background: #050508;
-      border: 1px solid #1f1f2a;
+      width: 175px;
+      height: 175px;
+      background: rgba(5, 5, 10, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 18px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .dossier-emblem svg {
+       .dossier-emblem svg {
       width: 125px;
       height: 125px;
       fill: var(--accent);
-      filter: drop-shadow(0 0 20px var(--accent));
+      filter: drop-shadow(0 0 22px var(--accent));
     }
     .dossier-head-info {
       flex: 1;
@@ -278,16 +371,18 @@
     .dossier-role {
       font-size: 1.05rem;
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 14px;
     }
     .dossier-quote {
       font-style: italic;
-      color: #a1a1aa;
+      color: #e2e8f0;
       border-left: 3px solid var(--accent);
-      padding-left: 14px;
       font-size: 1rem;
-      line-height: 1.5;
+      line-height: 1.55;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
     }
     .dossier-sections {
       display: grid;
@@ -295,8 +390,8 @@
       gap: 20px;
     }
     .dossier-box {
-      background: #0b0b10;
-      border: 1px solid #1f1f29;
+      background: rgba(11, 11, 18, 0.94);
+      border: 1px solid #1f1f2e;
       border-radius: 16px;
       padding: 24px;
     }
@@ -304,12 +399,12 @@
       grid-column: 1 / -1;
     }
     .dossier-box h3 {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--accent);
       margin-bottom: 14px;
-      border-bottom: 1px solid #1c1c26;
+      border-bottom: 1px solid #1c1c28;
       padding-bottom: 8px;
     }
     .dossier-box p, .dossier-box li {
@@ -323,31 +418,58 @@
       flex-direction: column;
       gap: 8px;
     }
+    .site-footer {
+      text-align: center;
+      margin-top: 70px;
+      padding: 24px 20px 0;
+      color: #64748b;
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      max-width: 1240px;
+      margin-left: auto;
+      margin-right: auto;
+    }
   </style>
 </head>
 <body>
+  <div class="celestial-bg"></div>
+  <div class="celestial-ring"></div>
 
-  <!-- Главный экран со списком -->
   <div id="home-view">
-    <header class="yt-banner">
-      <div class="yt-tag">Архив авторской вселенной</div>
+    <div class="yt-banner">
+      <div class="yt-tag">✦ Архив Небесного Порядка и Бездны ✦</div>
       <h1>СТИХИЙНИКИ</h1>
       <p>Полная энциклопедия героев, богов, Грешников Семи-Архата и синдикатов Пур-Бриза. Нажми на любого персонажа, чтобы открыть его полное досье.</p>
-    </header>
-
-    <div class="tabs">
-      <button class="tab-btn active" onclick="filterCards('all', this)">Все персонажи</button>
-      <button class="tab-btn" onclick="filterCards('elementals', this)">Стихийники</button>
-      <button class="tab-btn" onclick="filterCards('legacy', this)">Звёздное Наследие</button>
-      <button class="tab-btn" onclick="filterCards('villains', this)">Антагонисты и Грешники</button>
     </div>
 
-    <main class="grid" id="cards-grid"></main>
+    <div class="controls-wrap">
+      <div class="search-box">
+        <input type="text" id="search-input" class="search-input" placeholder="🔍 Найти персонажа, фракцию или силу..." oninput="handleSearch()" />
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterCards('all', this)">Все персонажи</button>
+        <button class="tab-btn" onclick="filterCards('elementals', this)">Стихийники</button>
+        <button class="tab-btn" onclick="filterCards('legacy', this)">Звёздное Наследие</button>
+        <button class="tab-btn" onclick="filterCards('villains', this)">Антагонисты и Грешники</button>
+      </div>
+    </div>
+
+    <div class="grid" id="cards-grid"></div>
+
+    <div class="site-footer">
+      Вселенная «Стихийники» и «Звёздное Наследие» • Официальный архив персонажей
+    </div>
   </div>
 
-  <!-- Отдельная страница персонажа -->
   <div id="dossier-view" class="dossier-view">
-    <button class="back-btn" onclick="closeDossier()">← Вернуться ко всем персонажам</button>
+    <div class="dossier-top-bar">
+      <button class="back-btn" onclick="closeDossier()">← Вернуться ко всем персонажам</button>
+      <div class="dossier-nav-group">
+        <button class="back-btn" onclick="navigateDossier(-1)">← Пред.</button>
+        <button class="back-btn" onclick="navigateDossier(1)">След. →</button>
+      </div>
+    </div>
     <div id="dossier-content"></div>
   </div>
 
@@ -375,1650 +497,130 @@
     };
 
     const characters = [
-      {
-        id: "dragon",
-        name: "Дракон",
-        role: "Хранитель Тьмы • Повелитель Бездны",
-        category: "elementals",
-        accent: "#a855f7",
-        icon: icons.dragon,
-        quote: "«Вы издеваетесь над нами из-за своей слабости! Вы пробудили во мне дракона...»",
-        shortDesc: "Рождённый в Бездне, но вставший на защиту нового мира. В форме Хранителя Тьмы пробуждает древнюю мощь дракона.",
-        appearance: "Высокий парень (рост 1,88 м, по человеческим меркам 45 лет, но по меркам его расы — 18–19 лет). В форме Хранителя Тьмы: правый глаз разбит, левый — полностью белый; одет в чёрную рубашку, шубу с белым воротником и чёрно-белые штаны. При пробуждении зверя вырастает длинный драконий хвост, руки темнеют и покрываются когтями.",
-        abilities: [
-          "Форма Хранителя Тьмы и 2-я боевая форма с нечеловеческой скоростью и силой.",
-          "Длинное чёрное копьё с пламенем Бездны и боевой меч.",
-          "Призыв огромного дракона-питомца по имени Стёпа, живущего в его сердце.",
-          "Уникальная сопротивляемость: единственный сохранил память о старом мире."
-        ],
-        biography: "Родом из Бездны. В детстве во время войны потерял сестру под взрывами и до сих пор винит себя за то, что не успел её спасти. Потеряв память о прошлом, прошёл путь от простого бойца до лидера Стихийников. После гибели Лонарда и тяжёлых битв с Грешниками Семи-Архата взял под свою опеку дочь императора Нордэна — Арину, заменив ей отца и став для неё самым близким человеком.",
-        relations: "Арина (считает его своим новым отцом, живут под одной крышей), Защитник и Астро (верные братья по оружию), Кирена (напряжённые отношения после её изгнания из Грешников)."
-      },
-      {
-        id: "arina",
-        name: "Арина",
-        role: "Стихийник Ветра • Наследница рода Кавиев",
-        category: "elementals",
-        accent: "#2dd4bf",
-        icon: icons.feather,
-        quote: "«Ты пришёл не за мной, а чтобы освободить город от моего отца. А потом ты стал мне как новый отец.»",
-        shortDesc: "Дочь Нордэна, способная связываться с душами тех, кто без сознания или за гранью смерти.",
-        appearance: "Девушка 16 лет с тёмными, слегка кудрявыми волосами, невысокого роста (Дракону по грудь). Обычно носит белый тонкий свитер и джинсы, а дома часто ходит в огромной футболке Дракона или тёплой розовой кофте с медвежьими ушками.",
-        abilities: [
-          "Ментальная связь с душами людей, находящихся без сознания или уже умерших.",
-          "Стихия ветра и невероятная стойкость духа, несмотря на слабое здоровье.",
-          "Носительница наследственного проклятия рода Кавиев (болезнь гниения лёгких)."
-        ],
-        biography: "Дочь императора Нордэна и матери-человека, чьё лицо в её памяти стёрлось помехами. После того как отец окончательно погряз в жестокости и власти, Дракон спас Арину и забрал жить в дом Стихийников. Она помогла вытащить душу Дракона с того света, когда он едва не погиб, и ухаживала за раненым Роем.",
-        relations: "Дракон (считает его своим новым отцом и главным защитником), Нордэн (родной отец, предавший её), Астро и Защитник (вечно подкалывают их с Драконом)."
-      },
-      {
-        id: "astro",
-        name: "Астро",
-        role: "Звёздный Лорд • Бог Пространства",
-        category: "elementals",
-        accent: "#facc15",
-        icon: icons.star,
-        quote: "«Я хотел быть для вас лучшим... Любое проявление моих сил могло привести к сбросу небесной колонны на нас всех.»",
-        shortDesc: "Один из пяти Создателей вселенной, несущий проклятие перерождения ради свержения Небесного Порядка.",
-        appearance: "Высокий мужчина со звёздной аурой. Во 2-й форме (Звёздного Лорда) становится ещё выше, надевает шляпу и длинный плащ, из головы появляются 4 маленьких крыла, глаза становятся пустыми и чёрными, а руки покрываются огромными ледяными шипами.",
-        abilities: [
-          "Магия пространства, создание куполов с созвездиями всех Стихийников и призыв душ павших со скрипками и оружием.",
-          "Мгновенное исцеление тяжелейших ран (отрастил Дракону отрезанную руку) и запечатывание душ в сферы для воскрешения.",
-          "Проклятие перерождения: бессмертен, пока не выполнит пророчество и не свергнет 4 создателей Небесного Порядка."
-        ],
-        biography: "Лучшее творение Архитектора, один из пяти изначальных богов-создателей вселенной. Когда четверо других богов предали его и создали Небесный Порядок, Астро отказался к ним присоединиться и получил проклятие перерождения. Долго скрывал свою истинную мощь от друзей, чтобы не навлечь на них удар небесных шипов, и даже пошёл на самопожертвование в греческой симуляции Архитектора, чтобы спасти команду.",
-        relations: "Архитектор (его создатель, готовый на всё ради спасения Астро), Дракон и Защитник (лучшие друзья, несмотря на тяжёлые ссоры), Кирена (заключил контракт на её душу)."
-      },
-      {
-        id: "lonard",
-        name: "Лонард",
-        role: "Потомственный хранитель Дерева Жизни",
-        category: "elementals",
-        accent: "#38bdf8",
-        icon: icons.lightning,
-        quote: "«Я Лонард, потомственный хранитель Дерева Жизни, у меня есть брат Нордэн — хранитель Дерева Смерти.»",
-        shortDesc: "Хранитель с кристальным мечом, павший от руки тени своего брата-близнеца, но сохранённый для воскрешения.",
-        appearance: "Высокий мужчина с волосами цвета кристалла, одетый в голубую, белую и чёрную одежду, чёрные штаны и ботинки. За спиной носит огромный меч из чистого кристалла.",
-        abilities: [
-          "Связь с Деревом Жизни, где каждый лист отвечает за жизнь конкретного человека.",
-          "Мастерское владение кристальным мечом и боевая магия.",
-          "Его созвездие — сердце, расколотое посередине (символ раздора с братом-близнецом)."
-        ],
-        biography: "Появился перед Стихийниками после активации Кристалла Забвения, оставленного Ситаркамом. После смерти матери закрылся в себе и отказался от трона, из-за чего по приказу мачехи и своего брата-близнеца Нордэна был подло убит тенью в собственной комнате. Астро запечатал его душу в особую сферу, чтобы воскресить, когда придёт время.",
-        relations: "Нордэн (брат-близнец и предатель), Арина (племянница), Дракон и Защитник (боевые товарищи, тяжело переживавшие его гибель)."
-      },
-      {
-        id: "defender",
-        name: "Защитник",
-        role: "Несокрушимый бастион отряда",
-        category: "elementals",
-        accent: "#fb923c",
-        icon: icons.shield,
-        quote: "«Мы отомстим за него... Брат, давай договоримся, что ты больше не будешь трепать нам нервы.»",
-        shortDesc: "Боец в двухтонной тяжёлой броне с ракетными установками, способный в одиночку смести псов Небесного Порядка.",
-        appearance: "Наполовину человек (прожил 35 из 150 лет). Почти всегда носит двухтонный железный костюм-робот с глухим шлемом, скрывающим лицо.",
-        abilities: [
-          "Нечеловеческая физическая сила: легко носит двухтонную броню и выбивает каменные двери щелбаном.",
-          "Встроенные в руки ракетные установки и огненные реактивные ускорители в ногах для сокрушительных рывков.",
-          "Созвездие Девы-Близнецов и высокий болевой порог."
-        ],
-        biography: "Самый рассудительный и надёжный боец в доме Стихийников, который следит за порядком, готовит еду и удерживает Дракона от безрассудных поступков. В бою с псами Небесного Порядка первым пошёл в таран и разорвал их в клочья огненным рывком.",
-        relations: "Дракон и Астро (самые близкие друзья и соседи по дому), Арина (относится к ней с теплотой и заботой)."
-      },
-      {
-        id: "mal",
-        name: "МАЛ",
-        role: "Авантюрист • Бывший 5-й Грешник",
-        category: "elementals",
-        accent: "#4ade80",
-        icon: icons.cube,
-        quote: "«Ты считал всех своими рабами, Рэки. Для меня они теперь друзья!»",
-        shortDesc: "Милинов Алексей Львович — хитрый игрок с разными глазами, предавший Грешников ради свободы и казино.",
-        appearance: "Блондин ростом 178 см в шляпе с голубой полоской. Правый глаз ярко-фиолетовый, левый — выцветший серый. На пальцах носит 5 золотых колец, одет в зелёную обтягивающую футболку, чёрную кофту с белым мехом и белые шаровары.",
-        abilities: [
-          "Создание порталов Грешников и владение мечом.",
-          "2-я боевая форма: на лице появляется маска, шуба удлиняется, открывается способность к полёту.",
-          "Дар авантюриста и переговорщика — договорился с Астро и вывел команду в Бездну."
-        ],
-        biography: "Занял место изгнанной Кирены среди Грешников Семи-Архата, но быстро понял, что Рэки использует всех как пушечное мясо. Перешёл на сторону Стихийников, достал у своего брата Галлаха ключ от всех замков, провёл отряд в Корию и после победы над Рэки продал Кристалл Свободы за 5 миллиардов золотых, чтобы открыть собственное казино.",
-        relations: "Галлах (родной брат, бармен в «Bar of Paradise»), Астро и Дракон (союзники), Рэки (бывший командир, пронзивший МАЛа в бою)."
-      },
-      {
-        id: "roy",
-        name: "Рой",
-        role: "Глава компании наёмных убийц",
-        category: "elementals",
-        accent: "#60a5fa",
-        icon: icons.fang,
-        quote: "«Тебе в любом случае не жить. Арина, вы не переживайте — вашему отцу больно не будет.»",
-        shortDesc: "Опасный наёмник в белой шляпе и длинном плаще, выполняющий самые дорогие заказы.",
-        appearance: "Высокий мужчина в белой шляпе, длинном плаще, серых штанах и с чёрной тростью. На его созвездии изображены два скрещённых пистолета.",
-        abilities: [
-          "Мастерский бой на топорах и стрельба из пистолета.",
-          "Собственная разветвлённая сеть наёмников и огромный боевой опыт.",
-          "Основатель и владелец бара «Bar of Paradise»."
-        ],
-        biography: "Вышел на Стихийников во время охоты за головами (сначала за Яном, затем за императором Нордэном за 2 500 000 золотых). После тяжёлого ранения в схватке с Нордэном был спасён Драконом и Ариной, которые выходили его у себя дома.",
-        relations: "Дракон и Астро (сначала настороженные знакомые, затем союзники), Арина (ухаживала за ним после ранения)."
-      },
-      {
-        id: "part",
-        name: "Парт",
-        role: "Глава отдела наёмных убийц Пур-Бриза",
-        category: "legacy",
-        accent: "#ef4444",
-        icon: icons.pistol,
-        quote: "«Для вас это кино, а для меня — жизнь! Если жизнь — это кино, то только в жанре хоррор!»",
-        shortDesc: "Безжалостный профессионал, заходящий без стука с сумасшедшей улыбкой. Ради семьи сотрёт в порошок полгорода.",
-        appearance: "Харизматичный, пугающий боец в чёрном плаще с двумя тяжёлыми пистолетами и хищной, безумной улыбкой, от которой у врагов стынет кровь.",
-        abilities: [
-          "Феноменальная стрельба с двух рук и акробатический ближний бой.",
-          "Абсолютное хладнокровие: не запоминает имён рядовых целей и действует без малейших колебаний.",
-          "Лидер элитного отдела убийц синдиката Пур-Бриза."
-        ],
-        biography: "Вырос вместе с Василием в суровом Сноу-граде, где закалился в уличных войнах. В Пур-Бризе возглавил отдел наёмных убийц, стал мужем и партнёром Лилии, а также приёмным отцом для Физароли. Вместе с Лилией и Василием разгромил театр Маэстро в северном секторе.",
-        relations: "Лилия (жена и напарница), Физароли (приёмный сын), Василий (правая рука и лучший друг детства), Маэстро (враг)."
-      },
-      {
-        id: "liliya",
-        name: "Лилия",
-        role: "Совладелица синдиката Пур-Бриза",
-        category: "legacy",
-        accent: "#f4f4f5",
-        icon: icons.heartChain,
-        quote: "«Я и правда рассказала подругам, какой ты дешёвый абьюзер... Мои подруги предпочитают заходить без стука.»",
-        shortDesc: "Хладнокровная королева в чёрно-белом платье с вуалью, управляющая смертоносными шипастыми цепями.",
-        appearance: "Элегантная, ледяная красавица в чёрно-белом платье с кружевной вуалью, перчатках и на острых каблуках.",
-        abilities: [
-          "Виртуозное владение длинными цепями с острыми наконечниками, способными вырывать оружие и крушить врагов.",
-          "Острый стратегический ум и железная выдержка.",
-          "Руководство теневым синдикатом Пур-Бриза наравне с Партом."
-        ],
-        biography: "Пережив токсичные отношения с манипулятором Маэстро, Лилия не сломалась, а стала одной из самых влиятельных и опасных фигур Пур-Бриза. Вместе с Партом и Василием вернулась в старый театр северного сектора и поставила точку в истории Маэстро.",
-        relations: "Парт (муж и боевой партнёр), Физароли (приёмный сын), Василий (верный соратник), Маэстро (бывший, которого она поставила на колени)."
-      },
-      {
-        id: "fizzarolli",
-        name: "Физароли",
-        role: "Владелец Отеля и ночной радиоведущий",
-        category: "legacy",
-        accent: "#ff1e42",
-        icon: icons.tower,
-        quote: "«В ночном эфире Пур-Бриза слышно каждый ваш секрет...»",
-        shortDesc: "Приёмный сын Парта и Лилии, вещающий в ночном эфире Пур-Бриза и скрывающий силу Бога Сознания.",
-        appearance: "Стильный хозяин ночного заведения и радиостудии Пур-Бриза с алой аурой радиоволн.",
-        abilities: [
-          "Пробуждающаяся сила нового Бога Сознания.",
-          "Контроль над информационным полем Пур-Бриза через собственную радиостанцию, Отель и Бар.",
-          "Тонкое чутьё на ложь и скрытые мотивы людей."
-        ],
-        biography: "Приёмный сын Парта и Лилии, выбравший собственный путь в криминальной столице: вместо прямых заказных убийств он держит Отель, Бар и ночной радиоэфир Пур-Бриза, постепенно осознавая внутри себя пробуждение божественной силы Сознания.",
-        relations: "Парт и Лилия (приёмные родители), Василий (старший товарищ и защитник семьи)."
-      },
-      {
-        id: "vasiliy",
-        name: "Василий",
-        role: "Правая рука Парта • Старая гвардия",
-        category: "legacy",
-        accent: "#94a3b8",
-        icon: icons.gauntlet,
-        quote: "«Слышал даму, клоун?! Твои дешёвые фокусы здесь больше не работают!»",
-        shortDesc: "Закалённый боец с тяжёлой железной перчаткой и заветам деда из Сноу-града — в ближнем бою не оставляет шансов.",
-        appearance: "Мощный боец северной закалки с массивной механической железной перчаткой/рукой-бронёй (в стиле Валерия Денисова из Снежной).",
-        abilities: [
-          "Сокрушительный ближний бой с использованием тяжёлой железной перчатки.",
-          "Владение копьём «Серебряное Око» с жилкой жидкого серебра.",
-          "Бешеная хватка и выносливость, воспитанная с детства в Сноу-граде."
-        ],
-        biography: "Вырос в Сноу-граде под суровыми поучениями отца и деда («если враги сильнее — возьми палку, а лучше зубами загрызи»). Стал самым верным другом и правой рукой Парта в мафии Пур-Бриза, прикрывая его и Лилию в самых горячих переделках.",
-        relations: "Парт (лучший друг и босс), Лилия и Физароли (семья, за которую стоит горой)."
-      },
-      {
-        id: "reki",
-        name: "Рэки",
-        role: "Лидер Грешников Семи-Архата",
-        category: "villains",
-        accent: "#dc2626",
-        icon: icons.tentacles,
-        quote: "«Вы лишь маленькие пушинки среди всей этой земли, не вы правите этим миром!»",
-        shortDesc: "Падший с небес грешник из рухнувшей Кории, управляющий теневыми щупальцами и державший всех в страхе.",
-        appearance: "Высокий мужчина с красными глазами, одетый в чёрно-багровый плащ. Во 2-й форме его тело перебинтовано, а из спины вырастает множество чёрных теневых рук и щупалец.",
-        abilities: [
-          "Призыв чёрных теневых рук и смертоносных щупалец из спины.",
-          "Метание энергетических копий и высокая регенерация.",
-          "Власть над Грешниками Семи-Архата и право срывать знак грешника."
-        ],
-        biography: "Когда-то был на небесах, но испортил душу, убил собственную семью и восстал против небесных правителей, за что был низвергнут в Корию. Возглавил Грешников Семи-Архата, изгнал Кирену, но в финальной битве в Кории был предан МАЛом и погиб от руки Дракона, который вырвал и заморозил его сердце.",
-        relations: "Кирена, МАЛ, Кукловод и Вендиго (бывшие подчинённые), Дракон и Астро (главные враги)."
-      },
-      {
-        id: "kirena",
-        name: "Кирена",
-        role: "Богиня Смерти • Изгнанная 5-я Грешница",
-        category: "villains",
-        accent: "#e11d48",
-        icon: icons.shadowHand,
-        quote: "«Ты не понимаешь, что для меня значило состоять в Грешниках...»",
-        shortDesc: "Повелительница теневых рук из Семи-Архата. После изгнания поселилась под одной крышей со Стихийниками.",
-        appearance: "Высокая девушка в красно-чёрной одежде с оборванным знаком Семи-Архата на груди.",
-        abilities: [
-          "Призыв теневых рук из-под земли, способных сковывать и душить даже сильных бойцов.",
-          "Открытие порталов в виде огромного глаза в небе.",
-          "Божественная природа смерти из павшей цивилизации Кория."
-        ],
-        biography: "Занимала 5-е место по силе среди Грешников Семи-Архата. После поражения в схватке со Стихийниками Рэки прилюдно сорвал с неё знак грешника. Заключив сделку (контракт души) с Астро, Кирена переехала жить в дом Стихийников, где постоянно конфликтовала с Драконом.",
-        relations: "Астро (заключили контракт на её душу), Дракон (тяжёлые конфликты вплоть до удушения), Рэки (бывший лидер, предавший её)."
-      },
-      {
-        id: "puppeteer",
-        name: "Кукловод",
-        role: "Грешник Семи-Архата в маске",
-        category: "villains",
-        accent: "#8b5cf6",
-        icon: icons.puppetCross,
-        quote: "«Я не вижу смысла убивать Стихийников и не буду принимать в этом участие.»",
-        shortDesc: "Загадочный манипулятор в мантии, отказавшийся слепо подчиняться Рэки и помогший Стихийникам.",
-        appearance: "Высокая фигура в длинной тёмной мантии и маске, полностью скрывающей лицо.",
-        abilities: [
-          "Контроль над темнотой, связывание противников и создание замкнутых пространств для переговоров.",
-          "Мгновенное перемещение через порталы (утащил раненого Рэки за шиворот).",
-          "Холодный расчёт и независимость от приказов."
-        ],
-        biography: "Один из самых загадочных Грешников Семи-Архата. В отличие от фанатичного Рэки, Кукловод увидел в Стихийниках силу, с которой лучше не воевать: он тайно встретился с Драконом, предупредил его о скрытой мощи Астро, освободил ребят из темницы Нордэна и ушёл из Кории.",
-        relations: "Дракон (неожиданный союзник в критический момент), Рэки (считал его глупым волком)."
-      },
-      {
-        id: "wendigo",
-        name: "Вендиго",
-        role: "Грешник Семи-Архата • Призыватель духов",
-        category: "villains",
-        accent: "#cbd5e1",
-        icon: icons.antlers,
-        quote: "«Что, решил, что слишком слаб?»",
-        shortDesc: "Один из грешников Кории, призывающий гигантского духа с мечом. Оставил свой олений череп трофеем Дракону.",
-        appearance: "Мрачный грешник с оленьим черепом и ветвистыми рогами.",
-        abilities: [
-          "Призыв колоссального духа-воина с огромным мечом.",
-          "Магические путы, способные обездвижить даже Астро и Защитника.",
-          "Высокая стойкость к обычным стихийным атакам."
-        ],
-        biography: "Верный соратник Рэки, участвовавший в нападениях на Стихийников и помогавший Нордэну в замке. В решающей битве был схвачен Астро и раздавлен его ледяным ударом о землю, а его олений череп Дракон забрал себе как трофей.",
-        relations: "Рэки (командир), Нордэн (временный союзник), Астро и Дракон (противники, одолевшие его)."
-      },
-      {
-        id: "norden",
-        name: "Нордэн",
-        role: "Хранитель Дерева Смерти • Император",
-        category: "villains",
-        accent: "#b91c1c",
-        icon: icons.brokenHeart,
-        quote: "«Ты никто, твои силы никогда не будут такими, чтобы противостоять Грешникам!»",
-        shortDesc: "Брат-близнец Лонарда и отец Арины, отдавший приказ убить брата ради трона.",
-        appearance: "Император в красных одеждах и маске, закрывающей нижнюю половину лица.",
-        abilities: [
-          "Власть потомственного хранителя Дерева Смерти.",
-          "Командование армией рыцарей и союзы с Грешниками Семи-Архата.",
-          "Жестокий рукопашный и мечевой бой."
-        ],
-        biography: "По требованию мачехи подослал тень убить своего брата-близнеца Лонарда, чтобы занять трон. Заключил Стихийников в пыточный подвал с водой и цепями, пренебрегал собственной дочерью Ариной и в итоге пал в схватке у дома Стихийников от удара топором Дракона.",
-        relations: "Лонард (брат-близнец, которого он предал), Арина (родная дочь, перешедшая на сторону Дракона), Дракон (убил его в бою)."
-      },
-      {
-        id: "omler",
-        name: "Омлер",
-        role: "Порождение Небесного Порядка",
-        category: "villains",
-        accent: "#eab308",
-        icon: icons.spike,
-        quote: "«Нарушившие небесный закон будут стёрты без следа.»",
-        shortDesc: "Существо, рождённое буквально из самого Шипа Небесного Порядка и объединившее все четыре пути богов.",
-        appearance: "Ослепительная, нечеловеческая фигура, несущая в себе ауру всех четырёх божественных путей Небесного Порядка.",
-        abilities: [
-          "Объединяет в себе сразу все 4 пути богов: Сознание, Создание, Сохранение и Разрушение.",
-          "Прямая связь с Шипами Небесного Порядка, сбрасываемыми на мир при выбросах запретной магии.",
-          "Колоссальная мощь, равная сильнейшим сущностям вселенной."
-        ],
-        biography: "Когда четверо богов-основателей (Аркон, Вейр, Зорд и Минар) создали Небесный Порядок и выковали первый Небесный Шип, из самого этого Шипа родилось уникальное существо — Омлер. В финале 4-го тома он сошёлся в грандиозной битве с Сатаной (Грехом Гнева) у корней Великого Древа.",
-        relations: "Аркон, Вейр, Зорд и Минар (создатели Небесного Порядка), Сатана (главный противник у корней Великого Древа)."
-      },
-      {
-        id: "architect",
-        name: "Архитектор",
-        role: "Мужчина в розовом • Создатель симуляции",
-        category: "villains",
-        accent: "#ec4899",
-        icon: icons.eyeCube,
-        quote: "«Я помогу не вам, а Астро — он моё создание, лучшее среди пяти, самый умный, сильный и добрый.»",
-        shortDesc: "Создатель пяти богов-основателей, заперший Стихийников в греческой симуляции ради спасения Астро.",
-        appearance: "Высокий мужчина с кудрявыми волосами и в очках, одетый в тускло-розовый костюм. В руках держит длинную трость с глючащей, меняющей форму текстурой. Говорит в том числе на немецком языке.",
-        abilities: [
-          "Создание целых миров-симуляций для сохранения душ и реальностей.",
-          "Призыв чёрных искажённых псов Небесного Порядка и теневых щупалец.",
-          "Владение легендарным тяжёлым чёрным мечом с белым шаром и орнаментом змее-дракона (который он передал Дракону).",
-          "Стоит выше Небесного Порядка как создатель пяти изначальных богов."
-        ],
-        biography: "Исчез на сотни лет после сотворения пяти богов-основателей и вернулся, когда Дракон появился на земле. Чтобы уберечь Астро от удара Небесного Порядка, запер Стихийников в симуляции Древней Греции, лично зашил лёгкое Астро и реанимировал его, после чего вооружил Дракона и раскрыл правду о происхождении Звёздного Лорда.",
-        relations: "Астро (его любимое творение), Дракон (передал ему чёрный меч с драконьим орнаментом), создатели Небесного Порядка (его предавшие творения)."
-      },
-      {
-        id: "maestro",
-        name: "Маэстро",
-        role: "Хозяин театра и северного Пур-Бриза",
-        category: "villains",
-        accent: "#c026d3",
-        icon: icons.mask,
-        quote: "«Я так и знал, что ты вернёшься на мой спектакль, дорогая... Этот город — моя сцена.»",
-        shortDesc: "Самовлюблённый манипулятор и режиссёр из прошлого Лилии, превращающий чужие жизни в свой спектакль.",
-        appearance: "Импозантный глава северного сектора Пур-Бриза с бархатным голосом, снисходительной ухмылкой и дорогой тростью.",
-        abilities: [
-          "Контроль над северным сектором Пур-Бриза и армией вооружённых головорезов.",
-          "Мастерство психологических манипуляций и театральных ловушек.",
-          "Управление собственной криминальной сетью из старого театра."
-        ],
-        biography: "Бывший возлюбленный Лилии, привыкший считать людей своими актёрами и марионетками. Устроил ловушку в главном зале старого театра на севере Пур-Бриза, но просчитался: Лилия, Парт и Василий ворвались без стука, разгромили его охрану, а сама Лилия вырвала трость из его рук своей шипастой цепью.",
-        relations: "Лилия (повержен ею на собственной сцене), Парт и Василий (заклятые враги из южного синдиката)."
-      }
-    ];
-
-    const grid = document.getElementById("cards-grid");
-    const homeView = document.getElementById("home-view");
-    const dossierView = document.getElementById("dossier-view");
-    const dossierContent = document.getElementById("dossier-content");
-
-    function renderCards(filter) {
-      grid.innerHTML = "";
-      const list = filter === "all" ? characters : characters.filter(c => c.category === filter);
-      list.forEach(char => {
-        const badgeText =
-          char.category === "elementals" ? "Стихийники" :
-          char.category === "legacy" ? "Звёздное Наследие" : "Антагонист";
-
-        const card = document.createElement("div");
-        card.className = "card";
-        card.style.setProperty("--accent", char.accent);
-        card.onclick = () => openDossier(char.id);
-        card.innerHTML = `
-          <div class="emblem-box">${char.icon}</div>
-          <div class="card-body">
-            <span class="badge">${badgeText}</span>
-            <div class="card-title">${char.name}</div>
-            <div class="card-sub">${char.role}</div>
-            <div class="card-desc">${char.shortDesc}</div>
-            <div class="card-more">Открыть полное досье →</div>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function filterCards(category, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderCards(category);
-    }
-
-    function openDossier(charId) {
-      const char = characters.find(c => c.id === charId);
-      if (!char) return;
-
-      const abilitiesHtml = char.abilities.map(item => `<li>${item}</li>`).join("");
-
-      dossierView.style.setProperty("--accent", char.accent);
-      dossierContent.innerHTML = `
-        <div class="dossier-header">
-          <div class="dossier-emblem">${char.icon}</div>
-          <div class="dossier-head-info">
-            <div class="dossier-name">${char.name}</div>
-            <div class="dossier-role">${char.role}</div>
-            <div class="dossier-quote">${char.quote}</div>
-          </div>
-        </div>
-
-        <div class="dossier-sections">
-          <div class="dossier-box full-width">
-            <h3>Биография и роль в сюжете</h3>
-            <p>${char.biography}</p>
-          </div>
-
-          <div class="dossier-box">
-            <h3>Способности и силы</h3>
-            <ul>${abilitiesHtml}</ul>
-          </div>
-
-          <div class="dossier-box">
-            <h3>Внешность и образ</h3>
-            <p>${char.appearance}</p>
-          </div>
-
-          <div class="dossier-box full-width">
-            <h3>Связи с другими персонажами</h3>
-            <p>${char.relations}</p>
-          </div>
-        </div>
-      `;
-
-      homeView.style.display = "none";
-      dossierView.style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function closeDossier() {
-      dossierView.style.display = "none";
-      homeView.style.display = "block";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    renderCards("all");
+      { id: "dragon", name: "Дракон", role: "Хранитель Тьмы • Повелитель Бездны", category: "elementals", accent: "#a855f7", vibeBg: "radial-gradient(circle at 50% 45%, rgba(168,85,247,0.36), rgba(24,10,42,0.96) 75%)", icon: icons.dragon, quote: "«Вы издеваетесь над нами из-за своей слабости! Вы пробудили во мне дракона...»", shortDesc: "Рождённый в Бездне, но вставший на защиту нового мира. В форме Хранителя Тьмы пробуждает древнюю мощь дракона.", appearance: "Высокий парень (рост 1,88 м, по человеческим меркам 45 лет, но по меркам его расы — 18–19 лет). В форме Хранителя Тьмы: правый глаз разбит, левый — полностью белый; одет в чёрную рубашку, шубу с белым воротником и чёрно-белые штаны. При пробуждении зверя вырастает длинный драконий хвост, руки темнеют и покрываются когтями.", abilities: ["Форма Хранителя Тьмы и 2-я боевая форма с нечеловеческой скоростью и силой.", "Длинное чёрное копьё с пламенем Бездны и боевой меч.", "Призыв огромного дракона-питомца по имени Стёпа, живущего в его сердце.", "Уникальная сопротивляемость: единственный сохранил память о старом мире."], biography: "Родом из Бездны. В детстве во время войны потерял сестру под взрывами и до сих пор винит себя за то, что не успел её спасти. Потеряв память о прошлом, прошёл путь от простого бойца до лидера Стихийников. После гибели Лонарда и тяжёлых битв с Грешниками Семи-Архата взял под свою опеку дочь императора Нордэна — Арину, заменив ей отца.", relations: "Арина (считает его своим новым отцом), Защитник и Астро (верные братья по оружию), Кирена (напряжённые отношения)." },
+      { id: "arina", name: "Арина", role: "Стихийник Ветра • Наследница рода Кавиев", category: "elementals", accent: "#2dd4bf", vibeBg: "radial-gradient(circle at 50% 45%, rgba(45,212,191,0.3), rgba(8,28,34,0.96) 75%)", icon: icons.feather, quote: "«Ты пришёл не за мной, а чтобы освободить город от моего отца. А потом ты стал мне как новый отец.»", shortDesc: "Дочь Нордэна, способная связываться с душами тех, кто без сознания или за гранью смерти.", appearance: "Девушка 16 лет с тёмными, слегка кудрявыми волосами, невысокого роста (Дракону по грудь). Обычно носит белый тонкий свитер и джинсы.", abilities: ["Ментальная связь с душами людей, находящихся без сознания или уже умерших.", "Стихия ветра и невероятная стойкость духа, несмотря на слабое здоровье.", "Носительница наследственного проклятия рода Кавиев (болезнь гниения лёгких)."], biography: "Дочь императора Нордэна и матери-человека, чьё лицо в её памяти стёрлось помехами. После того как отец окончательно погряз в жестокости, Дракон спас Арину и забрал жить в дом Стихийников. Она помогла вытащить душу Дракона с того света и ухаживала за раненым Роем.", relations: "Дракон (считает его своим новым отцом), Нордэн (родной отец, предавший её), Астро и Защитник (вечно подкалывают их с Драконом)." },
+      { id: "astro", name: "Астро", role: "Звёздный Лорд • Бог Пространства", category: "elementals", accent: "#facc15", vibeBg: "radial-gradient(circle at 50% 45%, rgba(250,204,21,0.32), rgba(28,22,8,0.96) 75%)", icon: icons.star, quote: "«Я хотел быть для вас лучшим... Любое проявление моих сил могло привести к сбросу небесной колонны на нас всех.»", shortDesc: "Один из пяти Создателей вселенной, несущий проклятие перерождения ради свержения Небесного Порядка.", appearance: "Высокий мужчина со звёздной аурой. Во 2-й форме (Звёздного Лорда) становится ещё выше, надевает шляпу и длинный плащ, из головы появляются 4 маленьких крыла, глаза становятся пустыми и чёрными, а руки покрываются ледяными шипами.", abilities: ["Магия пространства, создание куполов с созвездиями всех Стихийников и призыв душ павших со скрипками и оружием.", "Мгновенное исцеление тяжелейших ран и запечатывание душ в сферы для воскрешения.", "Проклятие перерождения: бессмертен, пока не свергнет 4 создателей Небесного Порядка."], biography: "Лучшее творение Архитектора, один из пяти изначальных богов-создателей вселенной. Когда четверо других богов предали его и создали Небесный Порядок, Астро отказался присоединиться и получил проклятие перерождения. Пошёл на самопожертвование в симуляции Архитектора, чтобы спасти друзей.", relations: "Архитектор (его создатель), Дракон и Защитник (лучшие друзья), Кирена (заключил контракт на её душу)." },
+{ id: "lonard", name: "Лонард", role: "Потомственный хранитель Дерева Жизни", category: "elementals", accent: "#38bdf8", vibeBg: "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.32), rgba(7,24,42,0.96) 75%)", icon: icons.lightning, quote: "«Я Лонард, потомственный хранитель Дерева Жизни, у меня есть брат Нордэн — хранитель Дерева Смерти.»", shortDesc: "Хранитель с кристальным мечом, павший от руки тени своего брата-близнеца, но сохранённый для воскрешения.", appearance: "Высокий мужчина с волосами цвета кристалла, одетый в голубую, белую и чёрную одежду. За спиной носит огромный меч из чистого кристалла.", abilities: ["Связь с Деревом Жизни, где каждый лист отвечает за жизнь конкретного человека.", "Мастерское владение кристальным мечом и боевая магия.", "Его созвездие — сердце, расколотое посередине."], biography: "Появился перед Стихийниками после активации Кристалла Забвения, оставленного Ситаркамом. После смерти матери закрылся в себе и отказался от трона, из-за чего по приказу мачехи и своего брата-близнеца Нордэна был подло убит тенью в собственной комнате. Астро запечатал его душу в сферу для будущего возрождения.", relations: "Нордэн (брат-близнец и предатель), Арина (племянница), Дракон и Защитник (боевые товарищи)." },
+{ id: "defender", name: "Защитник", role: "Несокрушимый бастион отряда", category: "elementals", accent: "#fb923c", vibeBg: "radial-gradient(circle at 50% 45%, rgba(251,146,60,0.32), rgba(36,16,7,0.96) 75%)", icon: icons.shield, quote: "«Мы отомстим за него... Брат, давай договоримся, что ты больше не будешь трепать нам нервы.»", shortDesc: "Боец в двухтонной тяжёлой броне с ракетными установками, способный в одиночку смести псов Небесного Порядка.", appearance: "Наполовину человек (прожил 35 из 150 лет). Почти всегда носит двухтонный железный костюм-робот с глухим шлемом, скрывающим лицо.", abilities: ["Нечеловеческая физическая сила: легко носит двухтонную броню и выбивает каменные двери щелбаном.", "Встроенные в руки ракетные установки и огненные реактивные ускорители в ногах.", "Созвездие Девы-Близнецов и высокий болевой порог."], biography: "Самый рассудительный и надёжный боец в доме Стихийников, который следит за порядком, готовит еду и удерживает Дракона от безрассудных поступков. В бою с псами Небесного Порядка первым пошёл в таран и разорвал их огненным рывком.", relations: "Дракон и Астро (самые близкие друзья), Арина (относится к ней с теплотой и заботой)." },
+{ id: "mal", name: "МАЛ", role: "Авантюрист • Бывший 5-й Грешник", category: "elementals", accent: "#4ade80", vibeBg: "radial-gradient(circle at 50% 45%, rgba(74,222,128,0.3), rgba(8,30,18,0.96) 75%)", icon: icons.cube, quote: "«Ты считал всех своими рабами, Рэки. Для меня они теперь друзья!»", shortDesc: "Милинов Алексей Львович — хитрый игрок с разными глазами, предавший Грешников ради свободы и казино.", appearance: "Блондин ростом 178 см в шляпе с голубой полоской. Правый глаз ярко-фиолетовый, левый — выцветший серый. На пальцах носит 5 золотых колец, одет в зелёную футболку, чёрную кофту с белым мехом и белые шаровары.", abilities: ["Создание порталов Грешников и владение мечом.", "2-я боевая форма: на лице появляется маска, шуба удлиняется, открывается способность к полёту.", "Дар авантюриста и переговорщика."], biography: "Занял место изгнанной Кирены среди Грешников Семи-Архата, но перешёл на сторону Стихийников. Достал у своего брата Галлаха ключ от всех замков, провёл отряд в Корию и после победы над Рэки продал Кристалл Свободы за 5 миллиардов золотых, чтобы открыть собственное казино.", relations: "Галлах (родной брат, бармен в «Bar of Paradise»), Астро и Дракон (союзники), Рэки (бывший командир)." },
+{ id: "roy", name: "Рой", role: "Глава компании наёмных убийц", category: "elementals", accent: "#60a5fa", vibeBg: "radial-gradient(circle at 50% 45%, rgba(96,165,250,0.32), rgba(10,18,38,0.96) 75%)", icon: icons.fang, quote: "«Тебе в любом случае не жить. Арина, вы не переживайте — вашему отцу больно не будет.»", shortDesc: "Опасный наёмник в белой шляпе и длинном плаще, выполняющий самые дорогие заказы.", appearance: "Высокий мужчина в белой шляпе, длинном плаще, серых штанах и с чёрной тростью. На его созвездии изображены два скрещённых пистолета.", abilities: ["Мастерский бой на топорах и стрельба из пистолета.", "Собственная разветвлённая сеть наёмников и огромный боевой опыт.", "Основатель и владелец бара «Bar of Paradise»."], biography: "Вышел на Стихийников во время охоты за головами (сначала за Яном, затем за императором Нордэном за 2 500 000 золотых). После тяжёлого ранения в схватке с Нордэном был спасён Драконом и Ариной, которые выходили его у себя дома.", relations: "Дракон и Астро (союзники), Арина (ухаживала за ним после ранения)." },
+{ id: "part", name: "Парт", role: "Глава отдела наёмных убийц Пур-Бриза", category: "legacy", accent: "#ef4444", vibeBg: "radial-gradient(circle at 50% 45%, rgba(239,68,68,0.34), rgba(38,8,12,0.96) 75%)", icon: icons.pistol, quote: "«Для вас это кино, а для меня — жизнь! Если жизнь — это кино, то только в жанре хоррор!»", shortDesc: "Безжалостный профессионал, заходящий без стука с сумасшедшей улыбкой. Ради семьи сотрёт в порошок полгорода.", appearance: "Харизматичный, пугающий боец в чёрном плаще с двумя тяжёлыми пистолетами и хищной, безумной улыбкой.", abilities: ["Феноменальная стрельба с двух рук и акробатический ближний бой.", "Абсолютное хладнокровие и отсутствие колебаний.", "Лидер элитного отдела убийц синдиката Пур-Бриза."], biography: "Вырос вместе с Василием в суровом Сноу-граде, где закалился в уличных войнах. В Пур-Бризе возглавил отдел наёмных убийц, стал мужем и партнёром Лилии, а также приёмным отцом для Физароли. Вместе с Лилией и Василием разгромил театр Маэстро.", relations: "Лилия (жена и напарница), Физароли (приёмный сын), Василий (правая рука и лучший друг детства)." },
+{ id: "liliya", name: "Лилия", role: "Совладелица синдиката Пур-Бриза", category: "legacy", accent: "#f4f4f5", vibeBg: "radial-gradient(circle at 50% 45%, rgba(244,244,245,0.24), rgba(18,18,24,0.96) 75%)", icon: icons.heartChain, quote: "«Я и правда рассказала подругам, какой ты дешёвый абьюзер... Мои подруги предпочитают заходить без стука.»", shortDesc: "Хладнокровная королева в чёрно-белом платье с вуалью, управляющая смертоносными шипастыми цепями.", appearance: "Элегантная, ледяная красавица в чёрно-белом платье с кружевной вуалью, перчатках и на острых каблуках.", abilities: ["Виртуозное владение длинными цепями с острыми наконечниками.", "Острый стратегический ум и железная выдержка.", "Руководство теневым синдикатом Пур-Бриза наравне с Партом."], biography: "Пережив токсичные отношения с манипулятором Маэстро, Лилия стала одной из самых влиятельных и опасных фигур Пур-Бриза. Вместе с Партом и Василием вернулась в старый театр северного сектора и поставила точку в истории Маэстро.", relations: "Парт (муж и боевой партнёр), Физароли (приёмный сын), Василий (верный соратник), Маэстро (поверженный враг)." },
+{ id: "fizzarolli", name: "Физароли", role: "Владелец Отеля и ночной радиоведущий", category: "legacy", accent: "#ff1e42", vibeBg: "radial-gradient(circle at 50% 45%, rgba(255,30,66,0.36), rgba(40,6,16,0.96) 75%)", icon: icons.tower, quote: "«В ночном эфире Пур-Бриза слышно каждый ваш секрет...»", shortDesc: "Приёмный сын Парта и Лилии, вещающий в ночном эфире Пур-Бриза и скрывающий силу Бога Сознания.", appearance: "Стильный хозяин ночного заведения и радиостудии Пур-Бриза с алой аурой радиоволн.", abilities: ["Пробуждающаяся сила нового Бога Сознания.", "Контроль над информационным полем Пур-Бриза через радиостанцию, Отель и Бар.", "Тонкое чутьё на ложь и скрытые мотивы людей."], biography: "Приёмный сын Парта и Лилии, выбравший собственный путь в криминальной столице: вместо прямых заказных убийств он держит Отель, Бар и ночной радиоэфир Пур-Бриза, постепенно осознавая внутри себя пробуждение божественной силы Сознания.", relations: "Парт и Лилия (приёмные родители), Василий (старший товарищ и защитник семьи)." },
+{ id: "vasiliy", name: "Василий", role: "Правая рука Парта • Старая гвардия", category: "legacy", accent: "#94a3b8", vibeBg: "radial-gradient(circle at 50% 45%, rgba(148,163,184,0.3), rgba(15,23,34,0.96) 75%)", icon: icons.gauntlet, quote: "«Слышал даму, клоун?! Твои дешёвые фокусы здесь больше не работают!»", shortDesc: "Закалённый боец с тяжёлой железной перчаткой и заветам деда из Сноу-града — в ближнем бою не оставляет шансов.", appearance: "Мощный боец северной закалки с массивной механической железной перчаткой/рукой-бронёй.", abilities: ["Сокрушительный ближний бой с использованием тяжёлой железной перчатки.", "Владение копьём «Серебряное Око» с жилкой жидкого серебра.", "Бешеная хватка и выносливость, воспитанная с детства в Сноу-граде."], biography: "Вырос в Сноу-граде под суровыми поучениями отца и деда. Стал самым верным другом и правой рукой Парта в мафии Пур-Бриза, прикрывая его и Лилию в самых горячих переделках.", relations: "Парт (лучший друг и босс), Лилия и Физароли (семья, за которую стоит горой)." },
+{ id: "reki", name: "Рэки", role: "Лидер Грешников Семи-Архата", category: "villains", accent: "#dc2626", vibeBg: "radial-gradient(circle at 50% 45%, rgba(220,38,38,0.36), rgba(34,6,6,0.96) 75%)", icon: icons.tentacles, quote: "«Вы лишь маленькие пушинки среди всей этой земли, не вы правите этим миром!»", shortDesc: "Падший с небес грешник из рухнувшей Кории, управляющий теневыми щупальцами и державший всех в страхе.", appearance: "Высокий мужчина с красными глазами, одетый в чёрно-багровый плащ. Во 2-й форме его тело перебинтовано, а из спины вырастает множество чёрных теневых рук и щупалец.", abilities: ["Призыв чёрных теневых рук и смертоносных щупалец из спины.", "Метание энергетических копий и высокая регенерация.", "Власть над Грешниками Семи-Архата."], biography: "Был низвергнут с небес за предательство и убийство собственной семьи. Возглавил Грешников Семи-Архата, изгнал Кирену, но в финальной битве в Кории был предан МАЛом и погиб от руки Дракона, который вырвал и заморозил его сердце.", relations: "Кирена, МАЛ, Кукловод и Вендиго (бывшие подчинённые), Дракон и Астро (главные враги)." },
+{ id: "kirena", name: "Кирена", role: "Богиня Смерти • Изгнанная 5-я Грешница", category: "villains", accent: "#e11d48", vibeBg: "radial-gradient(circle at 50% 45%, rgba(225,29,72,0.34), rgba(36,7,16,0.96) 75%)", icon: icons.shadowHand, quote: "«Ты не понимаешь, что для меня значило состоять в Грешниках...»", shortDesc: "Повелительница теневых рук из Семи-Архата. После изгнания поселилась под одной крышей со Стихийниками.", appearance: "Высокая девушка в красно-чёрной одежде с оборванным знаком Семи-Архата на груди.", abilities: ["Призыв теневых рук из-под земли, способных сковывать и душить противников.", "Открытие порталов в виде огромного глаза в небе.", "Божественная природа смерти из павшей цивилизации Кория."], biography: "Занимала 5-е место по силе среди Грешников Семи-Архата. После поражения Рэки прилюдно сорвал с неё знак грешника. Заключив контракт души с Астро, Кирена переехала жить в дом Стихийников, где постоянно конфликтовала с Драконом.", relations: "Астро (контракт души), Дракон (тяжёлые конфликты), Рэки (бывший лидер)." },
+{ id: "puppeteer", name: "Кукловод", role: "Грешник Семи-Архата в маске", category: "villains", accent: "#8b5cf6", vibeBg: "radial-gradient(circle at 50% 45%, rgba(139,92,246,0.34), rgba(20,10,38,0.96) 75%)", icon: icons.puppetCross, quote: "«Я не вижу смысла убивать Стихийников и не буду принимать в этом участие.»", shortDesc: "Загадочный манипулятор в мантии, отказавшийся слепо подчиняться Рэки и помогший Стихийникам.", appearance: "Высокая фигура в длинной тёмной мантии и маске, полностью скрывающей лицо.", abilities: ["Контроль над темнотой, связывание противников и создание замкнутых пространств.", "Мгновенное перемещение через порталы.", "Холодный расчёт и независимость от приказов."], biography: "Один из самых загадочных Грешников Семи-Архата. Увидел в Стихийниках силу, с которой лучше не воевать: тайно встретился с Драконом, предупредил его о мощи Астро, освободил ребят из темницы Нордэна и ушёл из Кории.", relations: "Дракон (неожиданный союзник в критический момент), Рэки (считал его глупым волком)." },
+{ id: "wendigo", name: "Вендиго", role: "Грешник Семи-Архата • Призыватель духов", category: "villains", accent: "#cbd5e1", vibeBg: "radial-gradient(circle at 50% 45%, rgba(203,213,225,0.26), rgba(16,20,28,0.96) 75%)", icon: icons.antlers, quote: "«Что, решил, что слишком слаб?»", shortDesc: "Один из грешников Кории, призывающий гигантского духа с мечом. Оставил свой олений череп трофеем Дракону.", appearance: "Мрачный грешник с оленьим черепом и ветвистыми рогами.", abilities: ["Призыв колоссального духа-воина с огромным мечом.", "Магические путы, способные обездвижить противников.", "Высокая стойкость к обычным атакам."], biography: "Верный соратник Рэки, участвовавший в нападениях на Стихийников и помогавший Нордэну. В решающей битве был схвачен Астро и раздавлен его ледяным ударом о землю, а его олений череп Дракон забрал себе как трофей.", relations: "Рэки (командир), Нордэн (временный союзник), Астро и Дракон (противники)." },
+{ id: "norden", name: "Нордэн", role: "Хранитель Дерева Смерти • Император", category: "villains", accent: "#b91c1c", vibeBg: "radial-gradient(circle at 50% 45%, rgba(185,28,28,0.34), rgba(32,6,8,0.96) 75%)", icon: icons.brokenHeart, quote: "«Ты никто, твои силы никогда не будут такими, чтобы противостоять Грешникам!»", shortDesc: "Брат-близнец Лонарда и отец Арины, отдавший приказ убить брата ради трона.", appearance: "Император в красных одеждах и маске, закрывающей нижнюю половину лица.", abilities: ["Власть потомственного хранителя Дерева Смерти.", "Командование армией рыцарей и союзы с Грешниками.", "Жестокий рукопашный и мечевой бой."], biography: "По требованию мачехи подослал тень убить своего брата-близнеца Лонарда, чтобы занять трон. Заключил Стихийников в пыточный подвал с водой и цепями, пренебрегал дочерью Ариной и пал в схватке у дома Стихийников от удара топором Дракона.", relations: "Лонард (брат-близнец), Арина (родная дочь), Дракон (убил его в бою)." },
+{ id: "omler", name: "Омлер", role: "Порождение Небесного Порядка", category: "villains", accent: "#eab308", vibeBg: "radial-gradient(circle at 50% 45%, rgba(234,179,8,0.38), rgba(36,26,6,0.96) 75%)", icon: icons.spike, quote: "«Нарушившие небесный закон будут стёрты без следа.»", shortDesc: "Существо, рождённое буквально из самого Шипа Небесного Порядка и объединившее все четыре пути богов.", appearance: "Ослепительная, нечеловеческая фигура, несущая в себе ауру всех четырёх божественных путей Небесного Порядка.", abilities: ["Объединяет в себе сразу все 4 пути богов: Сознание, Создание, Сохранение и Разрушение.", "Прямая связь с Шипами Небесного Порядка.", "Колоссальная мощь, равная сильнейшим сущностям вселенной."], biography: "Когда четверо богов-основателей (Аркон, Вейр, Зорд и Минар) создали Небесный Порядок и выковали первый Небесный Шип, из самого этого Шипа родилось уникальное существо — Омлер. В финале 4-го тома он сошёлся в битве с Сатаной у корней Великого Древа.", relations: "Аркон, Вейр, Зорд и Минар (создатели Небесного Порядка), Сатана (противник у Великого Древа)." },
+{ id: "architect", name: "Архитектор", role: "Мужчина в розовом • Создатель симуляции", category: "villains", accent: "#ec4899", vibeBg: "radial-gradient(circle at 50% 45%, rgba(236,72,153,0.34), rgba(38,8,24,0.96) 75%)", icon: icons.eyeCube, quote: "«Я помогу не вам, а Астро — он моё создание, лучшее среди пяти, самый умный, сильный и добрый.»", shortDesc: "Создатель пяти богов-основателей, заперший Стихийников в греческой симуляции ради спасения Астро.", appearance: "Высокий мужчина с кудрявыми волосами и в очках, одетый в тускло-розовый костюм. В руках держит длинную трость с глючащей текстурой. Говорит в том числе на немецком языке.", abilities: ["Создание целых миров-симуляций для сохранения душ и реальностей.", "Призыв чёрных искажённых псов Небесного Порядка и теневых щупалец.", "Владение легендарным тяжёлым чёрным мечом с белым шаром и орнаментом змее-дракона.", "Стоит выше Небесного Порядка как создатель пяти изначальных богов."], biography: "Исчез на сотни лет после сотворения пяти богов-основателей и вернулся, когда Дракон появился на земле. Чтобы уберечь Астро от удара Небесного Порядка, запер Стихийников в симуляции Древней Греции, лично реанимировал Астро и вооружил Дракона.", relations: "Астро (его любимое творение), Дракон (передал ему чёрный меч), создатели Небесного Порядка." },
+{ id: "maestro", name: "Маэстро", role: "Хозяин театра и северного Пур-Бриза", category: "villains", accent: "#c026d3", vibeBg: "radial-gradient(circle at 50% 45%, rgba(192,38,211,0.34), rgba(30,8,36,0.96) 75%)", icon: icons.mask, quote: "«Я так и знал, что ты вернёшься на мой спектакль, дорогая... Этот город — моя сцена.»", shortDesc: "Самовлюблённый манипулятор и режиссёр из прошлого Лилии, превращающий чужие жизни в свой спектакль.", appearance: "Импозантный глава северного сектора Пур-Бриза с бархатным голосом, снисходительной ухмылкой и дорогой тростью.", abilities: ["Контроль над северным сектором Пур-Бриза и армией вооружённых головорезов.", "Мастерство психологических манипуляций и театральных ловушек.", "Управление собственной криминальной сетью из старого театра."], biography: "Бывший возлюбленный Лилии, привыкший считать людей своими марионетками. Устроил ловушку в главном зале старого театра на севере Пур-Бриза, но Лилия, Парт и Василий ворвались без стука и разгромили его охрану.", relations: "Лилия (повержен ею на собственной сцене), Парт и Василий (враги из южного синдиката)." }
+];
+const grid = document.getElementById("cards-grid");
+const homeView = document.getElementById("home-view");
+const dossierView = document.getElementById("dossier-view");
+const dossierContent = document.getElementById("dossier-content");
+let currentFilter = "all";
+let currentDossierId = null;
+function makeEl(tag, className, text) {
+const el = document.createElement(tag);
+if (className) el.className = className;
+if (text !== undefined) el.textContent = text;
+return el;
+}
+function renderCards() {
+const query = document.getElementById("search-input").value.trim().toLowerCase();
+grid.innerHTML = "";
+const list = characters.filter(function(c) {
+const matchCat = currentFilter === "all" || c.category === currentFilter;
+const matchText = !query || c.name.toLowerCase().indexOf(query) !== -1 || c.role.toLowerCase().indexOf(query) !== -1 || c.shortDesc.toLowerCase().indexOf(query) !== -1;
+return matchCat && matchText;
+});
+list.forEach(function(char) {
+const badgeText = char.category === "elementals" ? "Стихийники" : char.category === "legacy" ? "Звёздное Наследие" : "Антагонист";
+const card = makeEl("div", "card");
+card.style.setProperty("--accent", char.accent);
+card.style.setProperty("--vibe-bg", char.vibeBg);
+card.onclick = function() { openDossier(char.id); };
+const emblemBox = makeEl("div", "emblem-box");
+emblemBox.appendChild(makeEl("div", "emblem-ring"));
+emblemBox.insertAdjacentHTML("beforeend", char.icon);
+const body = makeEl("div", "card-body");
+body.appendChild(makeEl("span", "badge", badgeText));
+body.appendChild(makeEl("div", "card-title", char.name));
+body.appendChild(makeEl("div", "card-sub", char.role));
+body.appendChild(makeEl("div", "card-desc", char.shortDesc));
+body.appendChild(makeEl("div", "card-more", "Открыть полное досье →"));
+card.appendChild(emblemBox);
+card.appendChild(body);
+grid.appendChild(card);
+});
+}
+function filterCards(category, btn) {
+currentFilter = category;
+document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+btn.classList.add("active");
+renderCards();
+}
+function handleSearch() {
+renderCards();
+}
+function openDossier(charId) {
+const char = characters.find(function(c) { return c.id === charId; });
+if (!char) return;
+currentDossierId = charId;
+dossierView.style.setProperty("--accent", char.accent);
+dossierView.style.setProperty("--vibe-bg", char.vibeBg);
+dossierContent.innerHTML = "";
+const header = makeEl("div", "dossier-header");
+const emblem = makeEl("div", "dossier-emblem");
+emblem.insertAdjacentHTML("beforeend", char.icon);
+const headInfo = makeEl("div", "dossier-head-info");
+headInfo.appendChild(makeEl("div", "dossier-name", char.name));
+headInfo.appendChild(makeEl("div", "dossier-role", char.role));
+headInfo.appendChild(makeEl("div", "dossier-quote", char.quote));
+header.appendChild(emblem);
+header.appendChild(headInfo);
+const sections = makeEl("div", "dossier-sections");
+const bioBox = makeEl("div", "dossier-box full-width");
+bioBox.appendChild(makeEl("h3", "", "Биография и роль в сюжете"));
+bioBox.appendChild(makeEl("p", "", char.biography));
+const abilBox = makeEl("div", "dossier-box");
+abilBox.appendChild(makeEl("h3", "", "Способности и силы"));
+const ul = makeEl("ul");
+char.abilities.forEach(function(item) {
+ul.appendChild(makeEl("li", "", item));
+});
+abilBox.appendChild(ul);
+const appBox = makeEl("div", "dossier-box");
+appBox.appendChild(makeEl("h3", "", "Внешность и образ"));
+appBox.appendChild(makeEl("p", "", char.appearance));
+const relBox = makeEl("div", "dossier-box full-width");
+relBox.appendChild(makeEl("h3", "", "Связи с другими персонажами"));
+relBox.appendChild(makeEl("p", "", char.relations));
+sections.appendChild(bioBox);
+sections.appendChild(abilBox);
+sections.appendChild(appBox);
+sections.appendChild(relBox);
+dossierContent.appendChild(header);
+dossierContent.appendChild(sections);
+homeView.style.display = "none";
+dossierView.style.display = "block";
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function navigateDossier(step) {
+const idx = characters.findIndex(function(c) { return c.id === currentDossierId; });
+if (idx === -1) return;
+const nextIdx = (idx + step + characters.length) % characters.length;
+openDossier(characters[nextIdx].id);
+}
+function closeDossier() {
+dossierView.style.display = "none";
+homeView.style.display = "block";
+window.scrollTo({ top: 0, behavior: "smooth" });
+}
+renderCards();
   </script>
 </body>
 </html>
-  <div data-tome="tome2" data-title="Глава 1 — Возвращение">— Ура, мы дома! — обрадовался Дракон.
-Он спустил с рук котёнка.
-— Как мы его назовём? — спросил Дракон.
-— Давай назовём его Астро, как и человека, — предложил Ситаркам.
-— Хорошо, он такой милый, а сам Астро злой был, — сказал Дракон.
-— Ну да ладно, я устал и пошёл спать, — произнёс Защитник.
-— Я тоже пойду, — согласился Дракон.
-А Ситаркам промолчал и пошёл к выходу.
-— Что такое, Ситаркам? — спросил Дракон.
-— …. — промолчал Ситаркам.
-— Стой, Ситаркам! — крикнул Дракон.
-*Злой вздох* …… — Ситаркам захлопнул дверь.
-— Эм… Что с ним? — удивился Дракон.
-— Не знаю, — ответил Защитник.
-Ситаркам вышел с каким-то кристаллом в руках.
-— Что это? — спросил Дракон.
-— *Злость* Это кристалл забвения. Я иду в Ад, этот кристалл для того, чтобы вам не было тоскливо без меня, — объяснил Ситаркам.
-— А бума… — начал Дракон, но его перебил Защитник:
-— Зачем тебе в Ад? — спросил Защитник.
-— *Вздох* Я иду туда, чтобы закончить войну между Адом и Раем, — ответил Ситаркам.
-— А что за бума… — снова попытался спросить Дракон, но Защитник опять перебил:
-— Почему именно ты? — спросил Защитник.
-— Потому что я полуангел-полудемон. Ах да, Дракон, на бумаге написано то, что надо будет прочитать над кристаллом, — сказал Ситаркам.
-Он открыл дверь, открыл портал в Ад, вошёл в него и исчез.
-
-Через 3 дня.
-— Защитник! — позвал Дракон.
-— А?! — отозвался Защитник.
-— Давай кристалл используем! — предложил Дракон.
-— Давай, сейчас приду! — крикнул Защитник.
-— И как класть? — спросил Защитник, подойдя ближе.
-— Вот как на бумаге, положить надо, — показал Дракон.
-— Ну читай тогда, — сказал Защитник.
-Он прочитал то, что написано на бумаге.
-Тут кристалл засветился, и появился высокий мужчина. У него были волосы цвета кристалла, одет он был в голубую, белую и чёрную одежду, на спине был меч из кристалла, а на ногах — чёрные штаны и ботинки.
-— Господи ты мой, ты кто такой? — опешил Дракон.
-— Я Лонард, потомственный хранитель Дерева Жизни. У меня есть брат Нордэн — потомственный хранитель Дерева Смерти, — представился Лонард.
-— !.. — замер Защитник.</div>
-  <div data-tome="tome2" data-title="Глава 2 — The End of the Earth">Лонард сказал, что каждый лист на Дереве Смерти и Жизни — это один человек.
-— Стоп, Лонард, а что если Норд… Нард… не важно, в общем, твой брат сорвёт твой лист смерти? — спросил Дракон.
-— Мой лист у меня, и он не может меня таким способом убить, — ответил Лонард.
-Вдруг всё потемнело.
-— Что произошло? — насторожился Защитник.
-— Я не знаю, — ответил Лонард.
-На улице что-то засветилось красным. Стихийники вышли на улицу: в небе открылся портал в виде глаза, а оттуда вышла высокая девушка, одетая в красную и чёрную одежду.
-— Ты кто? — спросил Дракон, а Защитник шепнул: «Дракон, незнакомым надо говорить "вы", а не "ты"».
-— Я богиня смерти Кирена, — представилась Кирена.
-И тут же схватила теневыми руками из земли Лонарда, Дракона и Защитника. Она спустилась вниз и подошла к Дракону.
-— Ты попал сюда из Бездны, а это значит, что ты из неё родом, — сказала Кирена.
-— Если ты богиня, это не значит, что ты можешь издеваться над Стихийниками! Мы практически боги, как и ты! — возмутился Дракон.
-— Оу, Дракончик злится, как страшно. На этот раз всё, ещё увидимся. Ах, забыла… — усмехнулась Кирена.
-Она развернулась и пырнула Дракона маленьким ножиком в плечо.
-— Ау, ты совсем уже?! — крикнул Дракон.
-Кирена отпустила их и ушла.
-— Дракон, как ты? Пойдём домой, руку перевяжем, — сказали Лонард и Защитник.
-— Стойте, Кирена — это богиня, но я о ней первый раз слышу, — задумался Дракон.
-— Я тоже ни разу не слышал, но я знаю, что она не из Ада, Рая или Бездны, — ответил Защитник.
-— Ладно, дома посмотрим в книгах и интернете, кто она, — предложил Лонард.
-
-Подглава — Рассказ о Грешниках Семи-Архата:
-Грешники Семи-Архата — это боги из верования Кории. Это был мир, как Ад, Рай или Бездна, но, в отличие от них, она была уничтожена.
-Во всех религиях молятся богам, а в Семи-Архате — демонам. Их было семь, и их номера были расположены в порядке силы:
-1 — ???
-2 — ???
-3 — ???
-4 — ???
-5 — Кирена
-6 — ???
-7 — ???</div>
-  <div data-tome="tome2" data-title="Глава 3 — Взгляд глаз смерти">— Кирена — пятая грешница, всего их семь, — прочитал Защитник.
-— То есть на нас напала грешница с какой-то рухнувшей цивилизации Кория? — уточнил Дракон.
-— Ну да… — подтвердил Лонард.
-Произошло то, что было и вчера: всё потемнело, а на улице появился портал.
-Стихийники вышли опять на улицу, но там были люди, которых они не ожидали увидеть — четверо грешников.
-— Так-так-так, нам Кирены хватило, — проворчал Дракон.
-— Вы обладаете силой происхождения не отсюда, — сказал мужчина, стоящий посередине, одет в чёрную и тёмно-красную одежду.
-Кирена схватила Дракона теневыми руками.
-— Ты должен умереть, — произнёс мужчина, стоящий слева; на нём была мантия и маска.
-— Дракон! — крикнул Защитник.
-— Забыли представиться. Я Рэки, тот, кто слева, — Кукловод, а тот, что справа, — Вендиго, — сказал Рэки.
-Дракона швырнули в дерево, он потерял сознание, а они схватили Защитника и Лонарда.
-— Потомок Дерева Жизни, как тебе среди Стихийников, а, Лонард? — усмехнулся Рэки.
-— Я тебя ненавижу! — крикнул Лонард.
-Кирена начала сдавливать руки, убивая их двоих.
-Дракон пришёл в себя и вышел на середину дороги у их дома.
-— Вы издеваетесь над нами из-за своей слабости! — крикнул Дракон.
-— Ой-ой, как страшно, Дракончик злится, — насмешливо протянула Кирена.
-Дракон опустил голову.
-— Что, решил, что слишком слаб? — хмыкнул Вендиго.
-— Do you think you can scare me? — тихо произнёс Дракон.
-— Что ты сейчас сказал? — нахмурился Вендиго.
-Ветер начал дуть сильнее.
-— Ты уверена, что у него нет скрытых сил? — насторожился Рэки.
-— You've awakened the dragon in me.
-У Дракона вырос длинный драконий хвост, его руки изменились — на них выросли длинные когти, руки потемнели.
-Он поднял голову: на его лице вместо окровавленного злого рта появилась улыбка на пол-лица, глаза стали меньше, а зрачки острыми.
-— Мужик, тебе плохо? — напрягся Кукловод.
-— I'm like a monster! — произнёс Дракон громким и басовым голосом.
-В его руке появился меч. Он побежал на грешников, они тоже достали мечи и начали драться.
-— Лонард, нас отпустили! — крикнул Защитник.
-Защитник и Лонард решили напасть на Кирену; они её схватили, и благодаря этому Дракону стало легче сражаться.
-Рэки отрезал руку Дракону.
-— Ты не сможешь победить нас, — бросил Рэки.
-Они ушли, но сначала подошли к Кирене и оборвали знак Семи-Архата на её груди, изгнав её из грешников.
-— Ты больше не с нами, ты слишком слаба. МАЛ займёт твоё место, — отрезал Рэки.
-И они ушли.</div>
-  <div data-tome="tome2" data-title="Глава 4 — Пробуждение Дракона">— ДРАКОН, ЧТО ЭТО ТАКОЕ?! — воскликнул Защитник.
-— Та метка на плече была печатью, в которой хранился дракон, — ответил Дракон.
-— Ты вообще себя нормально чувствуешь без руки? — обеспокоенно спросил Лонард.
-— М-м-м, ну я привык к боли, но немного больно, — признался Дракон.
-— Вы уничтожили мою жизнь! — крикнула Кирена.
-— А, да… МНЕ ТВОИ ДРУЗЬЯ РУКУ ОТРЕЗАЛИ, А У ТЕБЯ ЖИЗНЬ СЛОМАНА, ДА?! — взорвался Дракон.
-— Ты не понимаешь, что для меня значило состоять в грешниках, — процедила Кирена.
-Сзади кто-то начал хлопать в ладоши.
-— Браво, браво! Отличный подарок — встретить Кирену, — раздался голос Астро.
-— Так, стоп, мы же тебя убили? — удивился Дракон.
-— Ну, если у вас есть кот с шапкой, как у меня, это не значит, что я умер, — усмехнулся Астро.
-— Я надеюсь, ты не будешь меня сейчас бить? — уточнил Дракон.
-— Не буду, а за что? — удивился Астро.
-— Ну, я в тебя бил, резал… — замялся Дракон.
-— А, ты про это? Мне не было больно, — махнул рукой Астро.
-— Что здесь вообще происходит? — растерялся Защитник.
-— Я сам не знаю, — признался Лонард.
-— Может, пройдём к вам в дом и там поговорим? — предложил Астро.
-— Я с ними никуда не пойду, — отрезала Кирена.
-Астро подошёл к Кирене, нагнулся и прошептал ей на ухо:
-— Ты помнишь о нашей сделке?
-Кирена промолчала.
-— Ладно, ещё увидимся, — сказал Астро. Он взял Кирену под мышку и ушёл.
-— Что это было, не знаю, но мне надо как-то руку на место поставить, — вздохнул Дракон.
-— Ну пошли домой, — сказал Защитник.
-
-Дома:
-— И как мы это делать будем? — спросил Дракон.
-— Не знаю… Ну, это надо в больницу, — ответил Лонард.
-— Я помогу, — сказал Астро и щёлкнул пальцами.
-Рука вернулась как была.
-— Два вопроса: как ты это сделал и как ты сюда попал? — спросил Защитник.
-— Не важно, — уклонился Астро.
-— Ну, осталось узнать, как нам победить грешников, — сказал Дракон.</div>
-  <div data-tome="tome2" data-title="Глава 5 — Храм Кории">— Надо что-то придумать, — задумчиво сказал Дракон.
-Кто-то постучался в дверь. Защитник подошёл и открыл дверь, а за ней стоял Астро с Киреной.
-— Ребят, у меня есть идея, как можно попробовать справиться с грешниками, — заявил Астро.
-— И как же? — спросил Лонард.
-Астро собрал всех и начал рассказывать план:
-— Смотрите, нам надо попасть в Корию. Там находится одна из статуй, активировав которую, мы будем получать силы.
-— Что-то не сходится! Астро, Кория рухнула, как мы туда попадём? — возразил Защитник.
-— Нет, Кория не «рухнула», она осталась, просто стала невидимой для глаз людей, демонов, ангелов, а обломки остались только в Бездне, — объяснил Астро.
-— И что нам делать? — спросил Лонард.
-— Не, ну вы тупые, что ли? Астро сказал, что обломки только в Бездне, значит, нам надо туда, — фыркнула Кирена.
-— У меня два вопроса: первый — это как мы туда попадём, второй — это то, как мы обломок найдём? — спросил Дракон.
-— Ну, храм мы найти легко сможем, а вот в Бездну попасть — это уже проблема, — ответил Астро.
-Они все разошлись по комнатам.
-
-В комнате Лонарда:
-— Надо что-то придумать, как попасть в Бездну, — размышлял Лонард.
-Кто-то сзади захлопал.
-— Молодец, конечно, Лонард… — раздался незнакомый голос.
-Лонард обернулся и увидел: сзади стояла тёмная фигура.
-— Ты кто?! — выкрикнул Лонард.
-— Это не важно, кто я, — ответила фигура.
-— Что надо тебе? — напрягся Лонард.
-— Ты живым или мёртвым — твой брат объявил охоту на тебя, — произнесла тень.
-После этого Лонард выбежал из комнаты, но не успел: фигура вонзила клинок в шею, Лонард упал на землю, тень положила ногу на спину Лонарда, взяла руки и начала выгибать.
-*Крик* — раздался крик Лонарда.
-Его друзья услышали крик, прибежали, но они опоздали. Тени уже не было, только лежало тело Лонарда. Тень сломала позвоночник и семь раз пырнула в сердце Лонарда.
-— Что?! — ужаснулся Дракон.
-Защитник подошёл к телу и сказал:
-— Мы отомстим за него.
-Дракон упал на колени.
-— Астро, ты знал об этом? — спросил Защитник.
-— Не… Нет, — ответил Астро.</div>
-  <div data-tome="tome2" data-title="Глава 6 (Часть 1) — Кукловод">Вечером никто не мог уснуть после ситуации с Лонардом. Дракон подошёл к окну.
-— Как я мог это допустить… — говорил Дракон, пытаясь сдержать слёзы.
-— Дракон, не вини себя в этом, Лонард помог нам во многом, — говорил Астро, сидя в кресле и читая книгу.
-— Подожди, ты же можешь воскресить его с помощью своих сил! — воскликнул Дракон.
-— Нет, я могу лечить, но не воскрешать, — ответил Астро.
-— А откуда у тебя вообще такие силы? — спросила Кирена.
-— Все считали, что я умер, но не для всех смерть такова, — сказал Астро.
-Все посмотрели на Астро недоумевающим взглядом.
-Тут земля задрожала, всё потемнело.
-— Ну нет, это опять они, — прорычал Дракон.
-Тут его рука стала странно мерцать, так, как будто на ней помехи, потом она стала синей и прозрачной на несколько секунд и снова стала нормальной.
-«Ладно, сейчас не до руки», — думал Дракон.
-Стихийники вышли на улицу, но там ничего не было.
-Тут кто-то всех, кроме Дракона, связал, всё потемнело вновь, но над Драконом и его друзьями появился свет, как от прожекторов.
-Появился стол, и голос из темноты сказал:
-— Присаживайся.
-— Ты кто?! — сказал Дракон.
-— Сначала сядь, — ответил голос.
-— Ладно, — Дракон сел. — Ну и кто же ты?
-— Я Кукловод.</div>
-
-  <div data-tome="tome2" data-title="Глава 6 (Часть 2) — Диалог с грешником">— Что тебе нужно?! — потребовал ответа Дракон.
-— Я хотел поговорить, я не причиню зла, — ответил Кукловод.
-— Ты подослал кого-то, чтобы он убил Лонарда?! — говорил Дракон со злостью.
-— Я нет, а подослал тень, чтобы она убила Лонарда, его брат Нордэн, — сказал Кукловод.
-— Но зачем ему это надо? — не понимал Дракон.
-— Они с детства не ладили, — ответил Кукловод.
-— Но зачем ему его убивать? Он не мог, как ты со мной, поговорить?! — возмутился Дракон.
-— Этого я уже не знаю, но хочу закончить разговор одной фразой, — сказал Кукловод.
-— И какой? — спросил Дракон.
-— Астро не всё вам рассказывает, он обладает более огромной силой.
-Всё вновь потемнело, всех развязали.
-— Астро, ты ничего не хочешь рассказать? — обратился к нему Дракон.
-— Вы увидите мою силу позже, — ответил Астро.
-— Мы должны быстрее придумать, как активировать все семь камней, чтобы противостоять грешникам, — сказал Защитник.
-Они все пошли в дом, легли спать, но Астро не спал — он думал, как попасть в Бездну.</div>
-  <div data-tome="tome2" data-title="Глава 7 (Часть 1) — Переворот">Утром в гостинице Стихийники пытались придумать, как попасть в Бездну.
-
-В Кории:
-— Они не смогут держаться вечно, — сказал Рэки.
-— Я не вижу смысла убивать Стихийников, — хитро сказал Кукловод.
-— Что?! Они преграда нашему плану! — вспылил Рэки.
-— Ты думаешь, они смогут что-то нам сделать? — усмехнулся Кукловод.
-— Ты не знаешь, Стихийники все тысячелетия обладали силами побольше, чем наши, — ответил Рэки.
-— Я не буду принимать в этом участие, мне незачем убивать Стихийников, — отрезал Кукловод.
-— … — промолчал Рэки.
-
-У Стихийников:
-— Может, получится как-то использовать мою руку? — предположил Дракон.
-— Не знаю, — задумчиво сказал Астро.
-Земля задрожала.
-— Опять?! Да что ж это такое! — воскликнул Защитник.
-Они вышли на улицу, но там никого не было.
-— Ну и? — спросил Дракон.
-Появился только Рэки. Он молча подошёл чуть ближе к Стихийникам.
-— Ну и что тебе надо? — спросил Астро.
-Рэки не отвечал. Но тут у Рэки из спины появились длинные отростки, плащ стал длиннее, и засветились глаза. Три щупальца направились в сторону Стихийников.
-Дракон перешёл во вторую форму, достал меч и начал бороться со щупальцами, другие Стихийники побежали к Рэки.</div>
-
-  <div data-tome="tome2" data-title="Глава 7 (Часть 2) — Явление Бога людям">Во время битвы Рэки сказал такую фразу:
-— Вы никогда не сможете меня убить, я сильнее, чем вы все! — сказал Рэки очень злым голосом.
-— You're underestimating us! — сказал Дракон, отрицая слова Рэки.
-Тут лицо Рэки с яростной улыбки и злых глаз сменилось на страх и недоумение: из его груди торчал острый клинок.
-— Why did you stop? Realized you are powerless against us? — сказал Дракон, перестав драться.
-Тут Рэки убрал щупальца и пал на колени. Защитник и Астро остановились. За Рэки стоял Ситаркам.
-— Ситаркам… — сказал Дракон дрожащим голосом.
-Ситаркам молча исчез в облаках. Тут Дракон почувствовал боль, слышал крики Стихийников:
-— Дракон, очнись… Дракон…
-Тут Дракон открыл глаза, и оказалось, что Ситаркама не было — он потерял сознание от удара.
-Дракон бросился к Рэки, он отбивал щупальца, но пришёл Кукловод и утащил Рэки в портал:
-— Извините этого глупого волка, я его не поддерживаю, — сказал Кукловод.
-— То есть мы всеми усилиями не могли победить Рэки, а он просто взял и утащил за шиворот в портал! — сказал Защитник, недоумевая.
-Дракон молча ушёл домой.
-— Дракон! — позвал Астро.
-Дракон даже не обернулся.
-
-Дома:
-— Я виноват в этом… Именно я, никто другой, — повторял Дракон.
-— Дракон! — позвал Астро, зайдя в дом.
-В комнате Дракона:
-— Я допустил это… Из-за меня погибла моя сестра… — говорил Дракон.
-
-(Предыстория: когда была война, маленький Дракон бросился бежать от взрывов и также потерял сознание. В этот момент его сестра бежала за ним, она не увидела Дракона и умерла от взрыва.)
-
-— Ситаркам мёртв… — сказал Дракон.
-Стихийники постучались в дверь к Дракону.
-— Уйдите, дайте мне побыть одному! — крикнул Дракон.
-Стихийники ушли.
-— Что произошло с Драконом? Он сам на себя не похож, — забеспокоился Защитник.
-Тут комната Дракона начала светиться фиолетовым цветом, жёлтые лучи прорывались сквозь щели между дверью и стеной. Всё потемнело.
-Астро открыл глаза, он оказался на улице, всё погружено в огонь, взрывы со всех сторон. Он увидел, как вперёд бежит маленький мальчик, чем-то похожий на Дракона.
-— Где я?! — крикнул Астро, но мальчик его не слышал.
-Маленький Дракон забежал под обломок здания, за ним бежала маленькая девочка. Астро крикнул и ей:
-— Где я?! — но девочка также не слышала.
-Она начала кричать: «Братик… Братик!»
-Астро понял, что это сестра Дракона, а тот мальчик и есть Дракон. Взрыв — всё стало белым.
-Астро очнулся у себя в комнате, на улице ночь. Он встал с кровати, вышел из комнаты, спустился вниз. Никого нет, на столе стоят две чашки и тарелки. Астро вышел на улицу, но там, на его удивление, всё было хорошо.
-Вернувшись домой, Астро решил посмотреть, что происходит в комнате Дракона. Он открыл дверь — ничего необычного там не было. Тусик не спал; Астро взял его на руки, взял червячка из банки с надписью «Еда ёжика» и отдал Тусику, после положил его обратно в домик. Астро заметил на столе Дракона записку: «Я жду тебя на нашем любимом месте».
-«Какое ещё место?» — подумал Астро у себя в голове. Он осмотрел комнату Дракона, ничего странного не нашёл и ушёл. Он вернулся к себе, но не мог уснуть — Астро думал о том, что это за место.
-
-Утром Защитник проснулся, постучался в дверь к Дракону:
-— Дракон, можно? — спросил Защитник.
-— Заходи… — ответил Дракон.
-Защитник зашёл в комнату:
-— Почему ты вчера закрыл дверь и не пускал нас? — спросил Защитник.
-— Долго объяснять, — расстроенным голосом сказал Дракон.
-Защитник увидел на столе ту же бумажку, что и Астро ночью:
-— Хм… «…на нашем любимом месте»… Что, девочка появилась? — в шутку спросил у Дракона Защитник.
-Дракон резко подскочил с кровати, подбежал к Защитнику и забрал у него бумажку:
-— Никого у меня нет… — со злостью ответил Дракон.
-— А чьё это тогда? — спросил Защитник.
-— Не важно, — уходя из комнаты, сказал Дракон.
-Защитник хотел пойти за ним, но тут его кто-то остановил:
-— Стой, Защитник.
-Защитник дёрнулся и обернулся: перед ним стоял какой-то парень виду лет двадцати в белой футболке, тёмных штанах и чёрной кофте, с обычными для мальчиков волосами.
-— Я понимаю, что ты меня не знаешь, но я помогу вам с грешниками, — сказал незнакомец.
-— … — Защитник от неожиданности не мог ничего сказать.
-— Пойдём, — предложил парень.
-Защитник развернулся и пошёл вниз, неизвестный человек пошёл за ним.
-Когда они спустились, Астро сковал его цепями и заставил рассказывать, кто он такой. Это оказался Сайрус — Первый Демон, обладатель огненной, водяной, ледяной и других сил драконов. Астро не доверял Сайрусу.
-Но когда земля задрожала, появился уже не Рэки, а Вендиго.
-— Что тебе нужно?! — крикнул Астро.
-Вендиго улыбнулся, и за ним появился огромный дух, у него в руках был огромный меч, которым он атаковал Стихийников. Никто из Стихийников не успел что-либо сделать, как Сайрус призвал Огненного Дракона и направил во врага, но Вендиго никак даже не реагировал на атаки. Они чувствовали поражение, поэтому Сайрус быстро побежал на Вендиго и начал атаковать мечом. Он схватил его за шею и вонзил когти в шею — они исчезли.
-— Что это было? — спросил Дракон.</div>
-  <div data-tome="tome2" data-title="Глава 8 (Часть 1) — Смертельный город">— Так, я не понял вообще ничего! Что здесь происходит? Почему с каждым разом всё становится хуже и хуже?! — возмутился Дракон.
-Со второго этажа дома Астро крикнул Стихийникам:
-— Я нашёл, где первый Камень Небес! — радостно крикнул Астро.
-— Ну и где же? — сказал Дракон усталым голосом.
-— В городе Нордэна, брата Лонарда.
-Астро спустился и рассказал, что город недалеко и дорога чистая, без преград. Стихийники собрались и пошли к городу: Астро летел с помощью своих сил, а Дракон с Защитником так не могут. Подходя ближе к городу, к ним подбежало множество рыцарей и оглушило их.
-
-Позже очнулись они уже в большом замке. На троне в зале сидел человек, одетый в красную одежду, на лице была надета маска — она закрывала только рот. Человек встал с трона, подошёл к Стихийникам, сел на корточки, взял Дракона рукой за подбородок и сказал:
-— Ты этого хотел — ты решил противостоять Грешникам Семи-Архата и мне, — произнёс неизвестный человек.
-Дракон, смотря на него, пытался сдержать злость: он понял, что этот человек и есть брат Лонарда. Нордэн отпустил Дракона и перешёл к Астро:
-— А ты что? Сначала был на нашей стороне, а теперь плечом к плечу со Стихийниками! — с яркой злостью сказал Нордэн. — В подвал! — резко крикнул Нордэн страже.</div>
-
-  <div data-tome="tome2" data-title="Глава 8 (Часть 2) — Вода окрасится кровью">Стража вела Стихийников в подвал. Там было много маленьких отделений, в каждом таком было углубление 4–5 см, заполненное водой; на стене были длинные цепи, на конце были наручники, сковывающие руки, а прямо у углубления были короткие цепи с такими же наручниками, только для ног.
-— Астро, почему мы сюда пошли? — злым шёпотом спросил Дракон.
-— Я говорил уже, — ответил Астро.
-Стихийников привели в тройную комнатку, сцепили в наручники.
-— Сходили за камнем… Можно хоть один день без приключений? Когда мы последний раз отдыхали?! — зло говорил Дракон, не желая более слушать Астро.
-— Я пытаюсь помочь вам. Что было бы с вами, если бы я не помог с грешниками? — ответил Астро.
-— Ну спасибо за это, — буркнул Дракон.
-
-Стихийники были там месяц: их кормили, но каждый день всех в том подвале били плётками по коленям, шла кровь — вода окрасилась в неё.
-Но тут перед ними возник Кукловод, он отпустил Стихийников. Дракон сразу же пошёл к Нордэну:
-— Ты убил своего же брата! — крикнул Дракон.
-Нордэн повернулся к Дракону и, улыбаясь, сказал:
-— Он отказался от трона нашего рода. Лонард после смерти матери закрылся в себе, а мачеха не любит его — это был её приказ убить моего брата, — ответил Нордэн.
-
-Дракон побежал на Нордэна, сдерживая слёзы. Нордэн схватил Дракона за шею и поднял над землёй:
-— Ты никто, твои силы никогда не будут такими, чтобы противостоять грешникам, я не дам вам идти против правил, — сказал Нордэн.
-— Они хотят прикончить нас всех… — задыхаясь, говорил Дракон.
-Нордэн кинул Дракона в стену; на этот шум прибежали Защитник, Астро и Кукловод. Они увидели бессознательное тело Дракона, и тут же Кукловод разбежался и схватил Нордэна. Защитник и Астро начали пытаться привести Дракона в сознание.
-
-Дракон открыл глаза, и перед ним предстала женская фигура: у неё были тёмные волосы, немного кудрявые, одета в белый тонкий свитер и джинсы. Она подошла к Дракону и протянула руку:
-— Dragon, get up and meet me soon, — сказала неизвестная.
-— Где мы встретимся? — странным голосом спросил Дракон.
-— Just give me your hand, — ответила она.
-— Как тебя зовут и кто ты вообще? — спросил Дракон.
-— My name is Arina, and you can trust me, — нежным голосом сказала Арина.
-Дракон дал ей руку, и Арина помогла ему встать.
-— Где мы? Почему никто не видит нас? — спросил Дракон.
-— You're unconscious, and I'm Norden's daughter. I have the ability to communicate with people's souls when they're in a state like yours, — ответила Арина.</div>
-  <div data-tome="tome2" data-title="Глава 9 — Второе явление сошедшего с небес">Дракон очнулся.
-— Где Арина? — со страхом в голосе сказал Дракон.
-— Арина? — с недопониманием спросил Защитник.
-— Ладно, где Нордэн? — спросил Дракон.
-— Ну, сейчас Кукловод с ним разберётся вне замка, — с дрожанием сказал Астро.
-Тут из комнаты справа от зала вышла девушка лет 13–14. Дракон её сразу узнал:
-— Это Арина! — крикнул Дракон.
-Он попытался встать, но нога была сломана после удара о стену.
-В ту же секунду перед ними появился странный на вид Рэки. Астро вышел вперёд:
-— Ты потерял одного из твоих союзников, не пытайся даже победить нас, — сказал Астро.
-— Вы лишь маленькие пушинки среди всей этой земли, не вы правите этим миром, вы должны подчиняться нам, — хриплым и жестоким голосом сказал Рэки.
-Тут справа рухнула стена, и оттуда вылетел Нордэн. Рэки поднял меч над Стихийниками.
-— Дракон, пригнись! — крикнула Арина.
-Рэки ударил мечом, но Стихийники успели утащить Дракона.
-— Оу, защитница… — смотря на Арину, сказал Рэки. Он притянул Арину к себе и начал душить её. — Она вам так дорога, да? — усмехнулся Рэки.
-Астро вылечил ногу Дракона. И он тут же перешёл во вторую форму, после побежал на Рэки, выбил Арину из рук, а его сбил с ног:
-— When will you finally leave us alone? What have we done to you, what has Arina done? You've lost a better friend, don't bury yourself any deeper. We'll fight until we lose our pulse and our hearts stop! — с огромной злостью сказал Дракон.
-
-Но Нордэн очнулся и влетел в Дракона, сбив его с ног:
-— Не трогай то, что тебе не принадлежит! — с яростью сказал Нордэн.
-— You're not a very good person, you're Arina's father, and you didn't even think that you might hurt her when you knocked me down! — ответил Дракон.
-Нордэн схватил Дракона и вонзил меч в грудь Дракона.
-— Дракон! — плача крикнула Арина.
-— Нет, нет… Дракон… — сдерживая слёзы, сказали Защитник и Астро.
-— Наконец ты получил по заслугам! — с радостью сказал Рэки. Подойдя ближе, Рэки пнул Дракона и ушёл вместе с Нордэном.
-
-— Дракон… — слёзы падали на грудь Дракона. Он пытался держать глаза открытыми, чтобы не уснуть.
-— Я был рад знать вас… — тихим и слабым голосом сказал Дракон.
-— Дракон… брат, не покидай нас, пожалуйста… считай до трёх, чтобы не уснуть, — очень грустно сказал Защитник.
-— Один… два… три… — прошептал Дракон.
-— Астро, сделай что-нибудь! — крикнул Защитник.
-— Есть один вариант: я заберу чью-то душу, и я либо воскрешу Лонарда, либо Дракона, — сказал Астро.
-Защитник пал на колени, его плечи дрожали от страха. Зал затих, Арина начала светиться синими лучами.
-— Что происходит? — с удивлением спросил Защитник.
-Тут крыша рухнула, и из неё вылетел Ситаркам.
-— Ситаркам… — с удивлением сказал Защитник.
-Ничего не сказав, Ситаркам бросил на пол мёртвое тело раненого ангела.
-— Нет… нет, я хочу жить… — произнёс этот ангел.
-Астро подошёл к телу Дракона и достал меч, а потом вонзил в голову ангела.
-
-Тем временем с Драконом и Ариной:
-— Dragon… Dragon, get up, — звала Арина.
-Дракон открыл глаза:
-— Я мёртв… мёртв, но почему ты со мной связалась? Ты говорила, что можешь связываться только с людьми без сознания, — с недоумением сказал Дракон.
-— I was worried about you, and I can also contact people who are unconscious or dead, — ответила Арина.
-Арина смотрела на Дракона, а потом побежала к нему, обняла его и заплакала.
-— Мне казалось, что ты выше моей груди, а ты ростом до неё, хоть я и 1,88 метра, — тихо сказал Дракон.
-
-В реальном мире:
-Астро забрал дух ангела, потом подошёл к Дракону и протянул руку к телу. Дракон открыл глаза.
-— Как у вас получилось меня воскресить? — спросил Дракон.
-— Не важно, — ответил Астро.
-Дракон встал, после уже вчетвером они пошли домой.</div>
-  <div data-tome="tome2" data-title="Глава 10 — Уют дома">— Вот здесь мы живём, — сказал Дракон, открывая дверь.
-— Большой дом, очень большой, — восхитилась Арина.
-— Да, выбирай любую комнату, на которой нет таблички с именем, — предложил Астро.
-— Я пойду приготовлю нам поесть, — сказал Защитник.
-— Вот эта комната! — выбрала Арина.
-— Хорошо, сейчас принесу вещи, — кивнул Дракон.
-
-В комнате:
-— Вот это последняя коробка, — поставил её Дракон.
-— Спасибо, что вы забрали меня к себе домой, мой папа странно вёл себя, — сказала Арина.
-— Да не за что, ты пока побудь у себя в комнате, привыкни к ней, — ответил Дракон.
-— Хорошо, — улыбнулась Арина.
-— Кстати, тебе принести ужин или ты будешь со всеми за столом? — уточнил Дракон.
-— Да, принеси, пожалуйста, — попросила Арина.</div>
-  <div data-tome="tome2" data-title="Глава 10 — Уют дома">— Вот здесь мы живём, — сказал Дракон, открывая дверь.
-— Большой дом, очень большой, — восхитилась Арина.
-— Да, выбирай любую комнату, на которой нет таблички с именем, — предложил Астро.
-— Я пойду приготовлю нам поесть, — сказал Защитник.
-— Вот эта комната! — выбрала Арина.
-— Хорошо, сейчас принесу вещи, — кивнул Дракон.
-
-В комнате:
-— Вот это последняя коробка, — поставил её Дракон.
-— Спасибо, что вы забрали меня к себе домой, мой папа странно вёл себя, — сказала Арина.
-— Да не за что, ты пока побудь у себя в комнате, привыкни к ней, — ответил Дракон.
-— Хорошо, — улыбнулась Арина.
-— Кстати, тебе принести ужин или ты будешь со всеми за столом? — уточнил Дракон.
-— Да, принеси, пожалуйста, — попросила Арина.</div>
-  <div data-tome="tome2" data-title="Глава 11 (Часть 1) — Ярко-фиолетовый">Ночью спали все, кроме Дракона — он не мог отойти от произошедшего.
-«Я не помню ничего, что было до попадания на Землю… Кем я был до всей этой истории?» — думал Дракон в своей голове.
-Встав с кровати, он решил проверить всех.
-
-Комната Защитника:
-Зайдя в комнату, он заметил то, что Защитник лежит на кровати, а костюм робота стоит у входа.
-«Ни разу не видел его без брони», — пронеслось в голове Дракона.
-
-Комната Кирены:
-На стене висела картина, на которой были показаны все грешники.
-«Странно, их же семь, но тут всего четыре», — вновь сказал Дракон в своей голове.
-Рядом с кроватью он увидел дневник, открыв который прочитал запись:
-«Эти трое ушли куда-то, а вернулись обратно в обнимку с какой-то девкой. Она Дракону по росту до груди, не понимаю, что он в ней увидел».
-Дракон просто положил дневник на стол и ушёл.
-
-Комната Астро:
-Подходя к его комнате, он заметил, что она закрыта на ключ изнутри.
-«Ну, значит, не судьба», — расстроившись, сказал Дракон.
-
-Комната Арины:
-Открыв дверь, он заметил, что Арина лежит и дрожит.
-«Она спит?» — задумался Дракон.
-Подойдя к Арине, он заметил, что она спит.
-«У неё температура?» — вновь задумался Дракон.
-Дракон сходил за градусником, а вернувшись, заметил, что у неё стали красными щёки. Поставив ей градусник, он решил посмотреть, что у неё в комнате, и увидел на столе фото, на котором были она и Нордэн.
-Арина проснулась:
-— Дракон… *кашель* я себя плохо чувствую, — хриплым голосом сказала Арина.
-Дракон подошёл и ответил ей:
-— Тебе надо меньше говорить, а то голос пропадёт. Ложись спать, завтра посмотрим, что с тобой будет, — немного нервничая, ответил Дракон.
-
-Выйдя из комнаты, он посмотрел в окно и подумал:
-«Что, если меня никогда не было, а всё это лишь мысли мозга после смерти?»
-Вдруг он увидел, что во дворе что-то взорвалось, а на месте взрыва остался только портал. Выбежав на улицу, он увидел, как из портала вышел человек в шляпе с голубой полоской; на мизинце и среднем пальце были надеты по два золотых кольца, а на указательном пальце было одно кольцо; его правый глаз был ярко-фиолетовый, а левый — как будто выцветший серый; одет он был в зелёную обтягивающую тело футболку, поверх неё была чёрная кофта с белым мехом на воротнике, и на нём были надеты белые шаровары.
-— Ты кто?! — крикнул незнакомцу Дракон.
-— Я пришёл сюда для того, чтобы забрать своё обратно, — с яростной, защитной улыбкой сказал неизвестный.
-— И что же тут твоё? — не понимая, спросил Дракон.
-— Прямо сейчас в доме за тобой находится та, что должна быть у нас, — подходя всё ближе, говорил мужчина с блондинистыми волосами.
-— Скажи хотя бы, как тебя зовут, — потребовал Дракон.
-— Моё имя МАЛ (Милинов Алексей Львович), — произнёс МАЛ.
-— Ну, МАЛ, если ты про Кирену, то я тебя даже провожу к ней, — вежливо и с ухмылкой ответил Дракон.
-— …Серьёзно? Рэки говорил, что вы какие-то злые и будете драться со мной, — удивлённо сказал МАЛ.
-
-МАЛ хотел уже подойти ближе к дому, но Астро выбежал из двери и увидел картину: Дракон стоит и не останавливает пятого грешника, позволяя зайти ему в их дом.
-— Это кто, Дракон?! — крича спросил Астро.
-— Не переживай, он за Киреной, — спокойно ответил Дракон.
-— А зачем она ему? Так-то у меня с ней контракт на её душу, — также ответил Астро.
-— Не, ну брат, я всё понимаю, контракт, но я не могу ослушаться Рэки, — с пониманием сказал МАЛ.</div>
-
-  <div data-tome="tome2" data-title="Глава 11 (Часть 2) — Дракон: Хранитель Тьмы">— Что ты меня братом называешь? — нахмурился Астро.
-— Ну хорошо, буду обращаться к тебе «о великий Звёздный Лорд Астро», — с улыбкой ответил МАЛ.
-— Милинов Алексей Львович, что вы себе позволяете? — в ответ с улыбкой сказал Астро.
-
-В этот момент Дракон начал медленно подходить к двери.
-— Ты в порядке? — спросил Астро.
-Не ответив, Дракон пошёл дальше, поднялся по лестнице и зашёл в свою комнату. Астро вошёл в дом, а МАЛ за ним. Из комнаты светился яркий чёрный свет. Когда Астро услышал кашель из комнаты Арины, он пошёл к ней и сказал МАЛу:
-— Слушай, я тебя хоть и знаю только пятнадцать минут, но доверю тебе сходить проверить Дракона.
-— Хорошо, — согласился МАЛ.
-
-МАЛ поднялся по лестнице и подошёл к двери Дракона. Он постучался, но не услышал разрешения на вход и открыл дверь без разрешения. Войдя в комнату, МАЛ ничего не увидел — только окно было открыто и на стенах были огромные царапины. Он осмотрел комнату и ничего интересного не нашёл.
-
-У Арины:
-— Арин, я как понял, ты заболела? — спросил, входя в комнату, Астро.
-— Да *кашель*, — ответила Арина.
-Астро не стал осматривать её комнату и сразу же ушёл.
-
-МАЛ спустился вниз:
-— Слушай, давай я просто заберу Кирену, и всё, — предложил МАЛ.
-— Не, ну у меня с ней контракт на её душу, я могу в любой момент забрать у неё душу, — возразил Астро.
-— Давай так: ты у неё сейчас душу заберёшь, а я скажу тогда, что она совершила самоубийство, хорошо? — предложил МАЛ.
-— Ладно, — согласился Астро.
-
-Но тут земля затряслась.
-— О нет, это он, — побледнел МАЛ.
-Появился Рэки:
-— Ты меня ослушался! — сказал Рэки.
-Он кинул в Астро и МАЛа копьё, но когда оно приближалось, то с крыши дома его перехватил огромный и длинный дракон — не обычный, а длинный, с четырьмя не сильно длинными ногами.
-Тогда все посмотрели на крышу, а на ней стоял Дракон — но его правый глаз был полностью разбит, а левый белый; одет он был в чёрную рубашку, а на ней что-то по типу шубы с белым воротником, на ногах были чёрно-белые штаны.
-— Дракон?! — воскликнул Астро.
-Он спрыгнул с крыши и взял в руки своё длинное и острое копьё. Он использовал на нём магию, кинув копьё; дракон полетел за ним, оно ровно попало в Рэки, и дракон съел копьё вместе с Рэки.
-— Что с тобой, Дракон?! — спросил Астро.
-— Во мне проснулась древняя сила тьмы. В этой форме называйте меня Дракон: Хранитель Тьмы.</div>
-  <div data-tome="tome2" data-title="Глава 12 — Тяжесть">— Дракон, а чт… Дракон: Хранитель Тьмы, а что там с Ариной? Я когда заходил к ней, она кашляла, чихала, плохо себя чувствовала! — кричал Дракону на крышу Астро.
-Дракон тут же стал человеком, спрыгнул вниз дома и убежал в дверь.
-— Стой! — крикнул МАЛ.
-— Что такое? — спросил Астро.
-— У нас проблемы, — сказал МАЛ.
-— Какие? — спросил Астро.
-— Ну посмотри назад.
-
-Сзади стоял высокий мужчина с пистолетом в руке, а с ним было пять человек в обмундировании и с оружием, похожим на АК-47. Мужчина подошёл к Астро и МАЛу:
-— Вы знаете этого человека? — сказал незнакомец, протянув к ним бумажку с надписью «Разыскивается», а снизу было подписано «Вознаграждение: 1 000 000».
-На бумажке был мужчина невысокого роста с ушами фенека на голове, а на груди висели два кулона: один был чистый в форме солнца, а второй в каких-то пятнах и в форме полумесяца.
-— Ну так что, видели? — спросил незнакомец.
-— Нет… — ответил МАЛ.
-— Ну хорошо. А вы тут живёте? — спросил незнакомец.
-— Да… — ответил Астро.
-— Ладно, до встречи, ребята, скоро увидимся, — сказал незнакомец.
-— Стойте, а кто вы вообще? — спросил МАЛ.
-— Я Рой, владелец компании по наёмным убийствам, — ответил Рой.
-— А почему о существовании компании по наёмным убийствам я узнаю спустя 5000+ лет жизни? — спросил Астро.
-— Я-то откуда знаю, — пожал плечами МАЛ.
-
-Астро попрощался с МАЛом и ушёл. Как только он вернулся домой, к нему подошёл Дракон:
-— Арине плохо, у нас есть где-то тут врач? — растерянно спросил Дракон.
-— Да, есть, но он не дешёвый вообще, — ответил Астро.
-— Всё равно, где его найти? — спросил Дракон.
-— Ну иди в город Нордэна, там есть доктор, что лечил Арину, он знает, что делать, — ответил Астро.
-— А Нордэн до сих пор в городе или нет? Просто я помню, как он меня в стену кинул, — сказал Дракон.
-— Не знаю, — ответил Астро.
-
-Дракон перешёл обратно в форму Хранителя Тьмы и полетел на драконе до города. В этот момент Астро пошёл разбудил Защитника и Кирену, потом пошёл и сделал горячий чай и отнёс Арине.
-— Спасибо *кашель*. У меня бывает такое, я часто болею, Семён Петрович говорил, что у меня плохой иммунитет и я должна быть под его надзором, — сказала Арина.
-— Дракон за ним полетел, не переживай, скоро ты выздоровеешь, — переживая, ответил Астро.
-— Я когда собиралась к вам, не взяла свои лекарства — там был вроде «Пирацилип» и «Фирецилин», — вспомнила Арина.
-— А «Пирацилип» — это от чего таблетки? — спросил Астро.
-— Ну, мне его давали как лекарство от кашля, — ответила Арина.
-— Понятно. Кстати, Дракон тебе кто? — спросил Астро.
-— В плане? — спросила Арина.
-— Ну, может быть, парень или ещё кто-то? — уточнил Астро.
-— Дурак, мы с ним друзья, — ответила Арина.
-— Ну, он за тобой так ухаживает, возможно, он думает иначе, — сказал Астро, уходя из комнаты.</div>
-  <div data-tome="tome2" data-title="Глава 13 — Выздоровление">Дракон, вернувшись с Семёном Петровичем, спросил у Астро о том, почему МАЛ был с ними спокойный:
-— Почему МАЛ стоял рядом с тобой и никак не сопротивлялся? — спросил Дракон.
-— Он пятьдесят на пятьдесят пришёл за Киреной, но мы с ним договорились, что она типа совершила самоубийство и принести её к Рэки не получится, — спокойно ответил Астро.
-— Ну ладно… Ты Арину проверял? — спросил Дракон.
-— Да, я у Арины про тебя спрашивал, — ответил Астро.
-— И что она сказала? — уточнил Дракон.
-— Ну, хочет быть с тобой парой, а потом пожениться, — сказал Астро.
-— Ты дурак? — спросил Дракон.
-— Нет, я говорю правду, — с ухмылкой сказал Астро.
-Дракон дал Астро подзатыльник и ушёл к комнате.
-
-Спустя пятнадцать минут Петрович вышел из комнаты:
-— У меня есть две новости, с какой начать? — спросил Петрович.
-— Ну давайте с плохой, — ответил Дракон.
-— У Арины начала развиваться их болезнь рода — только у рода Кавиев есть это. Во время развития гниения лёгких начинается кашель кровью, на лечение надо потратить немало усилий, — объяснил Петрович.
-— А вторая какая? — спросил Дракон.
-— Ну, у Арины спала температура, и она больше не хрипит, — ответил Петрович.
-— А кстати, вы знаете, чья она дочь? Просто вы так спокойно согласились её проверить, — спросил Дракон.
-— Да, она дочь императора в нашем городе, но недавно он пропал, — ответил Петрович.
-— Ага. А надо таблетки какие-то пить? — спросил Дракон.
-— Ну, я у неё на столе оставил таблетки «Пилиципил» и «Паторив», их надо пить, — ответил Петрович.
-— Хорошо, спасибо вам, Семён Петрович. Сколько за приём? — спросил Дракон.
-— 1500 золотых, — ответил Петрович.
-
-Дракон принёс Семёну Петровичу деньги, и доктор ушёл. Дракон пришёл к Арине:
-— Ты как вообще? — спросил Дракон.
-— Ну, после приёма у Семёна Петровича мне лучше, но есть какое-то чувство тошноты, — ответила Арина.
-— Ну, наверное, это нормально после таблеток. Я сам никогда не пил таблетки — когда я жил в Бездне, то нас лечили тем, что давали свежесрезанный стебель какого-то тростника, вроде как, — сказал Дракон.
-Арина кашлянула, и из её рта вылетели капли крови, а также она текла по губе тонкой линией. Дракон взял салфетку и вытер кровь с губы Арины.
-— Что это?! — испугалась Арина.
-— Это болезнь, которая, как сказал Семён, была только у твоего рода — по-другому, началось гниение лёгких. Но не переживай, это можно вылечить: надо пить больше горячих напитков и таблетки, которые он принёс тебе, — успокоил её Дракон.
-— Ладно, если Семён Петрович сказал, значит, это правда, — кивнула Арина.
-— А кстати, кто твоя мама? Ты о ней ни разу не говорила, но, как я понимаю, она человек, — спросил Дракон.
-— Да, она человек, но её я ни разу толком не видела — у неё на лице всё время как будто были помехи, не помню, как она выглядела, но папа заменил мне её, — ответила Арина.
-— Ну ладно, Арин, ложись поспи, а то всю ночь не спала, — сказал Дракон.
-Он вышел из комнаты, но дверь оставил немного открытой, чтобы видеть и если что подойти к ней.
-— А кстати, Дракон, — позвал Астро.
-— Что такое? — спросил Дракон.
-— К нам, когда ты ушёл, подошёл Рой, владелец компании по наёмным убийствам. Ты знал о нём или нет? — спросил Астро.
-— Нет, не слышал. А что он спрашивал? — уточнил Дракон.
-— Он показал бумагу с человеком, где было написано «розыск» и вознаграждение, — ответил Астро.
-— Ну, значит, ему осталось недолго, — сказал Дракон.</div>
-  <div data-tome="tome2" data-title="Глава 14 (Часть 1) — Чувство самовины">— Не, ну слушай, даже если Рой представлял для нас опасность, он убил бы вас при первой встрече, — сказал Дракон.
-Тут на улице Стихийники услышали выстрелы и то, как кто-то бежал. Они вышли на улицу, и Астро увидел паренька, которого Рой показывал:
-— Смотри, это тот, кого Рой показывал на бумажке! — крикнул Астро.
-Тут Дракон разбежался и пронзил мечом парня с ушами фенека.
-— Прекратить огонь! — скомандовал Рой.
-— Дракон, ты что сделал?! — спросил Астро.
-— Не… не знаю, — ответил Дракон.
-— Спасибо за помощь в работе. Тебя я не помню, ты друг того паренька, который стоит в дверном проходе? — спросил Рой.
-— А кто это вообще был? — спросил Астро.
-— Он просто был заказан одним мистером, — ответил Рой.
-— А как его и мистера звали? — растерянно спросил Дракон.
-— Его звали Ян, а мистер захотел остаться анонимом, — ответил Рой.
-— Босс, нам пора идти, — сказал один из охранников.
-— Ладно, ребят, до встречи, — попрощался Рой.
-
-Он ушёл, а Астро не мог поверить, что Дракон помог ему убить того паренька. Весь день Защитник искал информацию об этом агентстве, но ничего не нашёл, кроме того, где оно находится, и они с Астро решили отправиться туда, чтобы встретить Роя:
-— Дракон, останься с Ариной, надеюсь, что всё будет хорошо, — сказал Защитник. — И смотри, Петрович оставил ей лекарства: на столе лежит «Пириципил» — три раза в день после еды, а против её болезни, ну, которая с лёгкими, там надо делать уколы, в инструкции написано, куда их колоть, — добавил Астро.
-— Пока, и постарайтесь побыстрее, а то я не сильно хорошо себя чувствую, голова что-то болит, — сказал Дракон.
-— Ну выпей «Паторив», он от головы помогает, — посоветовал Астро.
-
-Защитник и Астро ушли, а Дракон пошёл на кухню и приготовил Арине завтрак.
-— *Стук-стук* Арин, можно войти? — спросил Дракон.
-— Да, заходи, — ответила Арина.
-— Я тут тебе завтрак приготовил, ты будешь есть? — сказал Дракон, входя в комнату.
-— Да, а то не ела уже полтора дня: то я сплю, то чуть ли не умираю от боли, не до еды было, — сказала Арина.
-Дракон оставил еду Арине, померил ей температуру, а когда градусник показал 36,8, он был рад, что она поправляется. Выйдя из комнаты, Дракон пошёл в душ:
-«Я даже уже забыл, что такое обычная человеческая жизнь без всяких проблем и ежедневных драк», — пока мылся, проговаривал у себя в голове Дракон.
-
-В комнате у Арины:
-«Я даже не думала, что папа кашлял кровью не из-за ранения в грудь, а из-за болезни, преследующей наш род. Через два года мне будет восемнадцать лет, а у меня даже нет того, кого я могла бы любить не как друга или человека, а как парня, с которым я могла бы быть счастлива», — думала Арина у себя в голове.
-
-Выйдя из душа, Дракон пошёл к себе в комнату, чтобы одеться, и увидел на стенах комнаты огромные царапины:
-— Стёпа! Ты что с моей комнатой сделал?! — начал кричать на своего нового питомца Дракон.
-— *Грустное рычание* — отозвался Стёпа.
-— Ладно, надо будет это всё убрать потом. Стёп, давай возвращайся обратно в моё сердце, а то ещё людей напугаешь, — сказал Дракон.
-
-Дракон оделся и решил посмотреть, что вообще делает Кирена. Он постучался к ней в дверь, но ответа не поступило:
-— Кирена! Открой дверь, я хочу поговорить.
-— Подожди, я одеваюсь после душа! — злобно ответила Кирена.
-— Когда ты в душ успела сходить? — удивился Дракон.
-— Пока ты был у себя в комнате и переодевался, я успела помыться и высушить волосы — а ещё про девушек говорят, что мы долго одежду выбираем! — вновь злобно сказала Кирена.
-Она открыла дверь, и Дракон вошёл в комнату:
-— Слушай, ты ничего не делаешь: как спасать этот дом — так сразу я, как спасать ваши, извиняюсь, жопы — так сразу я! Ты можешь хоть как-то помогать нам? Ладно парни, они и так на себе тянут много, — сказал Дракон.
-— А давай вспомним то, из-за кого я тут вообще появилась! Правильно, из-за тебя и твоих парней! Если бы Защитник и Лонард тогда меня не схватили и дали нам убить их, то я бы не была тут! — крикнула Кирена.
-— Не произноси его имя! — рявкнул Дракон.
-— Лонард, Лонард, Лонард! — назло Дракону говорила Кирена. С каждым произнесённым именем Кирена всё больше и больше приближала своё лицо к Дракону.
-— Заткнись! — крикнул Дракон.
-Он оттолкнул её и начал душить; от его пальцев по шее Кирены начали идти фиолетовые линии. Кирена пыталась убрать его руку от горла, но он слишком сильно сжал пальцы:
-— Про… прос… прости! — из последних сил сказала Кирена Дракону.
-Дракон отпустил руку, но Кирена еле дышала:
-— Чтобы я больше не слышал его имя в этом доме… «Я виноват в его смерти, я не успел спасти его, я стал тем, кто не помог ему», — Дракон начал говорить фразу вслух, но закончил у себя в голове.
-Дракон выбежал из комнаты Кирены, и в этот момент Арина сидела на кухне и пила чай:
-— Ты куда?! — крикнула Арина.
-Дракон выбежал, не ответив Арине.</div>
-
-  <div data-tome="tome2" data-title="Глава 14 (Часть 2) — Прыгну со скалы">Дракон бежал как можно дальше от дома. Спустя пятьдесят минут бега он, сам того не заметив, добежал до самого обрыва скалы. Дракон посмотрел вниз и увидел там огромный океан:
-— А может, это и есть мой конец… Я был рад знать таких людей, как Защитник, Астро, Арина… Л-Лонард, Рой, Ситаркам, да даже, может, и Кирена, Семён Петрович…
-— Дракон! — тут за спиной Дракона раздался крик Арины.
-— Арина? — удивился Дракон.
-— Я бежала за тобой! Что такого случилось, что ты выбежал из комнаты Кирены и в итоге здесь?! — плача говорила Арина.
-— Я думаю, здесь мой конец, — сказал Дракон.
-— Что… почему… Дракон?! — плача говорила Арина.
-Дракон повернулся лицом к Арине:
-— Я был рад познакомиться с таким человеком, как ты… Арина, — не проронив ни одной слезинки, сказал Дракон.
-Он оттолкнулся и полетел вниз.
-
-Когда он пролетел уже половину, Дракон потерял сознание; в этот момент он как будто видел то, как с ним разговаривают все его друзья:
-«Ты должен всё исправить, брат, это не выход из всех проблем, мы все тебе поможем» — Защитник.
-«Ты долго держался и мог ещё столько же продержаться, но ты решил выбрать лёгкий вариант исхода» — Астро.
-«Дракон… нет… ты был лучшим человеком, которого я встречала. Когда я только тебя увидела, подумала, что ты очередной фанат моего папы, что пришёл за моим сердцем, но ты пришёл не за мной, а чтобы освободить город от моего отца. Потом, когда ты спас меня от смерти, я поняла, что ты другой, а потом ты стал мне не как друг или парень, а как новый отец» — Арина.
-«Скоро мы встретимся» — Лонард.
-
-Дракон очнулся, но уже было поздно — он долетел до воды; об неё он сломал себе руку и повредил позвоночник, но сам удивился, что выжил. Всплыв, Дракон увидел, как Астро и Защитник его ищут; он пытался что-то сказать, но не мог — ему что-то мешало. Спустя пару минут его заметили и вытащили на берег, где уже сидела Арина. Астро начал откачивать всю воду из лёгких Дракона; когда он смог что-то сказать, первым было:
-— Я думал, что и вправду умру… — прохрипел Дракон.
-— Брат, давай договоримся, что ты не будешь больше нам трепать нервы, — сказал Защитник.
-— Видишь, Арина вся заплаканная сидит: ей сейчас нельзя вообще на улицу выходить, а она ещё и за тобой бежала от самого дома, — добавил Астро.
-Арина молча обняла Дракона, а он смог только дотронуться правой рукой до её волос:
-— Я больше никогда не буду вас заставлять так нервничать, — пообещал Дракон.
-— Как у тебя вообще рука, брат? — спросил Защитник.
-— Ну, левую, как я понимаю, я сломал об воду, — тихо сказал Дракон. — Арин, извини, что заставил волноваться из-за моего детского мозга.
-— В смысле детского? Тебе же сорок пять лет! — удивился Защитник.
-— Это по человеческим, а по моим меркам мне где-то восемнадцать-девятнадцать лет, — пояснил Дракон.
-— А, ну то есть всё-таки вы можете быть парой с Ариной! — с ухмылкой сказал Астро.
-Защитник дал подзатыльник Астро:
-— Давай тут без своих шуток про Дракона и Арину, как минимум она несовершеннолетняя! — сказал Защитник.
-Арина перестала обнимать Дракона, встала и дала подзатыльник Астро и Защитнику:
-— Вы офигели, что ли?! Мы с ним друзья и всё, не пара! — крикнула Арина.
-— Согласен с Ариной, мы с ней просто друзья, — поддержал Дракон.
-— Слышь, ты только что спрыгнул со скалы, давай тут без твоего поддакивания! — отрезал Защитник.
-— Нам надо его ещё до дома дотащить и вызвать Семёна Петровича, — напомнил Астро.
-— А кстати, Арин, ты таблетку после завтрака выпила? — спросил Защитник.
-— Да, не забыла, а вот он забыл, — ткнув пальцем в грудь Дракона, сказала Арина.
-— А зачем, кстати, меня нести? У меня ноги целы вроде, — спросил Дракон.
-— Вот именно «вроде», — ответил Астро.
-
-Защитник нёс Дракона на руках до дома:
-— Как-то я себя странно ощущаю, когда ты меня на руках тащишь до дома, — сказал Дракон.
-— Давай тут ещё без твоих шуток! Ну давай тебя Арина понесёт или Астро, — фыркнул Защитник.
-— Они меня вряд ли поднимут, — ответил Дракон.
-— А почему я тебя не подниму? — возмутился Астро.
-— Ну ты сам подумай: у тебя оружие — это буквально магия, ты руками машешь и из них летят самонаводящиеся шарики синие какие-то, а Защитник каждый день на себе носит двухтонный железный костюм, — объяснил Дракон.
-— Я тебя этой магией могу носить, наверное, — ответил Астро.
-— Давай уже Защитник донесёт, — вздохнул Дракон.
-— Ладно, — согласился Астро.
-
-Придя домой, они вызвали доктора; Семён забинтовал его руку, начал проверять спину и живот:
-— Нифига у тебя пресс, я даже не знал, — удивился Защитник.
-— А ты думаешь, что я мечом дерусь с помощью сверхсил? Я питаюсь нормально, тренируюсь, — ответил Дракон.
-— Ну что я могу сказать: с вами всё нормально, если не считать руку. Может, вам дать номер психолога? Всё-таки вы решились прыгнуть с десяти­километровой скалы, — предложил Петрович.
-— Не надо, просто на меня столько нашло. А кстати, что там с Киреной? — спросил Дракон.
-— Ну, её я проверил, но у неё горло повреждено, говорить пока не может, — ответил Петрович.
- — Спасибо вам, Семён Петрович, что пришли к нам, чтобы проверить этих двух австралопитеков — если бы он продолжил её душить, то сейчас был бы не у вас, а в тюрьме, — сказал Защитник.
-— Ладно, до свидания, Семён, — попрощался Дракон.
-— До свидания, — ответил Петрович.
-Дракон встал, надел свою рубашку:
-— А почему ты её душил вообще? — спросил Астро.
-— Она упомянула того, кто умер из-за меня, — ответил Дракон.
-— Оу… ты про Лон… — начал Астро.
-— Не произноси его имя, оно меня как будто без ножа режет, — оборвал Дракон, развернулся и ушёл.
-— Я его догоню, — сказала Арина. Дракон вошёл к себе в комнату, а Арина пошла за ним.
-«Я должна зайти и поговорить с ним, он за последнее время очень много пережил», — говорила Арина у себя в голове.
-Она открыла дверь:
-— Драк… оу, оу, оу! — вскрикнула Арина.
-— Что ты орёшь? Я же не без трусов стою, а в них, да, без рубашки и штанов — как будто ты мужиков в трусах не видела, — ответил Дракон.
-— Нет, не видела! Что ты вообще без одежды?! — возмутилась Арина.
-— Ой, извините, я что-то не сильно горю желанием ходить мокрый с ног до головы, и лучше помоги мне футболку надеть, а то рука мешает, — попросил Дракон.
-— Я не хочу на тебя смотреть в трусах, ты для меня как папа новый! — сказала Арина.
-— Не, ну если не хочешь смотреть на меня в трусах, то могу снять, может, тебе легче будет, — усмехнулся Дракон.
-— ТЫ ИЗДЕВАЕШЬСЯ?! — крикнула Арина.
-— Да, не представляешь. Так поможешь или нет? — спросил Дракон.
-— Ладно, — сдалась Арина.
-Арина закрыла глаза и повернулась в сторону Дракона; она пошла к нему, не понимая, как далеко находится, и через пару шагов прямо лицом ударилась об его грудь:
-— Ай! — вскрикнула Арина.
-— Слушай, давай ты глаза откроешь, а то, по-моему, ты будешь мне бесполезна и ничем не поможешь, — сказал Дракон.
-Арина открыла глаза, быстро натянула на Дракона футболку и опять отвернулась:
-— Слушай, как я — так сразу тебе помогай: температуру померить, таблетку дать, поговорить, ночью с тобой сидеть, переодеть тебя — я это всё делал, а ты не можешь даже футболку и штаны мне помочь надеть, у меня рука сломана, — упрекнул Дракон.
-— Мне интересно, а когда это ты меня переодевал? — насторожилась Арина.
-— А ты вспомни, когда ты только заболела: у тебя была температура высокая, ну а одеял у нас в доме не так уж и много. Я тебе своё отдал, плед с дивана тебе дал, ты вся дрожала от холода, и тебе надо было согреться. Чай тебе сделал горячий — ты выпила, легче не стало, ну и я тебя в тёплую одежду одел. Кстати, прикольная розовая кофточка и капюшон с ушками медвежьими, но она тебе немного короткая была, ну я тогда переодел её тебе и надел тебе свой тёплый халат — тебя в нём можно было полностью спрятать, ну и в штаны и носки тёплые одел, — рассказал Дракон.
-— …А я-то думала, почему я в какой-то тёплой тряпке проснулась… — пробормотала Арина.
-— Но не переживай, раз я для тебя как папа, значит, ничего страшного, — в шутку сказал Дракон.
-— Ты издеваешься, что ли?! Я пришла, чтобы поговорить с тобой, а ты меня ещё больше добиваешь, — с грустью сказала Арина.
-— Ну не злись, Арин, я же забочусь о тебе. Я же для тебя как папа, ты сама сказала, теперь я буду придерживаться этого звания, — ответил Дракон.
-— Ты стал другим, — сказала Арина.
-— В плане другим? Ну, может, характер изменился, а ты как хотела? Это жизнь, люди меняются. Но если хочешь, могу сказать, что, ну… я не твой папа, — с серьёзным лицом шутя сказал Дракон.
-— Не смешно, — отрезала Арина.
-— А вот мне смешно! Откуда ты знаешь, Арин, как ты представляешь себе то, что я буду, допустим, одет так же, как и раньше — в ту белую футболку, серую кофту, которая мне, кстати, маленькая, и рваные чёрные штаны? Тогда я не буду таким, как сейчас, — сказал Дракон.
-— Дело не в одежде! Ты начал меня подкалывать, и ты мне уже столько нервов потрепал! Я думала, что жизнь с вами изменится, но она стала ещё хуже, — сказала Арина.
-Дракон посмотрел на Арину и лёг на кровать:
-— Знаешь, я тоже так думал, что если ты переедешь к нам, то я изменюсь, но этого не произошло, — признался Дракон.
-— А что я сделала бы для тебя? — спросила Арина.
-— Ну, по крайней мере, ты единственная девушка в моей жизни, что ко мне так относится, да и в принципе ты первая в команде девочка, — ответил Дракон.
-— А Кирена? — спросила Арина.
-— Я её чуть не убил, ты о чём? Да я её и девушкой не считаю — таракан живёт у меня за стеной, и всё, — отмахнулся Дракон.
-Арина немного улыбнулась:
-— Ладно, пойду в душ, — сказала Арина.
-— Давай, иди, — кивнул Дракон.
-Она вышла из комнаты и пошла в душ, а Дракон пришёл к Астро:
-— Я тут вспомнил, ты же умеешь лечить, — сказал Дракон.
-— А, да, я вот сам к тебе хотел прийти и полечить руку, но через дня два-три, чтобы ты походил с такой рукой, — усмехнулся Астро, но вылечил его руку, и Дракон ушёл.
-В комнате Дракона:
-«Арина считает меня папой, не думал, что стану им так скоро», — говорил Дракон у себя в голове.
-Арина завернулась в полотенце, но, подойдя к своей комнате, увидела на ней табличку «Идёт дезинфекция».
-«Чего?» — подумала Арина в голове.
-Она поднялась к Дракону:
-— Дракон, а что у меня с комнатой? — спросила Арина, войдя к Дракону.
-— Там дезинфекция, ну, чтобы всякие бактерии там не летали в комнате, — ответил Дракон.
-— Ну тогда дай мне одежду, пожалуйста, — попросила Арина.
-— Ты в одних только штанах можешь ходить… Ну ладно, сейчас что-то тебе поищу, ты пока иди посиди на кровати, — сказал Дракон.
-Он начал искать в шкафу одежду для Арины: «Так, ну это рваное, слишком большое, это вообще полотенце, а вот футболка, которая мне маленькая».
-— Вот, держи, — протянул Дракон.
-— А чего она такая большая? — удивилась Арина.
-— Это самое маленькое, что у меня есть, — пожал плечами Дракон.
-— Ну ладно, — вздохнула Арина, пошла в ванную и надела эту футболку.
-Придя в комнату Дракона:
-— Не, ну ты похожа на девушку из книги «Девчонка, живущая под городским мостом» — её там пацан лет пятнадцати домой забрал и вот ей свою футболку надел, она точно так же была в ней, — сказал Дракон.
-— У тебя есть какие-то хотя бы шорты или штаны? А то в одной футболке ходить не прикольно, — спросила Арина.
-— Слушай, тебе эта футболка почти до колен, поэтому штаны тебе не нужны, — ответил Дракон.
-— Ну мне холодно, — пожаловалась Арина.
-Дракон взял свои штаны и приложил к её телу:
-— Видишь, тебе они в полный рост почти.
-— Ну возьми штаны у Астро, — предложила Арина.
-— Ты издеваешься? Тебя в этих штанах можно как лук хранить! — засмеялся Дракон.
-— А что мне тогда делать? Я уже замёрзла, — спросила Арина.
-— Ну ложись ко мне в кровать, укройся одеялом и согреешься. По-прежнему есть предложение надеть тёплый халат, — предложил Дракон.
-— Не надо, — сказала Арина, идя к кровати.
-Дракон ушёл из комнаты, а Арина осталась одна:
-«Как же холодно, лучше бы халат Дракона надела, он потеплее будет, чем футболка с одеялом», — думала Арина у себя в голове.
-Она посмотрела на тумбочку у кровати: на ней стояла фотка, где были он, Защитник, Астро и кто-то ещё, но часть была отломана.
-«Кажется, это фото обломано», — заметила Арина.
-Она посмотрела в мусорку справа от кровати, и в ней лежал обломок фотки, на котором был Лонард.
-«Так вот какой ты, Лонард», — подумала Арина. Она начала осматривать комнату глазами, не вставая с кровати, и понемногу начала засыпать.
-Дракон, когда вошёл в комнату, хотел сказать: «Арин, там Астро приготовил обед, вставай и пойдём есть», но вовремя увидел, что Арина спит.
-«Наверное, её лучше не будить, а то сегодня она много натерпелась», — говорил Дракон сам себе в голове.
-Он сел на кровать и завёл прядь волос ей за ухо:
-«Мне не хватало такого с сестрой», — подумал Дракон.
-Он опрокинулся назад, ложась рядом на кровать:
-«Надеюсь, я её не раздавлю собой», — улыбнулся Дракон, начал медленно закрывать глаза и через какое-то время уснул.
-Спустя тридцать минут:
-— Ну и где вы?! — крикнул Астро, входя в комнату.
-— Тихо, видишь, они спят, — шёпотом сказал Защитник на ухо Астро.
-— А ещё говорил «мы с Ариной просто друзья», ага, вижу прямо, как друг и его подруга спят на одной кровати, — усмехнулся Астро.
-Они вышли из комнаты и пошли есть.
-Спустя четыре часа Дракон открыл глаза — везде было темно. Он попытался встать, но его спина очень сильно болела:
-«Господи, что у меня со спиной, я больше не буду спать на неровной поверхности», — подумал Дракон.
-Он еле-еле встал и вышел из комнаты. Подошёл к комнате Защитника и постучался; через секунд двадцать Защитник открыл дверь:
-— О, зевает проснулся! Ну что, как поспал на Арине? «Мы с Ариной просто друзья», вижу прямо, какие вы «просто друзья», — подколол Защитник.
-— Слушай, я отошёл, а как вернулся, Арина уже спала на моей кровати, — оправдался Дракон.
-— А ты к ней тогда чего лёг? — спросил Защитник.
-— Не знаю, отцовские инстинкты проснулись, — ответил Дракон.
-— А ты что тогда уснул? — улыбаясь, спросил Защитник.
-— Я сел на кровать, что-то глаза закрываются, а открыл уже через… сколько, кстати? — спросил Дракон.
-— Ровно четыре часа, двадцать восемь минут и пятьдесят шесть секунд, — ответил Защитник.
-— А где мне лечь спать? — спросил Дракон.
-— Ну могу у себя на полу постелить тебе, — предложил Защитник.
-— Ну, давай, — согласился Дракон.
-  <div data-tome="tome2" data-title="Глава 15 (Часть 2) — Проявление полной силы">После объяснений Астро все хотели пойти домой, но тут появились грешники:
-— Вы серьёзно думаете, что сможете просто так нас победить? — усмехнулся Рэки.
-— Дракон, оттащи Роя в дом и забери Арину с Защитником, я с ними разберусь, — приказал Астро.
-
-Он послушался Астро и сделал всё, как тот сказал.
-— Что, думаешь один сможешь разобраться с двумя сильнейшими грешниками? — спросил Рэки.
-
-Астро щёлкнул пальцами, и вновь появились призрачные люди, но уже с оружием, а сам Астро изменился внешне: на нём появилась шляпа, он стал ещё выше, плащ удлинился, на руках появились огромные ледяные шипы, из головы выросли четыре маленьких крыла, а глаза стали пустыми и чёрными. Когда Рэки попытался атаковать его теневыми руками уже в своей второй форме, Астро одним только взглядом отбил его атаку:
-— Ну, так уж я точно думаю, что могу тебя победить, — словно на вдохе сказал Астро.
-
-Грешники начали отходить назад, но Астро быстро полетел в их сторону и схватил Вендиго:
-— Или ты, или он, — вновь на вдохе произнёс Астро.
-Рэки промолчал и опять попятился. Тут Астро размахнулся и со всей силы ударил по земле рукой с Вендиго — на месте удара остался огромный ледяной след, а после он связал и Рэки:
-— Как угрожать — так ты первый, а как сразиться один на один — так ты дрожишь, как трусливый ребёнок, даже пятиклашка будет смелее тебя, — выдыхая, говорил Астро.
-
-Астро создал своей магией меч и вонзил его в печень Рэки.
-— Ты просто не можешь подраться в обычной форме… — прохрипел Рэки, кашляя кровью.
-— А сам-то сразу перешёл во вторую форму, — вздохнул Астро.
-
-Рэки растворился в портале. Астро вернулся в обычную форму, а из дома вышли Стихийники с ошарашенными лицами — только у Защитника не было видно лица под шлемом костюма.</div>
-
-  <div data-tome="tome2" data-title="Глава 15 (Часть 3) — Находка портала в Бездну">— Что это было, Астро?! — воскликнул Дракон.
-— Ну, я просто решил показать грешникам, что такое сила Звёздного Лорда, — ответил Астро.
-
-Тут позади Астро появился портал, из которого вышел МАЛ:
-— Астро, нормально ты их так! Но у меня есть хорошие новости для вас всех.
-— Какие же? — спросил Астро, пожав руку МАЛу.
-— Ну, по крайней мере, я могу провести вас к порталу в Бездну, и вам не надо будет искать все камни богов, чтобы противостоять Грешникам Семи-Архата, — объявил МАЛ.
-— А вот это уже очень хорошо, а то мы уже про план Астро забыли со всем, что тут происходит, — обрадовался Дракон.
-— Но, по-моему, этой девочке лучше остаться дома, она всё-таки человек, — заметил МАЛ.
-— Арин, слышала? Тебе придётся остаться — как раз с Роем посидишь, а то вдруг ему помощь нужна будет, а никого рядом нет, — слегка похлопав Арину по голове, сказал Дракон.
-— Ладно, только береги себя, «пап», — в шутку сказала Арина и ушла в дом.
-— Дракон, у тебя что, дочь есть? — удивился МАЛ.
-— Нет, не моя, а вот того, с проломленной головой, — ответил Дракон, кивнув в сторону Нордэна.
-— А чего она тебя папой назвала? — спросил МАЛ.
-— Ну, она меня считает своим папой, потому что я о ней забочусь больше, чем её настоящий отец, — пояснил Дракон.
-— Ладно, давай веди к порталу, — поторопил Защитник.
-— Не всё так просто, вы думаете, что это приключение на один день? — усмехнулся МАЛ.
-— Ну а что, мы готовы в принципе: вошёл в портал, дошёл до Шрама, попал в Корию, подрался — и всё, — пожал плечами Дракон.
-— Не, вы вообще не готовы, там враги и сложности, поэтому мы сейчас зайдём в одно место и пойдём, — сказал МАЛ.
-
-МАЛ повёл Стихийников через пустыню — песок казался золотым из-за яркого солнца, и чем дальше они шли, тем меньше становился виден их дом. Через несколько часов Стихийники прошли мимо пещеры, где когда-то нашли Ситаркама: она вся разрушилась и полностью заросла лианами.
-— Вот смотришь на пещеру эту и вспоминаешь Ситаркама, — вздохнул Дракон.
-— Ага, — согласился Защитник.
-
-Дальше они шли через холмы и равнины, покрытые ярко-зелёной травой и множеством жёлтых, фиолетовых и красных цветов. Поднявшись на самый большой холм, они увидели огромный город:
-— Туда нам надо! — указал МАЛ.
-— Мне эта фраза знакома, как будто из мультика, который я в детстве смотрел, — задумался Защитник.
-— Не знаю, но нам надо туда за специальным ключом, — пояснил МАЛ.
-— А кстати, почему ты нам помогаешь? — спросил Дракон.
-— Я, как бы сказать, своего рода авантюрист. Я помогаю вам ради своей выгоды, хотя этим рискую быть изгнанным из грешников. А выгода в том, что в Бездне я смогу найти Кристалл Свободы: его я продам и куплю билет в один конец на другую планету, сменю имя, открою своё казино и буду зарабатывать деньги, — рассказал МАЛ.
-— А для чего мы тебе? Почему сам не можешь? — спросил Дракон.
-— Там нужны ты и Астро, — ответил МАЛ.
-
-Они спустились к городу, МАЛ на всякий случай достал меч, а Астро прихватил топор, которым Дракон оглушил Нордэна. Вокруг было множество магазинов на первых этажах домов, а прохожие смотрели на них как на монстров:
-— Почему они на нас так смотрят? Мне не по себе, последний раз так было… я даже и не помню, было ли такое вообще, — пробормотал Дракон.
-— Не, ну сравни их рост и наш: мы под два метра, а они ростом сто шестьдесят — сто семьдесят пять. Ну я ближе всех к ним со своими ста семьюдесятью восемью, — усмехнулся МАЛ.
-— Понятно. А куда мы вообще сейчас идём? Это не похоже на место с порталом, — спросил Защитник.
-— Мы идём в бар, где работает мой брат Гал, — ответил МАЛ.
-— Милинов Гал Львович? Не звучит, — хмыкнул Дракон.
-— Вот мы и пришли, — показал МАЛ на здание с огромным количеством неоновой подсветки и вывеской «Bar of Paradise».
-— «Bar of Paradise»? Типа вошёл живой, а вышел уже туда? — указал наверх Дракон.
-— Так, запоминайте: в бар надо входить с ноги! — объявил МАЛ.
-
-Он уже замахнулся ударить ногой в дверь, но её распахнули изнутри:
-— Слышь, мы уже пять раз дверь чинили, хватит нам двери ломать! — без всяких эмоций произнёс мускулистый мужчина примерно одного роста с МАЛом.
-— Гал, ты чего тут? У тебя же смена с восьми до девятнадцати, или расписание изменилось? — удивился МАЛ.
-— Вообще-то у меня по вторникам ночная смена, и хватит говорить только половину моего имени: я не Гал, я Галлах, — поправил брат.
-— Ладно, ладно. Кстати, смотри, это мои новые друзья — Дракон, Защитник и Астро, — представил команду МАЛ.
-— Ну проходите, сейчас как раз человек шесть сидит, можем поговорить, раз уж пришли, — пригласил Галлах.
-
-Они прошли внутрь: слева стояли столы с красной окантовкой и мягкими красными диванчиками, а справа от двери — статуя с созвездиями, которые показывал Астро.
-— А почему тут наши созвездия? — удивился Дракон.
-— Рой, когда строил этот бар, сказал, что эта статуя будет стоять тут как обозначение могущества, — объяснил Галлах.
-
-Бармен зашёл за стойку, напротив которой высилась целая стена бутылок, и вся команда расселась на барных стульях, рассказывая Галлаху свою историю. Спустя два часа:
-— То есть вы убили императора и двух Грешников Семи-Архата, а дочь императора теперь живёт с вами? — переспросил Галлах.
-— Ну да, но нас МАЛ сюда привёл, — ответил Дракон.
-— Мы сюда пришли за ключом. Брат, дай ключик, пожалуйста, — попросил МАЛ.
-— *Злой вздох* Это последний раз, когда я его тебе даю, а то в прошлый раз ты вернул его через три месяца, — проворчал Галлах.
-— А что это за ключ? — спросил Дракон.
-— Это ключ, который открывает все замки мира, и не только, — ответил Галлах.
-— Понятно, а зачем он нам в Бездну? — спросил Защитник.
-— Ну так есть ворота, через которые надо пройти, а ключ нужен для Шрама. И ещё: у ворот стоит высокая стражница, её вся Бездна «Мамкой» называет — не знаю почему, конечно, но нам надо будет как-то пройти через эти ворота, — предупредил МАЛ.
-— Вы, кстати, будете что-то — виски, вино или другое? — предложил Галлах.
-— Не, мы не пьём, — отказался Астро.
-
-Попрощавшись с Галлахом, друзья вышли из города и углубились в густые джунгли, где лианы свисали с деревьев, закрывающих небо. Дракон заметил обезьян и посадил себе на плечо маленькую обезьянку. Через полчаса ходьбы они нашли старый полуразрушенный каменный храм:
-— Мы пришли, — сказал МАЛ.
-— Это не сильно похоже на портал, — заметил Дракон.
-— *Злые звуки обезьянки* — запищала обезьянка, устроившись на плече Дракона.
-— Не кричи, — сказал Дракон, нажав пальцем ей на нос.
-— Слушай, отпусти ты её, у неё родители есть, — посоветовал Защитник.
-
-МАЛ подошёл к двери Шрама, но замка на ней не оказалось, а сама дверь не поддавалась:
-— Помогите, дверь закрыта, а замка нет!
-Защитник подошёл, дал по двери щелбан — и она сама выпала.
-— Ты чего сделал?! — ахнул МАЛ.
-— Дверь открыл… получается, — пожал плечами Защитник.
-
-Внутри храма проход вёл вниз, откуда виднелось фиолетовое сияние портала. Защитник забрал у Дракона обезьянку, поставил у стены коробку, связку бананов, найденных Драконом в джунглях, и бутылку воды из кармана Дракона:
-— Раз ты хочешь, чтобы она была с нами, то не жалко воды для неё.
-— Ладно, на обратном пути заберу и отнесу до… — начал Дракон.
-— И отнесём её родителям, — перебил Астро.
-И они шагнули в портал.</div>
-
-  <div data-tome="tome2" data-title="Глава 15 (Часть 4) — Путь в Бездну, вниз и вниз">Выйдя из портала, герои оказались в городе с одноэтажными домами под тёмным ночным небом, усыпанным звёздами.
-— Это Бездна? — спросил Защитник.
-— Ну да, получается, — ответил МАЛ.
-— По-другому я её представлял, — признался Дракон.
-— Это вообще-то твоя родина, — напомнил Астро.
-— Я не помню детство — только свою сестру, которая умерла из-за взрыва, — тихо ответил Дракон.
-
-Из домов начали выходить люди, с интересом разглядывая Стихийников, а навстречу вышел высокий мужчина в чёрных штанах и плаще:
-— Кто такие, откуда вы?!
-— Мы Стихийники, вот из того портала, — ответил Дракон.
-— Кто?! Не слышали мы тут ни о каких Стихийниках, не пройдёте! — отрезал стражник.
-Тут Астро на миг перешёл в свою боевую форму, и мужчина тут же пропустил их без лишних слов.
-
-Через пять минут город остался позади, и вокруг потянулась пустая равнина. Вскоре вдалеке показался длинный забор с огромными воротами.
-— Стоять! Кто вы и куда собираетесь? — окликнула их высокая стражница ростом с Астро. На ней был странный, нелепо тесный и неудобный спортивный костюм, явно не по размеру.
-— А ничего более свободного не нашлось? — удивился Дракон.
-— Вы про что? — нахмурилась девушка.
-— Я про костюм, — пояснил Дракон.
-— Я мужу проспорила, что не смогу в этом на работу в течение семи дней ходить! — вздохнула стражница.
-— А во что ты ему проиграла? — поинтересовался Дракон.
-— В волейбол! Он сказал: «Если выиграю я, будешь неделю ходить на смену в этом неудобном костюме, а если выиграешь ты — я неделю буду работать вместо тебя». Ну я вот и проиграла…
-— А чего тебя называют «Мамкой»? — спросил Защитник.
-— Да за привычку всех отчитывать и строить на посту, как строгая мамка, — ответила она.
-— Понятно. Ты нас пропустишь? — спросил Астро.
-— Нет, я должна работать по инструкции: первое — тщательный досмотр, второе — осмотр всех вещей, третье — проверка на наличие оружия, — отчеканила девушка.
-— Не, ну «Мам», может, пропустишь? А то я с такой красавицей готов хоть до утра тут болтать! — галантно ухмыльнулся МАЛ.
-— Ты… ты… я даже не знаю, что сказать… — растерялась и густо покраснела стражница.
-Дракон отвесил МАЛу подзатыльник:
-— Мы пришли сюда девушку смущать или мир спасать?! — шепнул Дракон на ухо.
-— Я думал, она пропустит нас просто так, — шёпотом оправдался МАЛ.
-— А кстати, как вас зовут-то? — вежливо спросил Астро.
-— Меня Мико, — представилась она.
-— Мико, откройте нам, пожалуйста, ворота, а то я вас с собой заберу! — не унимался МАЛ.
-— Слушай, хватит подкатывать к замужней девушке! — прикрикнул Дракон.
-Смущённая Мико махнула рукой и открыла ворота, пропуская Стихийников.
-— Слушай, МАЛ, а ты полезный — без тебя мы бы не прошли, наверное, — похвалил Защитник.
-— Ой, да иди ты! — отмахнулся МАЛ.
-Спустя ещё два часа ходьбы по пустоши они добрались до огромного Шрама, заросшего лианами и покрытого трещинами, с четырьмя лестницами по сторонам света. МАЛ открыл замок ключом, и оттуда хлынул мощный порыв ветра, сдувший МАЛа в сторону.
-— МАЛ, берегись! — крикнул Дракон, мгновенно переходя в форму Хранителя Тьмы. Он подхватил МАЛа с помощью Стёпы и опустил на землю, оставшись в боевом облике.
-Из храма вышла девушка ростом с Арину — в ведьминской шляпе, чёрной юбке, колготках и фиолетовой футболке, с фиолетовыми, как у Дракона, волосами:
-— Так-так-так, кто это сюда пожаловал? Вам вообще зачем туда?
-— Слушай, много будешь знать — быстрее состаришься, а мы вообще можем тебя щелбаном вырубить, — бросил Астро.
-— Бить, так ещё и девочку — как некультурно со стороны высоких взрослых мужчин! — фыркнула ведьмочка.
-Дракон взлетел на Стёпе вверх и на полной скорости врезался прямо в храм.
-— Дракон! Ты там живой?! — крикнул МАЛ.
-— Да кашель, но я чуть-чуть не рассчитал, и я не знаю, жива та ведьмочка или нет… — раздался голос из-под обломков.
-Защитник кинулся разгребать завал, а выбравшаяся из пыли ведьмочка с разорванной футболкой и царапинами огляделась, возмущённо крикнула «Вы вообще нормальные?!» и умчалась в сторону ворот.
-— Счастливого пути! — крикнул ей вслед Астро.
-Прочистив проход, друзья увидели портал в Корию. МАЛ пояснил, что через его личные порталы могут ходить только грешники, а через этот портал войти может каждый — вот только обратно живым ещё никто не выходил. Все четверо шагнули в портал.
-Выйдя из портала, герои оказались на огромном сером острове, заваленном обломками домов, впереди которого высилось исполинское здание.
-— Вот это Кория, а это наш дом, — сказал МАЛ.
-Тут перед ними появился Рэки:
-— Зачем ты их сюда привёл?! Они наши враги! — хриплым и злым голосом рявкнул Рэки.
-— Для меня они теперь друзья! Ты вечно контролировал меня и остальных грешников: Кукловод ушёл, Вендиго умер, Кирена с ними, а четвёртый, шестой и седьмой давно мертвы! — ответил МАЛ.
-Рэки метнул копьё точно в голову МАЛа, но Астро, перейдя во вторую форму, перехватил копьё перед самым его лицом:
-— Четыре божества против одного, — произнёс Астро голосом второй формы.
-Копьё в его руках засияло голубым, Дракон щёлкнул пальцами, призвав Стёпу, и сам перешёл в драконью форму; МАЛ достал меч и принял вторую форму — на лице появилась маска, шуба удлинилась, и он взмыл в воздух; Защитник же остался в своей броне, но из его рук выдвинулись ракетные отсеки. Рэки тоже преобразился: глаза налились красным, тело покрыли бинты, он стал выше, а из его спины вырвалось множество чёрных теневых рук.
-Завязалась битва. Первым ударил Рэки, сбив Дракона с ног, но Защитник отвлёк его залпом ракет. Астро рванул вперёд, но теневые руки схватили его и начали душить, пока Астро не потерял сознание.
-— Астро! — крикнули все в один голос.
-МАЛ принялся рубить теневые руки мечом, но их становилось только больше. Следующим Рэки сбил Защитника, разорвав шлем его костюма и швырнув в стену. Воспользовавшись моментом, Дракон набросился на Рэки и разодрал когтями ему спину, уничтожив половину рук. Рэки отбросил Дракона, но не стал добивать — ему важнее был МАЛ:
-— Ты предал меня и небесных правителей! Если сейчас же убьёшь Дракона и Астро, мы сможем воскресить тех, кто пал!
-— Я больше не буду тебе прислуживать! Ты считал всех рабами! Ты не один из Небесного Порядка — ты грешник, тебя сбросили с небес, потому что ты испортил душу, убил собственную семью, стал убивать мирных людей и восстал против неб… — не успел договорить МАЛ, как Рэки пронзил его насквозь, и МАЛ рухнул, истекая кровью.
-— МАЛ! — закричал Дракон.
-Рэки опутал Дракона теневой рукой:
-— Ты просто отродье Бездны, а ваш друг — бог с проклятием перерождения, все его следующие жизни заранее закованы в цепи, потому что по пророчеству он свергнет всех богов с небес!
-Рэки начал сдавливать Дракона — затрещали кости, сломалась лучевая кость, хрустнуло ребро. В этот миг очнувшийся Астро подкрался сзади с топором, но Рэки почуял его, отпустил Дракона и отшвырнул Астро, выкинув топор за край острова:
-— Ты думал убить меня топором?! — расхохотался Рэки.
-Дракон с трудом поднялся на ноги. Увидев это, Астро щёлкнул пальцами — и Дракон мгновенно исцелился. Дракон молнией рванул к Рэки и пробил ему грудь, вырвав сердце. Рэки рухнул замертво.
-— Это конец?.. — дрожащим голосом спросил Дракон.
-— Да, надо полечить ребят, а так — да, это конец, — радостно ответил Астро.
-По просьбе Дракона Астро заморозил сердце Рэки изнутри, чтобы сохранить его как трофей. Четыре часа Астро лечил раны МАЛа и Защитника, после чего герои вернулись домой через Бездну. По пути МАЛ забрал Кристалл Свободы и в городе продал его за 5 000 000 000 золотых, а Дракон забрал олений череп Вендиго. Астро распахнул дверь дома со словами «Мы дома!» — внутри на диване лежал очнувшийся Рой, а рядом сидела Арина с едой и аптечкой на столе.
-      <div data-tome="tome3" data-title="Глава 1 — Бог перерождения">Дракон подошёл к дивану и опёрся о его спинку своими окровавленными и испачканными в пепле руками.
-— Как он? — спросил Защитник, не проявляя особо эмоций.
-— Ну, он приходил в сознание несколько раз, а потом опять падал. Семён Петрович сказал, что у него повреждение ретикулярной формации в стволе мозга, — ответила на вопрос Защитника, смотря Дракону прямо в душу, Арина.
-— Арин, мне не по себе, когда ты смотришь на меня так, — с небольшим страхом сказал Дракон.
-— Я просто задумалась, что дальше. Вы победили грешников, они же были самыми сильными, кто мог на нас напасть, — растерянно сказала Арина.
-— Ну, вообще-то нет, грешники… Как бы это сказать правильно, вообще-то идёт так: Люди — Монстры — Выжившие — Ангелы — Демоны — Стихийные черви — Стихийники — Грешники — Боги «Защиты» — Боги «Сознания» — Боги «Создания» — Боги «Разрушения» — Небесный Порядок — Создатели Вселенной, — сказал Астро.
-— А кто такие Выжившие, боги эти все и Небесный Порядок? — не понимая слов Астро, спросил Защитник.
-— Порядок — это организация, состоящая из двадцати сильнейших богов. Боги разделяются на четыре расы: Разрушения, Сознания, Создания, Защиты. Выжившие — это тоже монстры, но они пережили удар Небесного Порядка; он атакует места, где происходят какие-то очень бурные вещи, такие как выброс магии, утечка ангельской или грешной крови, всякие такие, — объяснил Астро.
-
-— А кстати, Астро, ты ничего не хочешь рассказать? Рэки перед смертью сказал: «Ты просто отродье Бездны, а ваш друг — бог с проклятием перерождения, все его следующие жизни заранее закованы в цепи, потому что по пророчеству он свергнет всех богов с небес», — смотря на Астро бесчувственным взглядом, сказал Дракон.
-— Ну… Это не важно, что от этого изменится? — растерянным голосом сказал Астро, отходя назад, как можно дальше от Дракона.
-— Да, конечно! Среди нас бог, которого невозможно убить, который мог воскресить ЛОНАРДА, всё время говорил «не важно», «потом узнаете» и такое — может, хоть сейчас расскажешь, КТО ТЫ ТАКОЙ?! — захлёбываясь желчью, кричал Дракон на Астро.
-— Дракон, успокойся! — крикнула Арина.
-— Ты обманывал нас всех, показывал себя как друга, всегда помогал, но ты вообще нужен нам?! Может, и без тебя мы бы могли убить Рэки и других грешников! Почему МАЛ назвал тебя Звёздным Лордом? Может, ты вообще один из Небесного Порядка — тот, из-за кого наши жизни в опасности! Арина вообще человек, ей жить три понедельника по нашим меркам, Защитник тоже наполовину человек, он уже прожил тридцать пять из ста пятидесяти лет! — не останавливаясь, плевался желчью Дракон на Астро.
-— Почему я виноват в том, что на меня наложили проклятие?! Я хотел быть для вас лучшим, но ты всем своим высказыванием разрушил всё! — пнул Дракона с ноги Астро.
-
-Дракон оказался на полу, Астро смотрел на него таким же бездушным взглядом, как на Рэки в последние секунды жизни:
-— Ты даже не знаешь, чем я жертвовал, каждый раз принимая участие в ваших битвах с грешниками — любое проявление сил могло привести к сбросу колонны на нас всех, — тихим и безэмоциональным голосом сказал Астро.
-Защитник насторожился; он смотрел на двух своих друзей, которые обвиняли друг друга. Дракон своим криком прорезал слух Защитника, а тихий голос Астро только ухудшал происходящее.
-— Ты не можешь сделать ничего даже сейчас, передо мной стоит лорд небес или такой же Стихийник, как и я! — схватив Астро за горловину, прорычал Дракон.
-Астро резко замахнулся на Дракона, но задел рукой по лицу Арину — она упала на колени. Глаза Дракона окрасились чёрным, он ударил Астро со всей силы, так что тот отлетел до стола, сдвинув его к окну. Защитник по-прежнему смотрел на них — в его ушах появился звон, из-за этого он мог лишь только видеть, что происходит, но не слышать.
-— Сходим на улицу, а потом я тебя добью, — тыча в грудь Астро, сказал Дракон.
-
-Выйдя на улицу, Стихийники увидели на земле чёрное растянувшееся пятно, после из него вылезли две длинные руки, а следом вылезло и всё тело — искажённое чёрное собачье лицо, кривой и вытянутый позвоночник, короткие ноги. Вдруг раздался щелчок — из того же портала вылезли ещё три таких существа и какой-то высокий мужчина ростом с Астро, а то и выше; одет он был в тускло-розовый костюм, с кудрявыми волосами и очками, в руках у него была длинная трость, но текстура у неё была такой, будто глюк — кривая, с то увеличивающимися, то уменьшающимися выступами; на лице у него были видны сосредоточенность и уверенность.
-— Кто ты?! — разрывая глотку дальше, крикнул Дракон.
-— Можешь даже не пытаться со мной говорить, таким, как ты, я отвечать не буду, — натянув улыбку, сказал человек в розовом.
-Показав пальцем вперёд, его собаки побежали на Стихийников. Защитник стоял, не понимая, что происходит; звон в ушах становился всё громче, взгляд размывался, рассудок терялся, дыхание участилось.
-«Что происходит, я не могу себя контролировать», — еле слыша себя в собственной голове, подумал Защитник.
-Дракон и Астро перешли во вторые формы, но этого было мало. Всё в глазах у Защитника потемнело, но ненадолго — моргнув, взгляд стал чётче. Собаки побежали на ребят; они отбивались, но ничего не помогало — псы были созданы из сил Небесного Порядка. Ноги железного костюма Защитника разожглись огнём: один рывок — и его уже нет на месте, он влетел со всей силы в псов, и их тела начали разлетаться по воздуху.
-— Unmöglich… — произнёс на непонятном языке человек.
-Он тут же попятился назад, заходя в портал, но Защитник хотел его остановить — тело его разгорелось огромным пожаром:
-— Куда собрался?! — крикнул Защитник мужчине в розовом костюме.
-— Plötzlich они те самые… — вновь пробормотал мужчина.</div>
-  <div data-tome="tome3" data-title="Глава 2 (Часть 1) — Небеса спустились вниз">— Представься перед соперниками, равными твоим силам! Яви лик того, кто послал тебя к нам! — отпустив ссору с Астро, сказал Дракон.
-Розовый мужчина щёлкнул пальцами — всё потемнело.
-
-Через пару часов:
-— Где мы? — открыв глаза, сказал удивлённый Астро. — Как мы попали сюда?
-Это место было похоже на постройки Древней Греции: город, состоящий из мраморных домов и ионических колонн, которые поддерживают оранжевые крыши. Стихийники лежали перед огромным пьедесталом, на котором остались только ступни статуи.
-— Эй, очнитесь! — говорил Астро, пытаясь разбудить своих друзей. — Вы слышите или нет?
-Подождав некоторое время, Астро перенёс Защитника и Дракона в тень под ближайшее дерево, чтобы солнце не напекло им голову, и отправился на поиски людей, которые могли бы помочь.</div>
-
-  <div data-tome="tome3" data-title="Глава 2 (Часть 2) — Симуляция">Астро подходил к каждому дому, но везде было пусто.
-— Неужели это мёртвая цивилизация? — сказал Астро, зайдя в огромный храм. — Пойду осмотрю всё тут.
-Подойдя к стойке с какой-то книгой, он увидел в ней надписи на неизвестном языке; единственное, что он понял, — это цифры «266, 7, 20». От безысходности он сел около стены и закрыл лицо руками:
-— Ну, у нас нет выхода отсюда… — довольно горьким голосом сказал Астро из-за понимания, что они тут навсегда. — Книга, в которой может быть что-то важное, вся на языке, которого я не знаю.
-
-Выйдя из церкви, он остановился и посмотрел на небо — солнце уже садилось, Астро слишком много времени провёл за поиском людей. После он протянул руку вперёд и изо всех сил пытался открыть портал для возвращения, но у него не вышло:
-— Я ослаб, теперь остался только один вариант, — опустив взгляд вниз, сказал Астро.
-Он достал нож, что всегда был у него в заднем кармане. Рука Астро сжимала нож как можно сильнее, взгляд переключился на руку и стал бездушным, как во время ссоры с Драконом.
-Кинжал вонзился в грудь Астро — крик от боли раздался по всему городу, кровь текла по всей его одежде, взгляд начал размываться:
-— Явись ко мне, мужчина в розовом! — перебивая крик, сказал Астро. — Твоё желание исполнено — скинь сюда Небесный Шип!
-Уже через несколько секунд после слов Астро кровь потекла на землю, на этом месте начали расти красные хиганбаны; чем больше проходило времени, тем больше цветов становилось, а земля под Астро становилась всё темнее и темнее.
-Из последних сил Астро поднял голову: над ним висел длинный шип; внизу было острое остриё, с которого капала густая красная жидкость, а наверху у небесного оружия был обломленный кусок, как будто он являлся частью чего-то более большого.
-— Убей меня! — кричал Астро, разрывая своё горло. — Всё это симуляция — если я умру здесь, то все мои друзья смогут выбраться отсюда!
-
-Откуда ни возьмись цепь сковала его ноги, не давая их согнуть, тут кто-то слабо схватил Астро за подбородок, не давая опустить голову:
-— Привет, сын, — нежным, спокойным, но в меру дрожащим голосом произнёс голос. — Ты думаешь и вправду решишь проблему тем, что Небесный Порядок убьёт тебя?
-Лицо Астро расслабилось, глаза стали мокрыми, а когда «мать» отпустила его лицо, по щекам потекли пару капель слёз:
-— Мама?.. — Астро дрожал; он знал, что его мать умерла ещё несколько тысяч лет назад. — Как ты можешь доказать, что ты моя мама?
-Она промолчала, выставив руки в разные стороны, для того чтобы Астро обнял её. Астро начал рвать ноги из цепей; силы кончались, земля становилась всё темней и темней, оковы стирали его ноги в кровь.
-— Давай же, ну, — стараясь подбодрить его, говорила мать. — Ты сможешь.
-Крик Астро от боли доносился на весь пустой город. Через какое-то время правая нога Астро не выдержала — от пальцев до колена конечность осталась в цепи, в отличие от левой. Он влетел в мать и обнял её, но её тело оказалось галлюцинацией; из его ноги струёй хлестала кровь, в грудь попал песок, боль была невыносимая.
-Почти погрузившись в вечный сон, он повернулся назад и увидел свою мать:
-— Ты и вправду мой сын, а я твоя мать, может, мы ещё увидимся, — тем же нежным голосом, который стал пугать, сказала мать Астро.</div>
-  <div data-tome="tome3" data-title="Глава 2 (Часть 1) — Небеса спустились вниз">— Представься перед соперниками, равными твоим силам! Яви лик того, кто послал тебя к нам! — отпустив ссору с Астро, сказал Дракон.
-Розовый мужчина щёлкнул пальцами — всё потемнело.
-
-Через пару часов:
-— Где мы? — открыв глаза, сказал удивлённый Астро. — Как мы попали сюда?
-Это место было похоже на постройки Древней Греции: город, состоящий из мраморных домов и ионических колонн, которые поддерживают оранжевые крыши. Стихийники лежали перед огромным пьедесталом, на котором остались только ступни статуи.
-— Эй, очнитесь! — говорил Астро, пытаясь разбудить своих друзей. — Вы слышите или нет?
-Подождав некоторое время, Астро перенёс Защитника и Дракона в тень под ближайшее дерево, чтобы солнце не напекло им голову, и отправился на поиски людей, которые могли бы помочь.</div>
-
-  <div data-tome="tome3" data-title="Глава 2 (Часть 2) — Симуляция">Астро подходил к каждому дому, но везде было пусто.
-— Неужели это мёртвая цивилизация? — сказал Астро, зайдя в огромный храм. — Пойду осмотрю всё тут.
-Подойдя к стойке с какой-то книгой, он увидел в ней надписи на неизвестном языке; единственное, что он понял, — это цифры «266, 7, 20». От безысходности он сел около стены и закрыл лицо руками:
-— Ну, у нас нет выхода отсюда… — довольно горьким голосом сказал Астро из-за понимания, что они тут навсегда. — Книга, в которой может быть что-то важное, вся на языке, которого я не знаю.
-
-Выйдя из церкви, он остановился и посмотрел на небо — солнце уже садилось, Астро слишком много времени провёл за поиском людей. После он протянул руку вперёд и изо всех сил пытался открыть портал для возвращения, но у него не вышло:
-— Я ослаб, теперь остался только один вариант, — опустив взгляд вниз, сказал Астро.
-Он достал нож, что всегда был у него в заднем кармане. Рука Астро сжимала нож как можно сильнее, взгляд переключился на руку и стал бездушным, как во время ссоры с Драконом.
-Кинжал вонзился в грудь Астро — крик от боли раздался по всему городу, кровь текла по всей его одежде, взгляд начал размываться:
-— Явись ко мне, мужчина в розовом! — перебивая крик, сказал Астро. — Твоё желание исполнено — скинь сюда Небесный Шип!
-Уже через несколько секунд после слов Астро кровь потекла на землю, на этом месте начали расти красные хиганбаны; чем больше проходило времени, тем больше цветов становилось, а земля под Астро становилась всё темнее и темнее.
-Из последних сил Астро поднял голову: над ним висел длинный шип; внизу было острое остриё, с которого капала густая красная жидкость, а наверху у небесного оружия был обломленный кусок, как будто он являлся частью чего-то более большого.
-— Убей меня! — кричал Астро, разрывая своё горло. — Всё это симуляция — если я умру здесь, то все мои друзья смогут выбраться отсюда!
-
-Откуда ни возьмись цепь сковала его ноги, не давая их согнуть, тут кто-то слабо схватил Астро за подбородок, не давая опустить голову:
-— Привет, сын, — нежным, спокойным, но в меру дрожащим голосом произнёс голос. — Ты думаешь и вправду решишь проблему тем, что Небесный Порядок убьёт тебя?
-Лицо Астро расслабилось, глаза стали мокрыми, а когда «мать» отпустила его лицо, по щекам потекли пару капель слёз:
-— Мама?.. — Астро дрожал; он знал, что его мать умерла ещё несколько тысяч лет назад. — Как ты можешь доказать, что ты моя мама?
-Она промолчала, выставив руки в разные стороны, для того чтобы Астро обнял её. Астро начал рвать ноги из цепей; силы кончались, земля становилась всё темней и темней, оковы стирали его ноги в кровь.
-— Давай же, ну, — стараясь подбодрить его, говорила мать. — Ты сможешь.
-Крик Астро от боли доносился на весь пустой город. Через какое-то время правая нога Астро не выдержала — от пальцев до колена конечность осталась в цепи, в отличие от левой. Он влетел в мать и обнял её, но её тело оказалось галлюцинацией; из его ноги струёй хлестала кровь, в грудь попал песок, боль была невыносимая.
-Почти погрузившись в вечный сон, он повернулся назад и увидел свою мать:
-— Ты и вправду мой сын, а я твоя мать, может, мы ещё увидимся, — тем же нежным голосом, который стал пугать, сказала мать Астро.</div>
-  <div data-tome="tome3" data-title="Глава 3 (Часть 1) — Один на один">Последние секунды своей долгой жизни Астро провёл в муках: рана его целиком облипла песком, в грудь попала грязь, кровь не переставала течь, глаза закатывались наверх. Нога хлестала алой жидкостью — мышцы, вены, сухожилия обвисли с ноги, коленная чашечка держалась на честном слове, вся земля была в красных ликорисах.
-Перед уже почти бездыханным телом появился тот самый мужчина в розовом:
-— Ты и твои друзья думали, что сможете что-либо сделать мне? Я человек, который тебя буквально создал. Ты бог — Бог Пространства, последний в этой расе богов, — знакомым до ужаса стал его голос для Астро. — Ты Астро, один из пяти богов, что создали всю Вселенную, но я могу дать тебе возможность жить, — скорчив радостную рожу с улыбкой до ушей, сказал мужчина.
-
-Астро кивнул ему головой. Розовый мужик вылил на него пол-литра воды из бутылки, что у него была с собой; после промывки раны он проверил, куда вошёл нож. Кинжал вонзился в лёгкое.
-«Der Dolch ist in der Lunge, das ist schlecht», — на немецком у себя в голове проговорил мужчина.
-Он вколол обезболивающее пятнадцать раз в грудь Астро; через три минуты вытащил нож — кровь хлынула в лицо — быстро взял иглу и нить, начал зашивать рану. Изо рта Астро потекла тонкая алая струя пены. После зашивания лёгкого он проверил, жив ли Астро, и тогда понял, что он уже не дышит. Начал искусственную вентиляцию лёгких: руки замком, нажатия на грудь, искусственное дыхание — через несколько раз Астро вновь начал дышать, слабо и тихо. Через некоторое время Астро стал дышать чуть громче.
-«Ich möchte natürlich nicht wirklich, dass du lebst, aber nicht aufrichtig», — проговаривал Мужчина в розовом.</div>
-
-  <div data-tome="tome3" data-title="Глава 3 (Часть 2) — Проявление Дракона и семи печатей">Мужчина в розовом встал и смотрел на небо своей же симуляции, сделанной для сохранения души Дракона и Защитника, но не Астро. Дыхание Астро было единственным, еле слышным звуком; свежие швы еле держали лёгкие Астро, его нога перестала истекать кровью после лечения, но её невозможно было восстановить — все сухожилия, мышцы, нервы и сосуды были разорваны на две части.
-«Er hat es trotzdem überlebt… was ich tue, eines der Milliarden Gefäße zu retten», — крутил у себя в голове мужчина.
-Вдруг Астро начал хрипеть и кашлять.
-«Mist!» — возмутился мужчина, услышав хрип.
-
-Он бросил трость и подбежал к Астро, вынул нож с пояса и вонзил его в землю. Вокруг Астро появился красный круг, и по краям вылезли шесть длинных, искажённых, кривых щупалец; они обхватили Астро и начали утаскивать под землю.
-Вдруг небо пошло трещинами — Дракон очнулся, этот небольшой мир, который Розовый Мужчина создал для сохранения, не смог выдержать пробуждения души Дракона. Внезапно этот купол полностью рухнул, стал слышен крик какого-то огромного существа, несущего немереную силу. Кинжал был отпущен, мужчина оглянулся и забрал трость, лежащую прямо у его ног. Астро остался лежать на земле.
-
-Вдруг прямо перед розовым пролетело копьё Дракона:
-— Не смей трогать Звёздного Лорда! — с яростью в голосе произнёс Дракон, после чего стукнул ногой по земле, и рёв вновь раздался из космоса.
-— Дракон пришёл в сознание… Ну ладно уже, я и не собирался делать что-либо плохое с Астро, — не напрягаясь, сказал мужчина. — Даже при попытке прикоснуться ко мне ты моментально превратишься в пыль.
-Вдруг прямо перед лицом мужчины пролетело длинное чёрное копьё Дракона — от него исходило пламя Бездны:
-— Я даже не старался в тебя попасть, — яростно утверждал Дракон. — Не смей трогать Астро!
-
-Из трещины в небе снова донёсся рёв, после этого появились два огромных сияющих глаза:
-— Успокой своего монстра, — спокойно сказал Мужчина в розовом, повернувшись лицом к Дракону. — Я хоть и не особо хочу вас спасать *Ich will, dass du stirbst*, но всё же помогу вам. Твой друг — это один из пяти Создателей всей Вселенной, но в один момент четыре бога решили, что они достойны большего, и создали Небесный Порядок:
-1-й бог — Аркон, бог Сознания.
-2-й бог — Вейр, бог Создания.
-3-й бог — Зорд, бог Сохранения.
-4-й бог — Минар, бог Разрушения.
-После создания Небесного Порядка они сделали ещё по три бога каждого пути, но при создании первого Шипа появилось существо, которое включало в себя все четыре пути — его прозвали Омлером.</div>
-  <div data-tome="tome3" data-title="Глава 4 — Возврат и начало новых приключений">Дракон выслушал мужчину и понял, что он больше заинтересован в том, чтобы сохранить Астро в живых и не дать Порядку уничтожить его.
-— Но почему Астро не был создателем Небесного Порядка? — сказал Дракон, сидя рядом с тихо дышащим телом Астро. — Он же тоже Небесный Создатель.
-
-Мужчина даже не двинул телом, чтобы ответить: он лишь переложил трость в правую руку, а в левой появился огромный чёрный меч. У него была тридцатисантиметровая рукоять, между рукояткой и лезвием блестел ярко-белый шар, лезвие сияло на солнце, а на заточенной части светился орнамент в виде длинного змея-дракона.
-— Держи. Этот меч непростой — он показывает истинную силу человека, который владеет этим мечом, но он тяжёлый, ты можешь не справиться, — бросив рядом с Драконом меч, сказал мужчина. — А Астро не был создателем, потому что сам выбрал этот вариант — вариант работы, для которой был создан. А остальные боги покарали его и наложили проклятие перерождения, но взамен на это Астро должен уничтожить четырёх создателей Порядка.
-
-— Но для чего тебе помогать нам? — Дракон встал и вынул меч из земли, одной рукой подняв его на плечо. — Ты же вроде существуешь выше даже самого Небесного Порядка. Как к тебе обращаться?
-— Я помогу не вам, а Астро — он моё создание, лучшее среди пяти, самый умный, сильный и добрый, — Мужчина в розовом повернулся к Дракону лицом. — А ко мне можете обращаться Архитектором. И да, ты прав: я создал тех, кто воссоздал Небесный Порядок, но я не могу сказать точно на данный момент, кто выше всех — я исчез на множество сотен лет, а вернулся в тот момент, когда ты появился на Земле.
-
-Дракон протянул руку Архитектору, ожидая того, что его новый союзник сделает такой же жест и ему.
-— Что? — не понимая, чего ждёт от него Дракон, сказал Архитектор.
-— Руку пожми, — закатив глаза, произнёс Дракон.
-
-Архитектор пожал руку Дракону, после дотронулся до лба Дракона пальцем и толкнул — глаза закатились вверх, и Дракон упал назад.</div>
-</div>
-
-<script>
-  let srBook = 'stihiyniki';
-  let srTome = 'tome2';
-  let srIndex = 0;
-
-  function openStihiynikiReader() {
-    document.getElementById('stihiyniki-reader-modal').style.display = 'block';
-    document.body.style.overflow = 'hidden';
-    renderStihiynikiReader();
-  }
-
-  function closeStihiynikiReader() {
-    document.getElementById('stihiyniki-reader-modal').style.display = 'none';
-    document.body.style.overflow = '';
-  }
-
-  function selectBook(book) {
-    srBook = book;
-    document.getElementById('tab-book-1').classList.toggle('active', book === 'stihiyniki');
-    document.getElementById('tab-book-2').classList.toggle('active', book === 'nasledie');
-    renderStihiynikiReader();
-  }
-
-  function selectTome(tome) {
-    srTome = tome;
-    srIndex = 0;
-    document.getElementById('tome-btn-1').classList.toggle('active', tome === 'tome1');
-    document.getElementById('tome-btn-2').classList.toggle('active', tome === 'tome2');
-    document.getElementById('tome-btn-3').classList.toggle('active', tome === 'tome3');
-    renderStihiynikiReader();
-  }
-
-  function stepChapter(delta) {
-    srIndex += delta;
-    renderStihiynikiReader();
-    document.getElementById('stihiyniki-reader-modal').scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function jumpChapter(val) {
-    srIndex = parseInt(val, 10) || 0;
-    renderStihiynikiReader();
-    document.getElementById('stihiyniki-reader-modal').scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function renderStihiynikiReader() {
-    const tomesBar = document.getElementById('sr-tomes-bar');
-    const archScreen = document.getElementById('sr-architect-screen');
-    const archDesc = document.getElementById('sr-architect-desc');
-    const readerArea = document.getElementById('sr-reader-area');
-
-    if (srBook === 'nasledie') {
-      tomesBar.style.display = 'none';
-      readerArea.style.display = 'none';
-      archScreen.style.display = 'block';
-      archDesc.textContent = 'Книга «Стихийники: Звёздное Наследие» находится в процессе написания';
-      return;
-    }
-
-    tomesBar.style.display = 'flex';
-
-    if (srTome === 'tome1') {
-      readerArea.style.display = 'none';
-      archScreen.style.display = 'block';
-      archDesc.textContent = 'Первый том саги «Стихийники» скоро откроется для чтения';
-      return;
-    }
-
-    archScreen.style.display = 'none';
-    readerArea.style.display = 'block';
-
-    const nodes = Array.from(document.querySelectorAll('#sr-raw-chapters div[data-tome="' + srTome + '"]'));
-    if (!nodes.length) return;
-    if (srIndex < 0) srIndex = 0;
-    if (srIndex >= nodes.length) srIndex = nodes.length - 1;
-
-    const selectEl = document.getElementById('sr-chapter-select');
-    selectEl.innerHTML = '';
-    nodes.forEach(function(node, idx) {
-      const opt = document.createElement('option');
-      opt.value = idx;
-      opt.textContent = node.getAttribute('data-title');
-      if (idx === srIndex) opt.selected = true;
-      selectEl.appendChild(opt);
-    });
-
-    document.getElementById('sr-prev-btn').disabled = (srIndex === 0);
-    document.getElementById('sr-next-btn').disabled = (srIndex === nodes.length - 1);
-    document.getElementById('sr-chapter-title').textContent = nodes[srIndex].getAttribute('data-title');
-    document.getElementById('sr-chapter-body').textContent = nodes[srIndex].textContent;
-  }
-</script>
-</body>
-</html>
-
