@@ -1731,7 +1731,7 @@ sections.insertBefore(wBox, sections.children.item(1));
       ctx.fill();
     });
 
-    // Левая рука спокойно вдоль тела (без трости)
+    // Левая рука спокойно вдоль тела
     ctx.fillStyle = suitGrad;
     ctx.strokeStyle = strokeMain;
     ctx.lineWidth = 2;
@@ -1749,7 +1749,7 @@ sections.insertBefore(wBox, sections.children.item(1));
     ctx.fillStyle = skinCol;
     ctx.fillRect(-81, -235, 16, 20);
 
-    // Правая рука спокойно вдоль пиджака (без трости)
+    // Правая рука спокойно вдоль пиджака
     ctx.fillStyle = suitGrad;
     ctx.strokeStyle = strokeMain;
     ctx.lineWidth = 2;
@@ -1785,7 +1785,7 @@ sections.insertBefore(wBox, sections.children.item(1));
     ctx.lineWidth = 1.6;
     ctx.stroke();
 
-    // Лицо: у оригинала — холодный прищуренный взгляд демиурга, у клона — полностью бесчувственное
+    // Лицо: у оригинала — холодный прищуренный взгляд, у клона — полностью бесчувственное
     if (dark) {
       ctx.fillStyle = '#18181b';
       ctx.beginPath();
@@ -1838,9 +1838,9 @@ sections.insertBefore(wBox, sections.children.item(1));
     ctx.closePath();
     ctx.fill();
 
-        // Цилиндр плотно натянут на лоб (сидит ниже макушки, прямо над бровью)
+    // Цилиндр сидит ровно по линии лба над бровью (-523)
     ctx.save();
-    ctx.translate(-2, -508);
+    ctx.translate(-2, -523);
     ctx.rotate(-0.14 + (dark ? 0 : Math.sin(t * 1.7) * 0.015));
     ctx.fillStyle = dark ? '#13052b' : '#1f0613';
     ctx.strokeStyle = strokeMain;
@@ -1867,7 +1867,7 @@ sections.insertBefore(wBox, sections.children.item(1));
     ctx.stroke();
     ctx.restore();
 
-  ctx.restore();
+    ctx.restore();
     ctx.restore();
   }
 
@@ -1878,44 +1878,44 @@ sections.insertBefore(wBox, sections.children.item(1));
     ctx.scale(sc, dark ? -sc : sc);
 
     var mainBlue = dark ? '#1e1b4b' : '#2563eb';
-    var deepBlue = dark ? '#09051f' : '#1e3a8a';
+var deepBlue = dark ? '#09051f' : '#1e3a8a';
 var cloakDark = dark ? '#040210' : '#0f172a';
 var lightLine = dark ? '#6366f1' : '#93c5fd';
 var midStroke = dark ? '#4f46e5' : '#60a5fa';
 var goldAcc = dark ? '#64748b' : '#facc15';
 var skinAstro = dark ? '#6b7280' : '#ffedd8';
-// Сапоги ровно на линии y = 0
+// Сапоги ровно на линии y = 0 (оба смотрят вперёд влево, ровный стык со штанами)
 ctx.fillStyle = cloakDark;
 ctx.strokeStyle = midStroke;
 ctx.lineWidth = 1.8;
 ctx.beginPath();
-ctx.moveTo(-64, 0);
+ctx.moveTo(-62, 0);
 ctx.lineTo(-14, 0);
 ctx.lineTo(-14, -16);
-ctx.lineTo(-54, -16);
+ctx.lineTo(-48, -16);
 ctx.closePath();
 ctx.fill();
 ctx.stroke();
 ctx.beginPath();
-ctx.moveTo(14, 0);
-ctx.lineTo(56, 0);
-ctx.lineTo(48, -16);
-ctx.lineTo(16, -16);
+ctx.moveTo(2, 0);
+ctx.lineTo(46, 0);
+ctx.lineTo(46, -16);
+ctx.lineTo(12, -16);
 ctx.closePath();
 ctx.fill();
 ctx.stroke();
-// Брюки (рост ровно как у Архитектора)
+// Брюки стыкуются ровно с обоими сапогами
 ctx.fillStyle = deepBlue;
 ctx.strokeStyle = midStroke;
 ctx.lineWidth = 2;
 ctx.beginPath();
-ctx.moveTo(-46, -245);
-ctx.lineTo(-54, -16);
+ctx.moveTo(-44, -245);
+ctx.lineTo(-48, -16);
 ctx.lineTo(-14, -16);
 ctx.lineTo(0, -175);
-ctx.lineTo(14, -16);
-ctx.lineTo(54, -16);
-ctx.lineTo(48, -245);
+ctx.lineTo(12, -16);
+ctx.lineTo(46, -16);
+ctx.lineTo(44, -245);
 ctx.closePath();
 ctx.fill();
 ctx.stroke();
@@ -1988,7 +1988,7 @@ ctx.lineTo(-21, -338);
 ctx.lineTo(-35, -338);
 ctx.closePath();
 ctx.fill();
-// Правая рука спокойно вдоль тела (точная копия позы Архитектора)
+// Правая рука спокойно вдоль тела
 ctx.fillStyle = '#090d16';
 ctx.strokeStyle = midStroke;
 ctx.lineWidth = 2;
@@ -2004,7 +2004,7 @@ ctx.fill();
 ctx.stroke();
 ctx.fillStyle = skinAstro;
 ctx.fillRect(65, -235, 16, 20);
-// Левая рука спокойно вдоль тела (точная копия позы Архитектора, без посоха, с ледяными шипами)
+// Левая рука спокойно вдоль тела с ледяными шипами
 ctx.fillStyle = '#090d16';
 ctx.strokeStyle = midStroke;
 ctx.lineWidth = 2;
@@ -2043,7 +2043,7 @@ ctx.lineTo(11, -482);
 ctx.lineTo(12, -442);
 ctx.closePath();
 ctx.fill();
-// Голова в профиль влево на том же уровне Y = -504
+// Голова в профиль влево
 ctx.fillStyle = skinAstro;
 ctx.strokeStyle = dark ? '#3f3f46' : '#d4a373';
 ctx.lineWidth = 1.8;
@@ -2150,7 +2150,7 @@ var mirrorLineY = 760 * sc;
 drawFog(t, 145 * sc, mirrorLineY, 175 * sc, 560 * sc, 192, 38, 211, false);
 // Синий туман со звёздами справа
 drawFog(t, w - 150 * sc, mirrorLineY, 180 * sc, 560 * sc, 37, 99, 235, true);
-// СЛЕВА: Архитектор и его бесчувственный клон (нога к ноге, без трости)
+// СЛЕВА: Архитектор и его бесчувственный клон (нога к ноге)
 ctx.globalAlpha = 0.96;
 drawArchitect(t, 145 * sc, mirrorLineY, sc, false);
 ctx.globalAlpha = 0.72;
@@ -2162,7 +2162,7 @@ ctx.beginPath();
 ctx.moveTo(20, mirrorLineY);
 ctx.lineTo(270 * sc, mirrorLineY);
 ctx.stroke();
-// СПРАВА: Астро в той же позе и росте и его бесчувственный клон (нога к ноге, без посоха)
+// СПРАВА: Астро и его бесчувственный клон (нога к ноге)
 ctx.globalAlpha = 0.96;
 drawAstroSide(t, w - 150 * sc, mirrorLineY, sc, false);
 ctx.globalAlpha = 0.72;
@@ -2183,4 +2183,3 @@ requestAnimationFrame(loop);
 </script>
 </body>
 </html>
-
