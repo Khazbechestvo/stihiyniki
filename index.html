@@ -1690,15 +1690,38 @@ sections.insertBefore(wBox, sections.children.item(1));
     ctx.fillStyle = skinCol;
     ctx.fillRect(-81, -235, 16, 20);
 
-    // Правая рука спокойно вдоль пиджака
+    // Правая рука на трости Архитектора
+    ctx.save();
+    ctx.translate(60, -430);
+    ctx.rotate(dark ? 0 : Math.sin(t * 1.4) * 0.025);
     ctx.fillStyle = suitGrad;
-    ctx.strokeStyle = strokeMain;
     ctx.beginPath();
-    ctx.moveTo(60, -435); ctx.lineTo(82, -420); ctx.lineTo(86, -325); ctx.lineTo(82, -235);
-    ctx.lineTo(64, -235); ctx.lineTo(60, -325);
+    ctx.moveTo(0, 0); ctx.lineTo(26, 15); ctx.lineTo(30, 100); ctx.lineTo(16, 140);
+    ctx.lineTo(-4, 134); ctx.lineTo(5, 95);
     ctx.closePath(); ctx.fill(); ctx.stroke();
+
     ctx.fillStyle = skinCol;
-    ctx.fillRect(65, -235, 16, 20);
+    ctx.beginPath(); ctx.arc(6, 140, 8, 0, 7); ctx.fill();
+
+    // Трость с глитч-полосами до самой земли
+    ctx.strokeStyle = '#09090f';
+    ctx.lineWidth = 6.5;
+    ctx.beginPath(); ctx.moveTo(6, 145); ctx.lineTo(6, 430); ctx.stroke();
+
+    ctx.strokeStyle = strokeMain;
+    ctx.lineWidth = 2.2;
+    ctx.setLineDash(new Array(16, 6, 4, 6));
+    ctx.beginPath(); ctx.moveTo(6, 145); ctx.lineTo(6, 430); ctx.stroke();
+    ctx.setLineDash(new Array());
+
+    ctx.fillStyle = accCol;
+    if (!dark) {
+      ctx.shadowColor = accCol;
+      ctx.shadowBlur = 10;
+    }
+    ctx.beginPath(); ctx.arc(6, 142, 11, 0, 7); ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.restore();
 
     // Шея плотно втачана в воротник и голову
     ctx.fillStyle = skinCol;
@@ -1766,22 +1789,19 @@ sections.insertBefore(wBox, sections.children.item(1));
     ctx.restore();
   }
 
-  // Астро: нормальные человеческие плечи, плащ-мантия укрывает оба плеча и струится вдоль тела, длинный свисающий колпак
   function drawAstroSide(t, cx, mirrorY, sc, dark) {
     ctx.save();
-    var br = dark ? 0 : Math.sin(t * 1.6) * 2.5;
-    ctx.translate(cx, mirrorY);
-    ctx.scale(sc, dark ? -sc : sc);
-
-    var mainBlue = dark ? '#1e1b4b' : '#2563eb';
-    var deepBlue = dark ? '#09051f' : '#1e3a8a';
-    var cloakDark = dark ? '#040210' : '#0f172a';
-    var lightLine = dark ? '#6366f1' : '#93c5fd';
-    var midStroke = dark ? '#4f46e5' : '#60a5fa';
-    var goldAcc = dark ? '#64748b' : '#facc15';
-    var skinAstro = dark ? '#6b7280' : '#ffedd8';
-
-    // Сапоги ровно на линии y = 0 (смотрят вперёд влево, ровный стык со штанами)
+var br = dark ? 0 : Math.sin(t * 1.6) * 2.5;
+ctx.translate(cx, mirrorY);
+ctx.scale(sc, dark ? -sc : sc);
+var mainBlue = dark ? '#1e1b4b' : '#2563eb';
+var deepBlue = dark ? '#09051f' : '#1e3a8a';
+var cloakDark = dark ? '#040210' : '#0f172a';
+var lightLine = dark ? '#6366f1' : '#93c5fd';
+var midStroke = dark ? '#4f46e5' : '#60a5fa';
+var goldAcc = dark ? '#64748b' : '#facc15';
+var skinAstro = dark ? '#6b7280' : '#ffedd8';
+// Сапоги ровно на линии y = 0
 ctx.fillStyle = cloakDark;
 ctx.strokeStyle = midStroke;
 ctx.lineWidth = 1.8;
@@ -1791,7 +1811,7 @@ ctx.closePath(); ctx.fill(); ctx.stroke();
 ctx.beginPath();
 ctx.moveTo(2, 0); ctx.lineTo(46, 0); ctx.lineTo(46, -16); ctx.lineTo(12, -16);
 ctx.closePath(); ctx.fill(); ctx.stroke();
-// Нормальные пропорциональные брюки до -245
+// Брюки
 ctx.fillStyle = deepBlue;
 ctx.strokeStyle = midStroke;
 ctx.lineWidth = 2;
@@ -1802,7 +1822,7 @@ ctx.closePath(); ctx.fill(); ctx.stroke();
 // Верхняя часть корпуса
 ctx.save();
 ctx.translate(0, br);
-// Туника нормальной ширины (под плащом)
+// Туника под плащом
 ctx.fillStyle = dark ? '#1e293b' : '#dbeafe';
 ctx.strokeStyle = midStroke;
 ctx.lineWidth = 1.8;
@@ -1826,7 +1846,7 @@ ctx.lineTo(48, -238); ctx.lineTo(46, -320);
 ctx.closePath(); ctx.fill(); ctx.stroke();
 ctx.fillStyle = skinAstro;
 ctx.fillRect(49, -238, 14, 18);
-// МАНТИЯ-ПЛАЩ: мягко укрывает оба плеча и свободно струится вниз
+// Мантия-плащ накрывает оба плеча и струится вниз
 var hemWave = dark ? 0 : Math.sin(t * 2.0) * 8;
 var cloakGrad = ctx.createLinearGradient(-48, -445, 85, -20);
 cloakGrad.addColorStop(0, mainBlue);
@@ -1850,7 +1870,7 @@ ctx.quadraticCurveTo(0, -436, -46, -438);
 ctx.closePath();
 ctx.fill();
 ctx.stroke();
-// Воротник-пелерина, мягко укрывающий плечи
+// Воротник-пелерина на плечах
 ctx.fillStyle = mainBlue;
 ctx.strokeStyle = lightLine;
 ctx.lineWidth = 2;
@@ -1863,22 +1883,29 @@ ctx.quadraticCurveTo(-66, -420, -48, -438);
 ctx.closePath();
 ctx.fill();
 ctx.stroke();
-// Золотая застёжка-кисточка на груди
+// Золотая застёжка на груди
 ctx.fillStyle = goldAcc;
 ctx.beginPath(); ctx.arc(-24, -382, 8, 0, 7); ctx.fill();
 ctx.beginPath();
 ctx.moveTo(-27, -374); ctx.lineTo(-21, -374); ctx.lineTo(-19, -352); ctx.lineTo(-29, -352);
 ctx.closePath(); ctx.fill();
-// Левая (ближняя) рука спокойно опущена + ледяные шипы
+// Левая (ближняя) рука плотно прикреплена к плечу (-435) и опущена
 ctx.fillStyle = '#090d16';
 ctx.strokeStyle = midStroke;
-ctx.lineWidth = 1.8;
+ctx.lineWidth = 2;
 ctx.beginPath();
-ctx.moveTo(-48, -386); ctx.lineTo(-64, -320); ctx.lineTo(-60, -238);
-ctx.lineTo(-44, -238); ctx.lineTo(-40, -320); ctx.lineTo(-32, -384);
-ctx.closePath(); ctx.fill(); ctx.stroke();
+ctx.moveTo(-46, -435);
+ctx.lineTo(-64, -420);
+ctx.lineTo(-68, -325);
+ctx.lineTo(-64, -238);
+ctx.lineTo(-46, -238);
+ctx.lineTo(-42, -325);
+ctx.lineTo(-34, -415);
+ctx.closePath();
+ctx.fill();
+ctx.stroke();
 ctx.fillStyle = skinAstro;
-ctx.fillRect(-59, -238, 14, 18);
+ctx.fillRect(-63, -238, 16, 20);
 // Ледяные шипы на предплечье
 ctx.fillStyle = dark ? 'rgba(148, 163, 184, 0.7)' : 'rgba(186, 230, 253, 0.92)';
 ctx.strokeStyle = '#ffffff';
@@ -1886,17 +1913,19 @@ ctx.lineWidth = 1.2;
 for (var k = 0; k < 3; k++) {
 var sy = -332 + k * 26;
 ctx.beginPath();
-ctx.moveTo(-61, sy);
-ctx.lineTo(-78 - k * 3, sy + 10);
-ctx.lineTo(-60, sy + 16);
-ctx.closePath(); ctx.fill(); ctx.stroke();
+ctx.moveTo(-66, sy);
+ctx.lineTo(-84 - k * 3, sy + 10);
+ctx.lineTo(-65, sy + 16);
+ctx.closePath();
+ctx.fill();
+ctx.stroke();
 }
 // Телесная шея
 ctx.fillStyle = skinAstro;
 ctx.beginPath();
 ctx.moveTo(-11, -438); ctx.lineTo(-10, -482); ctx.lineTo(10, -482); ctx.lineTo(11, -438);
 ctx.closePath(); ctx.fill();
-// Голова в профиль влево на том же уровне Y = -504
+// Голова в профиль влево на уровне Y = -504
 ctx.fillStyle = skinAstro;
 ctx.strokeStyle = dark ? '#3f3f46' : '#d4a373';
 ctx.lineWidth = 1.8;
@@ -1976,7 +2005,7 @@ var mirrorLineY = 760 * sc;
 drawFog(t, 145 * sc, mirrorLineY, 175 * sc, 560 * sc, 192, 38, 211, false);
 // Синий туман со звёздами справа
 drawFog(t, w - 150 * sc, mirrorLineY, 180 * sc, 560 * sc, 37, 99, 235, true);
-// СЛЕВА: Архитектор и его бесчувственный клон (нога к ноге)
+// СЛЕВА: Архитектор с тростью и его бесчувственный клон (нога к ноге)
 ctx.globalAlpha = 0.96;
 drawArchitect(t, 145 * sc, mirrorLineY, sc, false);
 ctx.globalAlpha = 0.72;
@@ -1985,7 +2014,7 @@ ctx.globalAlpha = 0.65;
 ctx.strokeStyle = '#f472b6';
 ctx.lineWidth = 1.6;
 ctx.beginPath(); ctx.moveTo(20, mirrorLineY); ctx.lineTo(270 * sc, mirrorLineY); ctx.stroke();
-// СПРАВА: Астро в идеальных пропорциях и его бесчувственный клон (нога к ноге)
+// СПРАВА: Астро с пришитой рукой и его бесчувственный клон (нога к ноге)
 ctx.globalAlpha = 0.96;
 drawAstroSide(t, w - 150 * sc, mirrorLineY, sc, false);
 ctx.globalAlpha = 0.72;
@@ -2003,3 +2032,4 @@ requestAnimationFrame(loop);
 </script>
 </body>
 </html>
+
