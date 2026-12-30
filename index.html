@@ -1836,77 +1836,42 @@ ctx.beginPath();
 ctx.moveTo(-51, -272); ctx.quadraticCurveTo(0, -264, 51, -272);
 ctx.lineTo(52, -250); ctx.quadraticCurveTo(0, -242, -52, -250);
 ctx.closePath(); ctx.fill();
-// Правая рука (дальняя) спокойно опущена
+// 1. ОБЕ РУКИ НАЧИНАЮТСЯ ВНУТРИ ПЛЕЧ И ВЫХОДЯТ ИЗ-ПОД ВОРОТНИКА-НАКИДКИ
+// Правая рука (дальняя, справа) — высунута из-под плаща и спокойно опущена
 ctx.fillStyle = '#090d16';
 ctx.strokeStyle = midStroke;
-ctx.lineWidth = 1.8;
+ctx.lineWidth = 2;
 ctx.beginPath();
-ctx.moveTo(46, -425); ctx.lineTo(66, -410); ctx.lineTo(68, -320); ctx.lineTo(64, -238);
-ctx.lineTo(48, -238); ctx.lineTo(46, -320);
-ctx.closePath(); ctx.fill(); ctx.stroke();
+ctx.moveTo(42, -415);
+ctx.lineTo(66, -402);
+ctx.lineTo(72, -320);
+ctx.lineTo(68, -238);
+ctx.lineTo(50, -238);
+ctx.lineTo(46, -320);
+ctx.lineTo(36, -395);
+ctx.closePath();
+ctx.fill();
+ctx.stroke();
 ctx.fillStyle = skinAstro;
-ctx.fillRect(49, -238, 14, 18);
-// Мантия-плащ накрывает оба плеча и струится вниз
-var hemWave = dark ? 0 : Math.sin(t * 2.0) * 8;
-var cloakGrad = ctx.createLinearGradient(-48, -445, 85, -20);
-cloakGrad.addColorStop(0, mainBlue);
-cloakGrad.addColorStop(0.55, deepBlue);
-cloakGrad.addColorStop(1, cloakDark);
-ctx.fillStyle = cloakGrad;
-ctx.strokeStyle = lightLine;
-ctx.lineWidth = 2.2;
-ctx.beginPath();
-ctx.moveTo(-46, -438);
-ctx.quadraticCurveTo(-66, -426, -64, -365);
-ctx.lineTo(-44, -370);
-ctx.lineTo(-34, -426);
-ctx.quadraticCurveTo(0, -416, 34, -428);
-ctx.lineTo(44, -360);
-ctx.lineTo(62, -360);
-ctx.quadraticCurveTo(86, -210, 90 + hemWave, -16);
-ctx.lineTo(32, -24);
-ctx.quadraticCurveTo(42, -215, 30, -425);
-ctx.quadraticCurveTo(0, -436, -46, -438);
-ctx.closePath();
-ctx.fill();
-ctx.stroke();
-// Воротник-пелерина на плечах
-ctx.fillStyle = mainBlue;
-ctx.strokeStyle = lightLine;
-ctx.lineWidth = 2;
-ctx.beginPath();
-ctx.moveTo(-48, -438);
-ctx.quadraticCurveTo(0, -424, 50, -436);
-ctx.quadraticCurveTo(70, -418, 68, -374);
-ctx.quadraticCurveTo(0, -356, -66, -376);
-ctx.quadraticCurveTo(-66, -420, -48, -438);
-ctx.closePath();
-ctx.fill();
-ctx.stroke();
-// Золотая застёжка на груди
-ctx.fillStyle = goldAcc;
-ctx.beginPath(); ctx.arc(-24, -382, 8, 0, 7); ctx.fill();
-ctx.beginPath();
-ctx.moveTo(-27, -374); ctx.lineTo(-21, -374); ctx.lineTo(-19, -352); ctx.lineTo(-29, -352);
-ctx.closePath(); ctx.fill();
-// Левая (ближняя) рука плотно прикреплена к плечу (-435) и опущена
+ctx.fillRect(51, -238, 16, 20);
+// Левая рука (ближняя, слева) — выходит из-под воротника-накидки и спокойно опущена
 ctx.fillStyle = '#090d16';
 ctx.strokeStyle = midStroke;
 ctx.lineWidth = 2;
 ctx.beginPath();
-ctx.moveTo(-46, -435);
-ctx.lineTo(-64, -420);
+ctx.moveTo(-42, -415);
+ctx.lineTo(-64, -402);
 ctx.lineTo(-68, -325);
 ctx.lineTo(-64, -238);
 ctx.lineTo(-46, -238);
 ctx.lineTo(-42, -325);
-ctx.lineTo(-34, -415);
+ctx.lineTo(-34, -395);
 ctx.closePath();
 ctx.fill();
 ctx.stroke();
 ctx.fillStyle = skinAstro;
 ctx.fillRect(-63, -238, 16, 20);
-// Ледяные шипы на предплечье
+// Ледяные шипы на предплечье (канон)
 ctx.fillStyle = dark ? 'rgba(148, 163, 184, 0.7)' : 'rgba(186, 230, 253, 0.92)';
 ctx.strokeStyle = '#ffffff';
 ctx.lineWidth = 1.2;
@@ -1920,6 +1885,44 @@ ctx.closePath();
 ctx.fill();
 ctx.stroke();
 }
+// 2. СВЕРХУ НА ПЛЕЧИ ЛОЖИТСЯ ПЛАЩ И ВОРОТНИК-НАКИДКА (прячут оба плеча под себя)
+var hemWave = dark ? 0 : Math.sin(t * 2.0) * 8;
+var cloakGrad = ctx.createLinearGradient(-48, -445, 85, -20);
+cloakGrad.addColorStop(0, mainBlue);
+cloakGrad.addColorStop(0.55, deepBlue);
+cloakGrad.addColorStop(1, cloakDark);
+ctx.fillStyle = cloakGrad;
+ctx.strokeStyle = lightLine;
+ctx.lineWidth = 2.2;
+ctx.beginPath();
+ctx.moveTo(-46, -438);
+ctx.quadraticCurveTo(0, -420, 48, -436);
+ctx.quadraticCurveTo(86, -220, 90 + hemWave, -16);
+ctx.lineTo(32, -24);
+ctx.quadraticCurveTo(42, -215, 30, -425);
+ctx.quadraticCurveTo(0, -436, -46, -438);
+ctx.closePath();
+ctx.fill();
+ctx.stroke();
+// Воротник-пелерина на плечах (полностью укрывает верх левого и правого плеча)
+ctx.fillStyle = mainBlue;
+ctx.strokeStyle = lightLine;
+ctx.lineWidth = 2.2;
+ctx.beginPath();
+ctx.moveTo(-48, -438);
+ctx.quadraticCurveTo(0, -424, 50, -436);
+ctx.quadraticCurveTo(72, -416, 70, -372);
+ctx.quadraticCurveTo(0, -354, -68, -374);
+ctx.quadraticCurveTo(-68, -418, -48, -438);
+ctx.closePath();
+ctx.fill();
+ctx.stroke();
+// Золотая застёжка на груди поверх воротника
+ctx.fillStyle = goldAcc;
+ctx.beginPath(); ctx.arc(-24, -382, 8, 0, 7); ctx.fill();
+ctx.beginPath();
+ctx.moveTo(-27, -374); ctx.lineTo(-21, -374); ctx.lineTo(-19, -352); ctx.lineTo(-29, -352);
+ctx.closePath(); ctx.fill();
 // Телесная шея
 ctx.fillStyle = skinAstro;
 ctx.beginPath();
@@ -2014,7 +2017,7 @@ ctx.globalAlpha = 0.65;
 ctx.strokeStyle = '#f472b6';
 ctx.lineWidth = 1.6;
 ctx.beginPath(); ctx.moveTo(20, mirrorLineY); ctx.lineTo(270 * sc, mirrorLineY); ctx.stroke();
-// СПРАВА: Астро с пришитой рукой и его бесчувственный клон (нога к ноге)
+// СПРАВА: Астро (плечи под воротником-накидкой) и его бесчувственный клон (нога к ноге)
 ctx.globalAlpha = 0.96;
 drawAstroSide(t, w - 150 * sc, mirrorLineY, sc, false);
 ctx.globalAlpha = 0.72;
@@ -2032,4 +2035,5 @@ requestAnimationFrame(loop);
 </script>
 </body>
 </html>
+
 
