@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>СТИХИЙНИКИ — Официальная энциклопедия вселенной</title>
+ <meta name="description" content="Стихийники и Звёздное Наследие — официальная энциклопедия вселенной: персонажи, боги Небесного Порядка, Грешники Семи-Архата и синдикаты Пур-Бриза.">
+<meta name="keywords" content="Стихийники, Звёздное Наследие, энциклопедия, Астро, Архитектор, Дракон, Арина, Пур-Бриз">
+<meta name="robots" content="index, follow">
   <style>
     * {
       box-sizing: border-box;
@@ -2097,7 +2100,51 @@ requestAnimationFrame(loop);
 requestAnimationFrame(loop);
 })();
 </script>
+
+
+<script>
+(function() {
+  var themes = {
+    'Дракон': { album: '11790543', track: '70023749', title: 'RADIO TAPOK — Монстр' }
+  };
+
+  var lastHero = '';
+  setInterval(function() {
+    var modal = document.querySelector('.modal.active, .modal[style*="display: flex"], .modal[style*="display: block"]');
+    var existing = document.getElementById('hero-yandex-theme');
+
+    if (!modal) {
+      lastHero = '';
+      if (existing) existing.remove();
+      return;
+    }
+
+    var titleEl = modal.querySelector('h2, .modal-title');
+    if (!titleEl) return;
+    var heroName = titleEl.textContent.trim();
+
+    if (heroName === lastHero) return;
+    lastHero = heroName;
+    if (existing) existing.remove();
+
+    var matchedKey = Object.keys(themes).find(function(k) {
+      return heroName.indexOf(k) !== -1;
+    });
+    if (!matchedKey) return;
+
+    var info = themes[matchedKey];
+    var box = document.createElement('div');
+    box.id = 'hero-yandex-theme';
+    box.style.cssText = 'margin-top:18px;padding:12px;border-radius:14px;background:rgba(15,15,24,0.85);border:1px solid rgba(255,255,255,0.1);';
+    box.innerHTML =
+      '<div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#a1a1aa;margin-bottom:8px;">✦ Официальная тема персонажа • ' + info.title + '</div>' +
+      '<iframe frameborder="0" allow="clipboard-write" style="border:none;width:100%;height:100px;border-radius:10px;display:block;" src="https://music.yandex.ru/iframe/album/' + info.album + '/track/' + info.track + '"></iframe>';
+
+    var bodyEl = modal.querySelector('.modal-body, .modal-content') || modal;
+    bodyEl.appendChild(box);
+  }, 250);
+})();
+</script>
 </body>
 </html>
-
 
