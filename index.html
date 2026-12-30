@@ -2101,7 +2101,7 @@ requestAnimationFrame(loop);
 })();
 </script>
 
- <script>
+<script>
 (function() {
   var themes = {
     'Дракон': { album: '11790543', track: '70023749', title: 'RADIO TAPOK — Монстр' },
@@ -2127,9 +2127,13 @@ requestAnimationFrame(loop);
     }
     if (!boxParent || boxParent === document.body) return;
 
-    // Берем ТОЛЬКО заголовок карточки с именем персонажа, а не весь текст биографии
-    var headingEl = boxParent.querySelector('h1, h2, h3');
-    var targetText = headingEl ? headingEl.textContent.trim() : boxParent.innerText.slice(0, 80);
+    // Собираем все заголовки и первые строки внутри открытой карточки героя
+    var headings = Array.from(boxParent.querySelectorAll('h1, h2, h3, [class*="name"], [class*="title"], [id*="Name"], [id*="Title"]'))
+      .map(function(el) { return el.textContent.trim(); })
+      .join(' | ');
+
+    // Берём либо заголовки карточки, либо самые первые 60 символов её текста (где всегда стоит имя героя)
+    var targetText = headings || boxParent.innerText.trim().slice(0, 60);
 
     var matchedKey = Object.keys(themes).find(function(k) {
       return targetText.indexOf(k) !== -1;
@@ -2160,5 +2164,6 @@ requestAnimationFrame(loop);
 </script>
 </body>
 </html>
+
 
 
