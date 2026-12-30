@@ -1781,6 +1781,94 @@ sections.insertBefore(wBox, sections.children.item(1));
 
     ctx.restore();
 
+        // Чёрная трость с короткой горизонтальной рукоятью, ярко-красной обводкой и сглаженными выступами
+    var caneTop = 136;
+    var caneBot = 430;
+    var redEdge = dark ? '#7f1d1d' : '#ff1e42';
+
+    ctx.save();
+    if (!dark) {
+      ctx.shadowColor = '#ff1e42';
+      ctx.shadowBlur = 11;
+    }
+
+    ctx.fillStyle = '#050508';
+    ctx.strokeStyle = redEdge;
+    ctx.lineWidth = 2.2;
+
+    // 1. Ствол трости с плавно сглаженными выступами
+    ctx.beginPath();
+    ctx.moveTo(2, caneTop);
+    ctx.lineTo(10, caneTop);
+
+    // Правая грань с плавно вытекающими острыми выступами
+    ctx.lineTo(10, 172);
+    ctx.quadraticCurveTo(11, 184, 24, 192);
+    ctx.quadraticCurveTo(11, 198, 10, 212);
+
+    ctx.lineTo(10, 256);
+    ctx.quadraticCurveTo(11, 265, 20, 271);
+    ctx.quadraticCurveTo(11, 276, 10, 288);
+
+    ctx.lineTo(10, 336);
+    ctx.quadraticCurveTo(11, 350, 26, 360);
+    ctx.quadraticCurveTo(11, 367, 9, 384);
+
+    // Острый наконечник у земли
+    ctx.lineTo(8, caneBot - 16);
+    ctx.quadraticCurveTo(7, caneBot - 4, 6, caneBot);
+    ctx.quadraticCurveTo(5, caneBot - 4, 4, caneBot - 16);
+
+    // Левая грань с асимметричными плавными выступами
+    ctx.lineTo(3, 396);
+    ctx.quadraticCurveTo(2, 387, -11, 380);
+    ctx.quadraticCurveTo(2, 374, 2, 360);
+
+    ctx.lineTo(2, 312);
+    ctx.quadraticCurveTo(2, 300, -15, 291);
+    ctx.quadraticCurveTo(2, 284, 2, 268);
+
+    ctx.lineTo(2, 226);
+    ctx.quadraticCurveTo(2, 217, -10, 211);
+    ctx.quadraticCurveTo(2, 205, 2, 190);
+
+    ctx.lineTo(2, caneTop);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // 2. Короткая горизонтальная рукоять (чёрная с алой обводкой и плавно заострёнными концами)
+    ctx.beginPath();
+    ctx.moveTo(-16, caneTop - 3);
+    ctx.quadraticCurveTo(-4, caneTop - 10, 6, caneTop - 10);
+    ctx.quadraticCurveTo(16, caneTop - 10, 28, caneTop - 3);
+    ctx.quadraticCurveTo(18, caneTop + 3, 10, caneTop + 3);
+    ctx.lineTo(2, caneTop + 3);
+    ctx.quadraticCurveTo(-6, caneTop + 3, -16, caneTop - 3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Тонкая алая энерго-линия вдоль оси трости
+    ctx.strokeStyle = redEdge;
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(6, caneTop + 5);
+    ctx.lineTo(6, caneBot - 18);
+    ctx.stroke();
+    ctx.restore();
+
+    // Ладонь лежит сверху на горизонтальной рукояти
+    ctx.fillStyle = skinCol;
+    ctx.strokeStyle = dark ? '#3f3f46' : '#b08968';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.ellipse(6, caneTop - 5, 11, 7.5, 0.05, 0, 7);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.restore();
+
     // Шея плотно втачана в воротник и голову
     ctx.fillStyle = skinCol;
     ctx.beginPath();
