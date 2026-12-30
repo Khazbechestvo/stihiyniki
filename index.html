@@ -2110,41 +2110,52 @@ requestAnimationFrame(loop);
 
   var lastHero = '';
   setInterval(function() {
-    var modal = document.querySelector('.modal.active, .modal[style*="display: flex"], .modal[style*="display: block"]');
     var existing = document.getElementById('hero-yandex-theme');
+    var navBtn = Array.from(document.querySelectorAll('button, a, span')).find(function(el) {
+      return el.offsetParent !== null && (el.textContent.indexOf('Пред.') !== -1 || el.textContent.indexOf('Вернуться ко всем') !== -1);
+    });
 
-    if (!modal) {
+    if (!navBtn) {
       lastHero = '';
       if (existing) existing.remove();
       return;
     }
 
-    var titleEl = modal.querySelector('h2, .modal-title');
-    if (!titleEl) return;
-    var heroName = titleEl.textContent.trim();
+    var boxParent = navBtn.parentElement;
+    while (boxParent && boxParent !== document.body && boxParent.innerText.length < 150) {
+      boxParent = boxParent.parentElement;
+    }
+    if (!boxParent || boxParent === document.body) return;
 
-    if (heroName === lastHero) return;
-    lastHero = heroName;
-    if (existing) existing.remove();
-
+    var fullText = boxParent.innerText;
     var matchedKey = Object.keys(themes).find(function(k) {
-      return heroName.indexOf(k) !== -1;
+      return fullText.indexOf(k) !== -1;
     });
-    if (!matchedKey) return;
+
+    if (!matchedKey) {
+      lastHero = '';
+      if (existing) existing.remove();
+      return;
+    }
+
+    if (matchedKey === lastHero && existing) return;
+    lastHero = matchedKey;
+    if (existing) existing.remove();
 
     var info = themes[matchedKey];
     var box = document.createElement('div');
     box.id = 'hero-yandex-theme';
-    box.style.cssText = 'margin-top:18px;padding:12px;border-radius:14px;background:rgba(15,15,24,0.85);border:1px solid rgba(255,255,255,0.1);';
+    box.style.cssText = 'margin-top:18px;padding:12px;border-radius:14px;background:rgba(15,15,24,0.9);border:1px solid rgba(255,255,255,0.12);';
+     var domain = 'https://' + 'music.yandex.' + 'ru/iframe/album/';
     box.innerHTML =
       '<div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#a1a1aa;margin-bottom:8px;">✦ Официальная тема персонажа • ' + info.title + '</div>' +
-      '<iframe frameborder="0" allow="clipboard-write" style="border:none;width:100%;height:100px;border-radius:10px;display:block;" src="https://music.yandex.ru/iframe/album/' + info.album + '/track/' + info.track + '"></iframe>';
+      '<iframe frameborder="0" allow="clipboard-write" style="border:none;width:100%;height:100px;border-radius:10px;display:block;" src="' + domain + info.album + '/track/' + info.track + '"></iframe>';
 
-    var bodyEl = modal.querySelector('.modal-body, .modal-content') || modal;
-    bodyEl.appendChild(box);
-  }, 250);
+    boxParent.appendChild(box);
+  }, 300);
 })();
 </script>
 </body>
 </html>
+
 
