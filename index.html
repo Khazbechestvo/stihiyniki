@@ -1690,11 +1690,6 @@ sections.insertBefore(wBox, sections.children.item(1));
     ctx.fillStyle = skinCol;
     ctx.fillRect(-81, -235, 16, 20);
 
-        // Правая рука с чёрной тростью, ярко-красной обводкой и плавно сглаженными острыми выступами
-    ctx.save();
-    ctx.translate(60, -430);
-    ctx.rotate(dark ? 0 : Math.sin(t * 1.4) * 0.02);
-
     // Рукав пиджака
     ctx.fillStyle = suitGrad;
     ctx.strokeStyle = strokeMain;
