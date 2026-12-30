@@ -1822,7 +1822,26 @@ ctx.closePath(); ctx.fill(); ctx.stroke();
 // Верхняя часть корпуса
 ctx.save();
 ctx.translate(0, br);
-// Туника под плащом
+// СЛОЙ 1 (ЗАДНИЙ): Длинный синий плащ идёт ЗА СПИНОЙ, чтобы правая рука была видна поверх него!
+var hemWave = dark ? 0 : Math.sin(t * 2.0) * 8;
+var cloakGrad = ctx.createLinearGradient(-48, -445, 95, -20);
+cloakGrad.addColorStop(0, mainBlue);
+cloakGrad.addColorStop(0.55, deepBlue);
+cloakGrad.addColorStop(1, cloakDark);
+ctx.fillStyle = cloakGrad;
+ctx.strokeStyle = lightLine;
+ctx.lineWidth = 2.2;
+ctx.beginPath();
+ctx.moveTo(-46, -438);
+ctx.quadraticCurveTo(0, -420, 48, -436);
+ctx.quadraticCurveTo(92, -220, 96 + hemWave, -16);
+ctx.lineTo(36, -24);
+ctx.quadraticCurveTo(46, -215, 30, -425);
+ctx.quadraticCurveTo(0, -436, -46, -438);
+ctx.closePath();
+ctx.fill();
+ctx.stroke();
+// СЛОЙ 2: Туника под ошейником
 ctx.fillStyle = dark ? '#1e293b' : '#dbeafe';
 ctx.strokeStyle = midStroke;
 ctx.lineWidth = 1.8;
@@ -1836,25 +1855,25 @@ ctx.beginPath();
 ctx.moveTo(-51, -272); ctx.quadraticCurveTo(0, -264, 51, -272);
 ctx.lineTo(52, -250); ctx.quadraticCurveTo(0, -242, -52, -250);
 ctx.closePath(); ctx.fill();
-// 1. ОБЕ РУКИ НАЧИНАЮТСЯ ВНУТРИ ПЛЕЧ И ВЫХОДЯТ ИЗ-ПОД ВОРОТНИКА-НАКИДКИ
-// Правая рука (дальняя, справа) — высунута из-под плаща и спокойно опущена
+// СЛОЙ 3: ОБЕ РУКИ ВЫСУНУТЫ ПОВЕРХ ЗАДНЕГО ПЛАЩА, А ИХ ПЛЕЧИ ПРЯЧУТСЯ ПОД ОШЕЙНИК!
+// Правая рука (справа) — высунута из-за плаща наружу и спокойно опущена
 ctx.fillStyle = '#090d16';
 ctx.strokeStyle = midStroke;
 ctx.lineWidth = 2;
 ctx.beginPath();
 ctx.moveTo(42, -415);
-ctx.lineTo(66, -402);
-ctx.lineTo(72, -320);
-ctx.lineTo(68, -238);
-ctx.lineTo(50, -238);
-ctx.lineTo(46, -320);
+ctx.lineTo(68, -402);
+ctx.lineTo(74, -320);
+ctx.lineTo(70, -238);
+ctx.lineTo(52, -238);
+ctx.lineTo(48, -320);
 ctx.lineTo(36, -395);
 ctx.closePath();
 ctx.fill();
 ctx.stroke();
 ctx.fillStyle = skinAstro;
-ctx.fillRect(51, -238, 16, 20);
-// Левая рука (ближняя, слева) — выходит из-под воротника-накидки и спокойно опущена
+ctx.fillRect(53, -238, 16, 20);
+// Левая рука (слева) — выходит из-под ошейника и спокойно опущена
 ctx.fillStyle = '#090d16';
 ctx.strokeStyle = midStroke;
 ctx.lineWidth = 2;
@@ -1871,7 +1890,7 @@ ctx.fill();
 ctx.stroke();
 ctx.fillStyle = skinAstro;
 ctx.fillRect(-63, -238, 16, 20);
-// Ледяные шипы на предплечье (канон)
+// Ледяные шипы на левом предплечье
 ctx.fillStyle = dark ? 'rgba(148, 163, 184, 0.7)' : 'rgba(186, 230, 253, 0.92)';
 ctx.strokeStyle = '#ffffff';
 ctx.lineWidth = 1.2;
@@ -1885,26 +1904,7 @@ ctx.closePath();
 ctx.fill();
 ctx.stroke();
 }
-// 2. СВЕРХУ НА ПЛЕЧИ ЛОЖИТСЯ ПЛАЩ И ВОРОТНИК-НАКИДКА (прячут оба плеча под себя)
-var hemWave = dark ? 0 : Math.sin(t * 2.0) * 8;
-var cloakGrad = ctx.createLinearGradient(-48, -445, 85, -20);
-cloakGrad.addColorStop(0, mainBlue);
-cloakGrad.addColorStop(0.55, deepBlue);
-cloakGrad.addColorStop(1, cloakDark);
-ctx.fillStyle = cloakGrad;
-ctx.strokeStyle = lightLine;
-ctx.lineWidth = 2.2;
-ctx.beginPath();
-ctx.moveTo(-46, -438);
-ctx.quadraticCurveTo(0, -420, 48, -436);
-ctx.quadraticCurveTo(86, -220, 90 + hemWave, -16);
-ctx.lineTo(32, -24);
-ctx.quadraticCurveTo(42, -215, 30, -425);
-ctx.quadraticCurveTo(0, -436, -46, -438);
-ctx.closePath();
-ctx.fill();
-ctx.stroke();
-// Воротник-пелерина на плечах (полностью укрывает верх левого и правого плеча)
+// СЛОЙ 4 (ПЕРЕДНИЙ): Воротник-ошейник на плечах (накрывает верх обоих плеч поверх рук!)
 ctx.fillStyle = mainBlue;
 ctx.strokeStyle = lightLine;
 ctx.lineWidth = 2.2;
@@ -1917,7 +1917,7 @@ ctx.quadraticCurveTo(-68, -418, -48, -438);
 ctx.closePath();
 ctx.fill();
 ctx.stroke();
-// Золотая застёжка на груди поверх воротника
+// Золотая застёжка на груди поверх ошейника
 ctx.fillStyle = goldAcc;
 ctx.beginPath(); ctx.arc(-24, -382, 8, 0, 7); ctx.fill();
 ctx.beginPath();
@@ -2017,7 +2017,7 @@ ctx.globalAlpha = 0.65;
 ctx.strokeStyle = '#f472b6';
 ctx.lineWidth = 1.6;
 ctx.beginPath(); ctx.moveTo(20, mirrorLineY); ctx.lineTo(270 * sc, mirrorLineY); ctx.stroke();
-// СПРАВА: Астро (плечи под воротником-накидкой) и его бесчувственный клон (нога к ноге)
+// СПРАВА: Астро (обе руки высунуты из-за плаща, плечи под ошейником) и его бесчувственный клон
 ctx.globalAlpha = 0.96;
 drawAstroSide(t, w - 150 * sc, mirrorLineY, sc, false);
 ctx.globalAlpha = 0.72;
