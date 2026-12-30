@@ -2155,7 +2155,61 @@ requestAnimationFrame(loop);
   }, 300);
 })();
 </script>
+
+<script>
+(function() {
+  var themes = {
+    'Дракон': { album: '11790543', track: '70023749', title: 'RADIO TAPOK — Монстр' },
+    'Арина': { album: '1566044', track: '29146016', title: 'Дима Билан — Невозможное возможно' }
+  };
+
+  var lastHero = '';
+  setInterval(function() {
+    var existing = document.getElementById('hero-yandex-theme');
+    var navBtn = Array.from(document.querySelectorAll('button, a, span')).find(function(el) {
+      return el.offsetParent !== null && (el.textContent.indexOf('Пред.') !== -1 || el.textContent.indexOf('Вернуться ко всем') !== -1);
+    });
+
+    if (!navBtn) {
+      lastHero = '';
+      if (existing) existing.remove();
+      return;
+    }
+
+    var boxParent = navBtn.parentElement;
+    while (boxParent && boxParent !== document.body && boxParent.innerText.length < 150) {
+      boxParent = boxParent.parentElement;
+    }
+    if (!boxParent || boxParent === document.body) return;
+
+    var fullText = boxParent.innerText;
+    var matchedKey = Object.keys(themes).find(function(k) {
+      return fullText.indexOf(k) !== -1;
+    });
+
+    if (!matchedKey) {
+      lastHero = '';
+      if (existing) existing.remove();
+      return;
+    }
+
+    if (matchedKey === lastHero && existing) return;
+    lastHero = matchedKey;
+    if (existing) existing.remove();
+
+    var info = themes[matchedKey];
+    var box = document.createElement('div');
+    box.id = 'hero-yandex-theme';
+    box.style.cssText = 'margin-top:18px;padding:12px;border-radius:14px;background:rgba(15,15,24,0.9);border:1px solid rgba(255,255,255,0.12);';
+    var domain = 'https://' + 'music.yandex.' + 'ru/iframe/album/';
+    box.innerHTML =
+      '<div style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#a1a1aa;margin-bottom:8px;">✦ Официальная тема персонажа • ' + info.title + '</div>' +
+      '<iframe frameborder="0" allow="clipboard-write" style="border:none;width:100%;height:100px;border-radius:10px;display:block;" src="' + domain + info.album + '/track/' + info.track + '"></iframe>';
+
+    boxParent.appendChild(box);
+  }, 300);
+})();
+</script>
 </body>
 </html>
-
 
