@@ -476,29 +476,49 @@
     <div id="dossier-content"></div>
   </div>
 
-  <script>
-    const icons = {
-      dragon: `<svg viewBox="0 0 100 100"><path d="M64 8L55 15l13-2-10 7c-7-2-16-2-23 2l-7 3 5 3h8l-5 4h9c8 1 17 4 20 10l6-2-4 6 6 1-6 4c-6 6-19 8-29 11l-6-3 3 6-7 2 6 3c-3 6 3 13 14 15 12 2 24-2 33-9l7 3-5-7 6-5-9 2c-9 6-20 8-30 7-7-1-9-4-6-8 4-4 15-5 24-10 10-6 14-17 8-26-4-7-11-10-17-12z"/><path d="M52 38l-10 6-6-2 4 4-5 2h6l-2 4 6-5 9-5zm2 25l10 6 6-2-4 4 5 2h-6l2 4-6-5-9-5z"/></svg>`,
-      feather: `<svg viewBox="0 0 100 100"><path d="M84 14C62 15 38 30 24 54l-10 30 6 2 10-22c19-4 40-20 54-50zM38 56c10-14 24-24 38-28-10 14-24 24-38 28z"/><path d="M16 42c10-8 22-12 34-12-10 4-20 10-28 18l-6-6zm44 32c10-6 18-14 24-24-4 12-12 22-22 28l-2-4z" opacity="0.75"/></svg>`,
-      star: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="3" opacity="0.45"/><path d="M50 6l9 33 33 9-33 9-9 33-9-33-33-9 33-9z"/><path d="M50 22l5 21 21 5-21 5-5 21-5-21-21-5 21-5z" opacity="0.6"/></svg>`,
-      lightning: `<svg viewBox="0 0 100 100"><path d="M50 8l6 10v44h10l-4 8H54v18h-8V70H38l-4-8h10V18l6-10z"/><path d="M28 24L16 46h12l-4 22 14-24H26l2-20zm44 0l12 22H72l4 22-14-24h12l-2-20z" opacity="0.8"/></svg>`,
-      shield: `<svg viewBox="0 0 100 100"><path d="M50 8L16 22v28c0 24 15 41 34 45 19-4 34-21 34-45V22L50 8zm0 10l24 10v22c0 18-10 31-24 35-14-4-24-17-24-35V28l24-10z"/><path d="M46 28h8v16h16v8H54v22h-8V52H30v-8h16V28z"/></svg>`,
-      cube: `<svg viewBox="0 0 100 100"><path d="M50 10L14 30v40l36 20 36-20V30L50 10zm0 9l26 14-26 14-26-14 26-14zm-28 21l24 13v27L22 67V40zm56 27L54 80V53l24-13v27z"/><circle cx="50" cy="33" r="3.5"/><circle cx="34" cy="54" r="3"/><circle cx="34" cy="64" r="3"/><circle cx="66" cy="52" r="3"/><circle cx="66" cy="60" r="3"/><circle cx="66" cy="68" r="3"/></svg>`,
-      fang: `<svg viewBox="0 0 100 100"><path d="M24 14l62 62-8 8-62-62 8-8zm52 0l8 8-62 62-8-8 62-62z"/><path d="M18 28c8-10 18-16 30-18L30 40c-6-4-10-8-12-12zm64 0c-8-10-18-16-30-18l18 30c6-4 10-8 12-12z"/></svg>`,
-      pistol: `<svg viewBox="0 0 100 100"><path d="M14 30h66v6h8v6h-8v6H54l-6 14H36l-8 24H12l11-40H14V30zm34 18h-8l-3 8h8l3-8z"/><path d="M20 35h44v3H20v-3zm-2 24h8v3h-8v-3zm-2 7h8v3h-8v-3z" opacity="0.5"/></svg>`,
-      heartChain: `<svg viewBox="0 0 100 100"><path d="M50 86S14 62 14 35c0-12 9-21 21-21 6 0 12 3 15 8 3-5 9-8 15-8 12 0 21 9 21 21 0 27-36 51-36 51z"/><path d="M8 46h84v8H8v-8zm14-4h10v16H22V42zm23 0h10v16H45V42zm23 0h10v16H68V42z"/><path d="M88 42l10 8-10 8V42z"/></svg>`,
-      tower: `<svg viewBox="0 0 100 100"><path d="M46 30h8l16 60h-9l-3-16H42l-3 16h-9l16-60zm4 12l-5 20h10l-5-20z"/><path d="M36 52h28v4H36v-4zm-4 14h36v4H32v-4z"/><circle cx="50" cy="22" r="6"/><path d="M30 12c-8 7-8 16 0 23l4-4c-5-5-5-10 0-15l-4-4zm40 0l-4 4c5 5 5 10 0 15l4 4c8-7 8-16 0-23z"/><path d="M20 6c-12 11-12 25 0 36l4-4c-9-9-9-19 0-28l-4-4zm60 0l-4 4c9 9 9 19 0 28l4 4c12-11 12-25 0-36z" opacity="0.75"/></svg>`,
-      gauntlet: `<svg viewBox="0 0 100 100"><path d="M30 14h40l8 24-6 20v30H28V58l-6-20 8-24zm6 8v10h28V22H36zm-2 16v10h32V38H34zm2 16v10h28V54H36zm2 16v12h24V70H38z"/><circle cx="34" cy="27" r="2"/><circle cx="66" cy="27" r="2"/><circle cx="34" cy="59" r="2"/><circle cx="66" cy="59" r="2"/></svg>`,
-      spike: `<svg viewBox="0 0 100 100"><path d="M34 8h32l-7 26 10 9-19 51-19-51 10-9-7-26z"/><path d="M44 16h12l-3 20 5 5-8 34-8-34 5-5-3-20z" opacity="0.55"/><path d="M22 24l8 4-4 12-8-4 4-12zm56 0l4 12-8 4-4-12 8-4z"/></svg>`,
-      tentacles: `<svg viewBox="0 0 100 100"><path d="M50 12c-9 20-4 48-24 76h11c15-22 13-44 13-58 0 14-2 36 13 58h11C54 60 59 32 50 12z"/><path d="M22 26c-7 18-2 40-15 60h9c11-18 9-38 6-60zm56 0c-3 22-5 42 6 60h9c-13-20-8-42-15-60z"/><circle cx="44" cy="48" r="2.5"/><circle cx="56" cy="56" r="2.5"/><circle cx="42" cy="68" r="2.5"/><circle cx="58" cy="74" r="2.5"/></svg>`,
-      puppetCross: `<svg viewBox="0 0 100 100"><path d="M18 16h64v8H54v64h-8V24H18v-8zm10 8v36h-3V24h3zm44 0v36h-3V24h3zm-22 0v42h-2V24h2z"/><circle cx="27" cy="66" r="7"/><circle cx="73" cy="66" r="7"/><path d="M40 66h20v16c0 6-4 10-10 10s-10-4-10-10V66z"/></svg>`,
-      antlers: `<svg viewBox="0 0 100 100"><path d="M32 10l4 20-12-8-4 6 16 14v16h28V42l16-14-4-6-12 8 4-20h-8l-4 24H44l-4-24h-8z"/><path d="M36 58h28l-4 14h-6l-4 16-4-16h-6l-4-14zm8 4a3 3 0 100 6 3 3 0 000-6zm12 0a3 3 0 100 6 3 3 0 000-6z"/></svg>`,
-      shadowHand: `<svg viewBox="0 0 100 100"><path d="M24 88V42l8-22 6 2-4 20h6V14l8-2v30h6V16l8 2v26h6l4-18 6 4-6 26v32H24z"/><path d="M36 54h28v4H36v-4zm4 10h20v4H40v-4zm4 10h12v4H44v-4z" opacity="0.55"/></svg>`,
-      brokenHeart: `<svg viewBox="0 0 100 100"><path d="M34 10l6 8 10-8 10 8 6-8v12H34V10z"/><path d="M46 28C42 22 36 20 30 20c-10 0-18 8-18 18 0 24 34 48 34 48l-4-22 8-12-6-12 2-12zm8 0l-2 12 6 12-8 12 4 22s34-24 34-48c0-10-8-18-18-18-6 0-12 2-16 8z"/></svg>`,
-      eyeCube: `<svg viewBox="0 0 100 100"><path d="M50 12L10 84h80L50 12zm0 26c13 0 24 13 24 13s-11 13-24 13-24-13-24-13 11-13 24-13zm0 6a7 7 0 100 14 7 7 0 000-14z"/><path d="M8 34h16v4H8v-4zm68 24h16v4H76v-4zM14 70h12v3H14v-3z" opacity="0.7"/></svg>`,
-      mask: `<svg viewBox="0 0 100 100"><path d="M22 14c18 6 38 6 56 0v34c0 20-12 32-28 36-16-4-28-16-28-36V14zm14 22a6 6 0 100 12 6 6 0 000-12zm28 0a6 6 0 100 12 6 6 0 000-12zm-26 24c6 8 18 8 24 0H38z"/><path d="M14 82L86 18l4 4L18 86l-4-4z"/></svg>`
-    };
+ <script>
+(function() {
+  if (typeof icons === 'undefined' || typeof characters === 'undefined') return;
 
+  const newIcons = {
+    dragon: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.45"/><circle cx="50" cy="50" r="36" stroke="currentColor" stroke-width="0.8" opacity="0.25"/><path d="M62 12L53 20l13-3-10 8c-8-3-18-3-26 2l-8 4 6 3h9l-6 5h10c9 1 19 5 22 12l7-2-5 7 7 1-7 5c-7 7-21 9-32 13l-7-4 4 7-8 3 7 3c-3 7 4 15 16 17 14 2 27-2 37-10l8 3-6-8 7-6-10 2c-10 7-22 9-34 8-8-1-10-5-7-9 5-5 17-6 27-11 11-7 16-19 9-29-4-8-12-11-19-14z" fill="currentColor"/><path d="M50 38l-11 7-7-2 5 5-6 2h7l-2 5 7-6 10-6zm3 27l11 7 7-2-5 5 6 2h-7l2 5-7-6-10-6z" fill="#050508" opacity="0.7"/></svg>`,
+    star: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="43" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><circle cx="50" cy="50" r="32" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/><path d="M50 6l9 35 35 9-35 9-9 35-9-35-35-9 35-9z" fill="currentColor"/><path d="M50 22l5 23 23 5-23 5-5 23-5-23-23-5 23-5z" fill="#050508" opacity="0.45"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg>`,
+    lightning: `<svg viewBox="0 0 100 100" fill="none"><polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="currentColor" stroke-width="1.4" opacity="0.4"/><path d="M50 10l7 11v43h11l-4 9H54v17h-8V73H36l-4-9h11V21l7-11z" fill="currentColor"/><path d="M27 25L15 47h12l-4 22 14-24H25l2-20zm46 0l12 22H73l4 22-14-24h12l-2-20z" fill="currentColor" opacity="0.75"/></svg>`,
+    shield: `<svg viewBox="0 0 100 100" fill="none"><path d="M50 8L16 22v28c0 24 15 41 34 45 19-4 34-21 34-45V22L50 8z" stroke="currentColor" stroke-width="2.5" fill="currentColor" fill-opacity="0.18"/><path d="M50 16l26 11v23c0 19-11 32-26 36-15-4-26-17-26-36V27l26-11z" stroke="currentColor" stroke-width="1.5"/><path d="M46 28h8v16h16v8H54v22h-8V52H30v-8h16V28z" fill="currentColor"/></svg>`,
+    cube: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="43" stroke="currentColor" stroke-width="1.2" opacity="0.35"/><path d="M50 12L16 31v38l34 19 34-19V31L50 12z" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.16"/><path d="M50 12v38m0 0L16 31m34 19l34-19m-34 19v38" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="31" r="3.5" fill="currentColor"/><circle cx="33" cy="53" r="3" fill="currentColor"/><circle cx="33" cy="64" r="3" fill="currentColor"/><circle cx="67" cy="51" r="3" fill="currentColor"/><circle cx="67" cy="60" r="3" fill="currentColor"/><circle cx="67" cy="69" r="3" fill="currentColor"/></svg>`,
+    fang: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="41" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.45"/><path d="M24 14l62 62-8 8-62-62 8-8zm52 0l8 8-62 62-8-8 62-62z" fill="currentColor"/><path d="M18 28c8-10 18-16 30-18L30 40c-6-4-10-8-12-12zm64 0c-8-10-18-16-30-18l18 30c6-4 10-8 12-12z" fill="currentColor" opacity="0.8"/><circle cx="50" cy="50" r="7" fill="#050508" stroke="currentColor" stroke-width="2"/></svg>`,
+    pistol: `<svg viewBox="0 0 100 100" fill="none"><rect x="12" y="18" width="76" height="64" rx="14" stroke="currentColor" stroke-width="1.3" opacity="0.35"/><path d="M16 31h64v6h8v6h-8v6H54l-6 14H36l-8 23H13l11-39H16V31zm32 18h-8l-3 8h8l3-8z" fill="currentColor"/><path d="M22 36h42v3H22v-3z" fill="#050508" opacity="0.5"/></svg>`,
+    heartChain: `<svg viewBox="0 0 100 100" fill="none"><path d="M50 86S14 62 14 35c0-12 9-21 21-21 6 0 12 3 15 8 3-5 9-8 15-8 12 0 21 9 21 21 0 27-36 51-36 51z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.4"/><path d="M8 46h84v8H8v-8zm14-4h10v16H22V42zm23 0h10v16H45V42zm23 0h10v16H68V42z" fill="currentColor"/><path d="M88 42l10 8-10 8V42z" fill="currentColor"/></svg>`,
+    tower: `<svg viewBox="0 0 100 100" fill="none"><path d="M46 30h8l16 60h-9l-3-16H42l-3 16h-9l16-60zm4 12l-5 20h10l-5-20z" fill="currentColor"/><path d="M36 52h28v4H36v-4zm-4 14h36v4H32v-4z" fill="currentColor"/><circle cx="50" cy="21" r="6" fill="currentColor"/><path d="M30 12c-8 7-8 16 0 23l4-4c-5-5-5-10 0-15l-4-4zm40 0l-4 4c5 5 5 10 0 15l4 4c8-7 8-16 0-23z" fill="currentColor"/><path d="M20 6c-12 11-12 25 0 36l4-4c-9-9-9-19 0-28l-4-4zm60 0l-4 4c9 9 9 19 0 28l4 4c12-11 12-25 0-36z" fill="currentColor" opacity="0.65"/></svg>`,
+    gauntlet: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="43" stroke="currentColor" stroke-width="1.3" opacity="0.35"/><path d="M30 14h40l8 24-6 20v30H28V58l-6-20 8-24z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.2"/><path d="M35 22h30v10H35zm-2 16h34v10H33zm2 16h30v10H35zm2 16h26v12H37z" fill="currentColor"/></svg>`,
+    spike: `<svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 92,50 50,96 8,50" stroke="currentColor" stroke-width="1.4" opacity="0.4"/><path d="M34 8h32l-7 26 10 9-19 51-19-51 10-9-7-26z" fill="currentColor"/><path d="M44 16h12l-3 20 5 5-8 34-8-34 5-5-3-20z" fill="#050508" opacity="0.45"/></svg>`,
+    tentacles: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1.4" opacity="0.35"/><path d="M50 12c-9 20-4 48-24 76h11c15-22 13-44 13-58 0 14-2 36 13 58h11C54 60 59 32 50 12z" fill="currentColor"/><path d="M22 26c-7 18-2 40-15 60h9c11-18 9-38 6-60zm56 0c-3 22-5 42 6 60h9c-13-20-8-42-15-60z" fill="currentColor" opacity="0.8"/></svg>`,
+    puppetCross: `<svg viewBox="0 0 100 100" fill="none"><path d="M18 16h64v8H54v64h-8V24H18v-8z" fill="currentColor"/><path d="M27 24v36M73 24v36M50 24v42" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><circle cx="27" cy="66" r="7" fill="currentColor"/><circle cx="73" cy="66" r="7" fill="currentColor"/><path d="M40 66h20v16c0 6-4 10-10 10s-10-4-10-10V66z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2"/></svg>`,
+    antlers: `<svg viewBox="0 0 100 100" fill="none"><path d="M32 10l4 20-12-8-4 6 16 14v16h28V42l16-14-4-6-12 8 4-20h-8l-4 24H44l-4-24h-8z" fill="currentColor"/><path d="M36 58h28l-4 14h-6l-4 16-4-16h-6l-4-14z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/><circle cx="44" cy="65" r="3" fill="currentColor"/><circle cx="56" cy="65" r="3" fill="currentColor"/></svg>`,
+    shadowHand: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="24" r="16" stroke="currentColor" stroke-width="1.5" opacity="0.45"/><path d="M24 88V42l8-22 6 2-4 20h6V14l8-2v30h6V16l8 2v26h6l4-18 6 4-6 26v32H24z" fill="currentColor"/></svg>`,
+    brokenHeart: `<svg viewBox="0 0 100 100" fill="none"><path d="M34 10l6 8 10-8 10 8 6-8v12H34V10z" fill="currentColor"/><path d="M46 28C42 22 36 20 30 20c-10 0-18 8-18 18 0 24 34 48 34 48l-4-22 8-12-6-12 2-12zm8 0l-2 12 6 12-8 12 4 22s34-24 34-48c0-10-8-18-18-18-6 0-12 2-16 8z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.2"/></svg>`,
+    eyeCube: `<svg viewBox="0 0 100 100" fill="none"><polygon points="50,10 90,84 10,84" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.16"/><path d="M26 51s11-13 24-13 24 13 24 13-11 13-24 13-24-13-24-13z" stroke="currentColor" stroke-width="2" fill="#050508"/><circle cx="50" cy="51" r="7" fill="currentColor"/><path d="M8 34h16v4H8v-4zm68 24h16v4H76v-4z" fill="currentColor" opacity="0.7"/></svg>`,
+    mask: `<svg viewBox="0 0 100 100" fill="none"><path d="M22 14c18 6 38 6 56 0v34c0 20-12 32-28 36-16-4-28-16-28-36V14z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.4"/><circle cx="36" cy="42" r="5" fill="currentColor"/><circle cx="64" cy="42" r="5" fill="currentColor"/><path d="M38 60c6 8 18 8 24 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M14 82L86 18" stroke="currentColor" stroke-width="3"/></svg>`
+  };
+
+  Object.assign(icons, newIcons);
+
+  const charIconMap = {
+    dragon: newIcons.dragon, arina: newIcons.heartChain, astro: newIcons.star,
+    lonard: newIcons.lightning, defender: newIcons.shield, mal: newIcons.cube,
+    roy: newIcons.fang, part: newIcons.pistol, liliya: newIcons.heartChain,
+    fizzarolli: newIcons.tower, vasiliy: newIcons.gauntlet, reki: newIcons.tentacles,
+    kirena: newIcons.shadowHand, puppeteer: newIcons.puppetCross, wendigo: newIcons.antlers,
+    norden: newIcons.brokenHeart, omler: newIcons.spike, architect: newIcons.eyeCube,
+    maestro: newIcons.mask
+  };
+
+  characters.forEach(function(c) {
+    if (charIconMap[c.id]) c.icon = charIconMap[c.id];
+  });
+
+  if (typeof renderCards === 'function') renderCards();
+})();
        const characters = [
       {
         id: "dragon",
