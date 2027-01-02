@@ -478,8 +478,7 @@
 
  <script>
 window.addEventListener('load', function() {
-  if (typeof icons === 'undefined' || typeof characters === 'undefined') return;
-
+ if (typeof icons === 'undefined') return;
   const newIcons = {
     dragon: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.45"/><circle cx="50" cy="50" r="36" stroke="currentColor" stroke-width="0.8" opacity="0.25"/><path d="M62 12L53 20l13-3-10 8c-8-3-18-3-26 2l-8 4 6 3h9l-6 5h10c9 1 19 5 22 12l7-2-5 7 7 1-7 5c-7 7-21 9-32 13l-7-4 4 7-8 3 7 3c-3 7 4 15 16 17 14 2 27-2 37-10l8 3-6-8 7-6-10 2c-10 7-22 9-34 8-8-1-10-5-7-9 5-5 17-6 27-11 11-7 16-19 9-29-4-8-12-11-19-14z" fill="currentColor"/><path d="M50 38l-11 7-7-2 5 5-6 2h7l-2 5 7-6 10-6zm3 27l11 7 7-2-5 5 6 2h-7l2 5-7-6-10-6z" fill="#050508" opacity="0.7"/></svg>`,
     star: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="43" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><circle cx="50" cy="50" r="32" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65"/><path d="M50 6l9 35 35 9-35 9-9 35-9-35-35-9 35-9z" fill="currentColor"/><path d="M50 22l5 23 23 5-23 5-5 23-5-23-23-5 23-5z" fill="#050508" opacity="0.45"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg>`,
