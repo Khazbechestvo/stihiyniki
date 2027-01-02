@@ -477,7 +477,7 @@
   </div>
 
  <script>
-(function() {
+window.addEventListener('load', function() {
   if (typeof icons === 'undefined' || typeof characters === 'undefined') return;
 
   const newIcons = {
@@ -518,9 +518,13 @@
   });
 
   if (typeof renderCards === 'function') renderCards();
-})();
+});
 </script> 
-   const characters = [
+</body>
+</html>
+
+<script>
+const characters = [
       {
         id: "dragon",
         name: "Дракон",
