@@ -3,418 +3,1514 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>СТИХИЙНИКИ — От Бездны до Небес</title>
+  <title>СТИХИЙНИКИ — Официальная энциклопедия вселенной</title>
+ <meta name="description" content="Стихийники и Звёздное Наследие — официальная энциклопедия вселенной: персонажи, боги Небесного Порядка, Грешники Семи-Архата и синдикаты Пур-Бриза.">
+<meta name="keywords" content="Стихийники, Звёздное Наследие, энциклопедия, Астро, Архитектор, Дракон, Арина, Пур-Бриз">
+<meta name="robots" content="index, follow">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-    :root { --theme-color: #a855f7; --theme-glow: rgba(168, 85, 247, 0.35); }
-    body { background: #050508; color: #f1f5f9; min-height: 100vh; overflow-x: hidden; padding-bottom: 90px; }
-    #universe-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
-
-    /* Верхняя панель навигации */
-    .top-nav {
-      position: sticky; top: 0; z-index: 100;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
-      padding: 14px 32px; background: rgba(7, 7, 13, 0.78); backdrop-filter: blur(16px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
-    .nav-brand { font-weight: 900; letter-spacing: 3px; font-size: 1.05rem; color: #fff; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
-    .nav-brand span { color: var(--theme-color); }
-    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
-    .nav-link {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #94a3b8; padding: 8px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: 0.25s;
+    body {
+      background-color: #050508;
+      color: #e5e5ea;
+      min-height: 100vh;
+      padding-bottom: 80px;
+      overflow-x: hidden;
+      position: relative;
     }
-    .nav-link:hover, .nav-link.active { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: var(--theme-color); box-shadow: 0 0 15px var(--theme-glow); }
-
-    /* Главная титульная карточка саги */
-    .hero-wrap { max-width: 1240px; margin: 34px auto 28px; padding: 0 20px; }
-    .hero-card {
-      position: relative; overflow: hidden; border-radius: 26px; padding: 52px 28px 42px; text-align: center;
-      background: linear-gradient(145deg, rgba(16, 15, 28, 0.84), rgba(8, 8, 14, 0.92));
-      border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(18px);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 50px var(--theme-glow);
-      transition: border-color 0.4s, box-shadow 0.4s;
+    .celestial-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% -5%, rgba(234, 179, 8, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 15% 35%, rgba(168, 85, 247, 0.15) 0%, transparent 45%),
+        radial-gradient(circle at 85% 65%, rgba(239, 68, 68, 0.13) 0%, transparent 45%),
+        radial-gradient(circle at 50% 105%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+        #050508;
     }
-    .saga-title {
-      font-size: clamp(2.8rem, 8vw, 5.8rem); font-weight: 950; letter-spacing: 8px; text-transform: uppercase; line-height: 1;
-      background: linear-gradient(90deg, #ffffff 0%, #e9d5ff 35%, #fde047 70%, #fca5a5 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 30px var(--theme-glow)); margin-bottom: 12px;
+    .celestial-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+        radial-gradient(rgba(250, 204, 21, 0.2) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+      background-size: 95px 95px, 145px 145px, 45px 45px, 45px 45px;
+      background-position: 0 0, 40px 55px, 0 0, 0 0;
     }
-    .saga-subtitle {
-      font-size: clamp(1.1rem, 2.6vw, 1.55rem); font-weight: 700; letter-spacing: 5px; text-transform: uppercase;
-      color: var(--theme-color); text-shadow: 0 0 20px var(--theme-glow); margin-bottom: 20px; transition: color 0.35s;
+    .celestial-ring {
+      position: fixed;
+      top: -280px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 860px;
+      height: 860px;
+      border-radius: 50%;
+      border: 1px solid rgba(250, 204, 21, 0.15);
+      box-shadow:
+        0 0 90px rgba(250, 204, 21, 0.07),
+        inset 0 0 90px rgba(168, 85, 247, 0.09);
+      z-index: -1;
+      pointer-events: none;
     }
-    .saga-desc { max-width: 680px; margin: 0 auto 30px; color: #cbd5e1; font-size: 0.98rem; line-height: 1.6; }
-
-    /* Селектор книг */
-    .book-switcher { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
-    .book-btn {
-      position: relative; background: rgba(14, 14, 24, 0.85); border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1; padding: 13px 22px; border-radius: 14px; cursor: pointer; text-align: left;
-      transition: all 0.28s ease; min-width: 210px;
+    .celestial-ring::after {
+      content: "";
+      position: absolute;
+      inset: 60px;
+      border-radius: 50%;
+      border: 1px dashed rgba(192, 132, 252, 0.18);
     }
-    .book-btn small { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: #94a3b8; margin-bottom: 3px; }
-    .book-btn strong { display: block; font-size: 0.98rem; font-weight: 800; color: #fff; }
-    .book-btn:hover { transform: translateY(-3px); border-color: var(--b-col, #a855f7); }
-    .book-btn.active {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(14, 14, 24, 0.95));
-      border-color: var(--b-col, #a855f7); box-shadow: 0 0 25px var(--b-glow, rgba(168,85,247,0.4));
+    .yt-banner {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 54px 20px 44px;
+      border-bottom: 1px solid rgba(250, 204, 21, 0.18);
+      background: linear-gradient(180deg, rgba(14, 10, 24, 0.78) 0%, rgba(5, 5, 8, 0.25) 100%);
     }
-    .book-btn.locked { opacity: 0.45; cursor: not-allowed; border-style: dashed; }
-
-    /* Панель поиска и подфильтров */
-    .toolbar { max-width: 1240px; margin: 0 auto 28px; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .yt-tag {
+      font-size: 0.82rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #fde047;
+      background: rgba(234, 179, 8, 0.1);
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.2);
+      padding: 6px 20px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .yt-banner h1 {
+      font-size: clamp(3rem, 9vw, 6.6rem);
+      font-weight: 900;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      line-height: 1;
+      background: linear-gradient(90deg, #ffffff 0%, #d8b4fe 35%, #facc15 70%, #f87171 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 34px rgba(168, 85, 247, 0.45));
+      margin-bottom: 18px;
+    }
+    .yt-banner p {
+      color: #cbd5e1;
+      max-width: 720px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+    .controls-wrap {
+      max-width: 1240px;
+      margin: 32px auto 36px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+    .search-box {
+      width: 100%;
+      max-width: 480px;
+    }
     .search-input {
-      flex: 1; min-width: 260px; max-width: 420px; background: rgba(13, 13, 22, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; padding: 12px 18px; border-radius: 12px; font-size: 0.95rem; outline: none;
+      width: 100%;
+      background: rgba(13, 13, 20, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      outline: none;
+      transition: all 0.25s ease;
     }
-    .search-input:focus { border-color: var(--theme-color); box-shadow: 0 0 18px var(--theme-glow); }
-    .role-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .pill {
-      background: rgba(15, 15, 24, 0.8); border: 1px solid rgba(255, 255, 255, 0.08); color: #94a3b8;
-      padding: 9px 16px; border-radius: 10px; font-size: 0.86rem; font-weight: 700; cursor: pointer; transition: 0.2s;
+    .search-input::placeholder {
+      color: #71717a;
     }
-    .pill.active, .pill:hover { color: #fff; border-color: var(--theme-color); background: rgba(255, 255, 255, 0.08); }
-
-    /* Сетка карточек */
-    .section-view { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
-    .char-card {
-      background: rgba(12, 12, 20, 0.82); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 20px;
-      overflow: hidden; cursor: pointer; transition: all 0.3s ease; display: flex; flex-direction: column; backdrop-filter: blur(12px);
+    .search-input:focus {
+      border-color: #facc15;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.25);
     }
-    .char-card:hover { transform: translateY(-7px); border-color: var(--accent); box-shadow: 0 16px 38px -10px var(--accent); }
-    .emblem-stage {
-      height: 215px; position: relative; display: flex; align-items: center; justify-content: center;
-      background: var(--vibe); border-bottom: 1px solid rgba(255, 255, 255, 0.08); overflow: hidden;
+    .tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    .emblem-halo {
-      position: absolute; width: 162px; height: 162px; border-radius: 50%; border: 1.5px dashed var(--accent);
-      opacity: 0.38; animation: spinHalo 18s linear infinite;
+    .tab-btn {
+      background: rgba(14, 14, 22, 0.85);
+      color: #a1a1aa;
+      border: 1px solid #27272a;
+      padding: 11px 22px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.96rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
     }
-    @keyframes spinHalo { to { transform: rotate(360deg); } }
-    .emblem-stage svg { position: relative; z-index: 2; width: 132px; height: 132px; filter: drop-shadow(0 0 18px var(--accent)); transition: transform 0.35s ease; }
-    .char-card:hover .emblem-stage svg { transform: scale(1.1); }
-    .char-info { padding: 20px; flex: 1; display: flex; flex-direction: column; }
-    .char-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-    .tag-chip { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; padding: 3px 9px; border-radius: 6px; background: rgba(255, 255, 255, 0.06); color: var(--accent); }
-    .char-name { font-size: 1.45rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
-    .char-role { font-size: 0.83rem; color: #94a3b8; margin-bottom: 12px; }
-    .char-desc { font-size: 0.92rem; color: #d4d4d8; line-height: 1.55; margin-bottom: 16px; flex: 1; }
-    .char-cta { font-size: 0.84rem; font-weight: 800; color: var(--accent); }
-
-    /* Модальное окно досье */
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 1000; background: rgba(3, 3, 7, 0.84); backdrop-filter: blur(14px);
-      display: none; align-items: center; justify-content: center; padding: 20px; overflow-y: auto;
+    .tab-btn:hover {
+      border-color: #71717a;
+      color: #ffffff;
     }
-    .modal-card {
-      width: 100%; max-width: 920px; max-height: 90vh; overflow-y: auto; background: #0b0b13;
-      border: 1px solid var(--accent); box-shadow: 0 0 55px -12px var(--accent); border-radius: 24px; padding: 28px; position: relative;
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(126, 34, 206, 0.38), rgba(24, 24, 36, 0.95));
+      color: #ffffff;
+      border-color: #c084fc;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
     }
-    .modal-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 10px; }
-    .m-btn { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); color: #fff; padding: 9px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
-    .m-btn:hover { border-color: var(--accent); }
-    .modal-hero { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; background: var(--vibe); padding: 24px; border-radius: 18px; border: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 20px; }
-    .modal-emblem { width: 150px; height: 150px; background: rgba(5, 5, 10, 0.7); border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .modal-emblem svg { width: 118px; height: 118px; filter: drop-shadow(0 0 20px var(--accent)); }
-    .modal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .m-box { background: rgba(16, 16, 26, 0.9); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px; padding: 18px; }
-    .m-box.full { grid-column: 1 / -1; }
-    .m-box h4 { color: var(--accent); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
-    .m-box p, .m-box li { color: #e2e8f0; font-size: 0.94rem; line-height: 1.6; }
-    .m-box ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
-
-    /* Атлас и NPC */
-    .info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-    .info-card { background: rgba(12, 12, 20, 0.85); border: 1px solid rgba(255, 255, 255, 0.08); border-left: 4px solid var(--c, #a855f7); border-radius: 16px; padding: 20px; backdrop-filter: blur(10px); }
-    .info-card h3 { color: #fff; font-size: 1.18rem; margin-bottom: 6px; }
-    .info-card small { display: block; color: var(--c, #a855f7); font-weight: 700; text-transform: uppercase; font-size: 0.76rem; letter-spacing: 0.8px; margin-bottom: 10px; }
-    .info-card p { color: #cbd5e1; font-size: 0.92rem; line-height: 1.55; }
-
-    /* Радио Пур-Бриза */
-canvas id="universe-canvas"></canvas>
-#radio-widget { position: fixed; bottom: 22px; right: 22px; z-index: 900; background: rgba(16, 8, 16, 0.94); border: 1.5px solid #ff1e42; box-shadow: 0 0 22px rgba(255, 30, 66, 0.45); border-radius: 14px; padding: 12px 16px; cursor: pointer; display: flex; align-items: center; gap: 10px; backdrop-filter: blur(10px); }
-    #radio-led { width: 10px; height: 10px; border-radius: 50%; background: #ff1e42; box-shadow: 0 0 10px #ff1e42; }
+    .grid {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 26px;
+    }
+    .card {
+      background: rgba(10, 10, 16, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-7px);
+      border-color: var(--accent);
+      box-shadow: 0 14px 36px -10px var(--accent);
+    }
+    .emblem-box {
+      height: 225px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      overflow: hidden;
+      background: var(--vibe-bg, #07070c);
+    }
+    .emblem-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 36px 36px, 24px 24px, 24px 24px;
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .emblem-ring {
+      position: absolute;
+      width: 168px;
+      height: 168px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      opacity: 0.3;
+      box-shadow: 0 0 28px var(--accent), inset 0 0 22px var(--accent);
+      transition: transform 0.45s ease, opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .emblem-ring::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      border: 1px dashed var(--accent);
+      opacity: 0.65;
+    }
+    .card:hover .emblem-ring {
+      transform: scale(1.12) rotate(25deg);
+      opacity: 0.6;
+    }
+    .emblem-box svg {
+      position: relative;
+      z-index: 2;
+      width: 132px;
+      height: 132px;
+      fill: var(--accent);
+      filter: drop-shadow(0 0 18px var(--accent));
+      transition: transform 0.32s ease;
+    }
+    .card:hover .emblem-box svg {
+      transform: scale(1.09);
+    }
+    .card-body {
+      padding: 20px 22px 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, rgba(12, 12, 19, 0.96) 0%, rgba(8, 8, 13, 0.99) 100%);
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .card-title {
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+    .card-sub {
+      font-size: 0.84rem;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+    .card-desc {
+      font-size: 0.93rem;
+      color: #d4d4d8;
+      line-height: 1.55;
+      margin-bottom: 18px;
+      flex: 1;
+    }
+    .card-more {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .dossier-view {
+      display: none;
+      max-width: 1020px;
+      margin: 40px auto 0;
+      padding: 0 20px;
+      animation: fadeIn 0.25s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .dossier-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .back-btn {
+      background: rgba(18, 18, 28, 0.92);
+      color: #ffffff;
+      border: 1px solid #2e2e3d;
+      padding: 11px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover {
+      border-color: var(--accent, #a855f7);
+      background: #1a1a28;
+    }
+    .dossier-nav-group {
+      display: flex;
+      gap: 10px;
+    }
+    .dossier-header {
+      background: var(--vibe-bg, #09090f);
+      border: 1px solid var(--accent);
+      box-shadow: 0 0 45px -15px var(--accent);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+    .dossier-emblem {
+      width: 175px;
+      height: 175px;
+      background: rgba(5, 5, 10, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+       .dossier-emblem svg {
+      width: 125px;
+      height: 125px;
+      fill: var(--accent);
+      filter: drop-shadow(0 0 22px var(--accent));
+    }
+    .dossier-head-info {
+      flex: 1;
+      min-width: 250px;
+    }
+    .dossier-name {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .dossier-role {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .dossier-quote {
+      font-style: italic;
+      color: #e2e8f0;
+      border-left: 3px solid var(--accent);
+      font-size: 1rem;
+      line-height: 1.55;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+    }
+    .dossier-sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .dossier-box {
+      background: rgba(11, 11, 18, 0.94);
+      border: 1px solid #1f1f2e;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .dossier-box.full-width {
+      grid-column: 1 / -1;
+    }
+    .dossier-box h3 {
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 14px;
+      border-bottom: 1px solid #1c1c28;
+      padding-bottom: 8px;
+    }
+    .dossier-box p, .dossier-box li {
+      color: #d4d4d8;
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+    .dossier-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .site-footer {
+      text-align: center;
+      margin-top: 70px;
+      padding: 24px 20px 0;
+      color: #64748b;
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      max-width: 1240px;
+      margin-left: auto;
+      margin-right: auto;
+    }
   </style>
 </head>
 <body>
-  <canvas id="universe-canvas"></canvas> 
-  <header class="top-nav">
-    <div class="nav-brand">✦ СТИХИЙНИКИ <span>• АРХИВ САГИ</span></div>
-    <div class="nav-links">
-      <button class="nav-link active" onclick="switchTab('chars', this)">Персонажи</button>
-      <button class="nav-link" onclick="switchTab('atlas', this)">Атлас миров</button>
-      <button class="nav-link" onclick="switchTab('npcs', this)">Второстепенные герои</button>
+  <div class="celestial-bg"></div>
+  <div class="celestial-ring"></div>
+
+  <div id="home-view">
+    <div class="yt-banner">
+      <div class="yt-tag">✦ Архив Небесного Порядка и Бездны ✦</div>
+      <h1>СТИХИЙНИКИ</h1>
+      <p>Полная энциклопедия героев, богов, Грешников Семи-Архата и синдикатов Пур-Бриза. Нажми на любого персонажа, чтобы открыть его полное досье.</p>
     </div>
-  </header>
 
-  <section class="hero-wrap">
-    <div class="hero-card">
-      <div class="saga-title">СТИХИЙНИКИ</div>
-      <div class="saga-subtitle">От Бездны до Небес</div>
-      <p class="saga-desc">Единая энциклопедия саги: от глубин Бездны и павшей Кории до неоновых улиц Пур-Бриза и битвы на краю конца света.</p>
+    <div class="controls-wrap">
+      <div class="search-box">
+        <input type="text" id="search-input" class="search-input" placeholder="🔍 Найти персонажа, фракцию или силу..." oninput="handleSearch()" />
+      </div>
 
-      <div class="book-switcher">
-        <button class="book-btn active" style="--b-col:#a855f7;--b-glow:rgba(168,85,247,0.4)" onclick="selectBook('all', this)">
-          <small>Вся трилогия</small>
-          <strong>Все книги саги</strong>
-        </button>
-        <button class="book-btn" style="--b-col:#38bdf8;--b-glow:rgba(56,189,248,0.4)" onclick="selectBook('book1', this)">
-          <small>Книга I • Тома 1–4</small>
-          <strong>Стихийники</strong>
-        </button>
-        <button class="book-btn" style="--b-col:#ff1e42;--b-glow:rgba(255,30,66,0.4)" onclick="selectBook('book2', this)">
-          <small>Книга II • Пур-Бриз</small>
-          <strong>Звёздное Наследие</strong>
-        </button>
-        <button class="book-btn" style="--b-col:#facc15;--b-glow:rgba(250,204,21,0.4)" onclick="selectBook('book3', this)">
-          <small>Книга III • Финал</small>
-          <strong>Последняя Звезда</strong>
-        </button>
-        <button class="book-btn locked" title="Скоро: спин-офф о султане Кариме и принцессе Кайре">
-          <small>Книга IV • В планах</small>
-          <strong>Пустынный Караван 🔒</strong>
-        </button>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="filterCards('all', this)">Все персонажи</button>
+        <button class="tab-btn" onclick="filterCards('elementals', this)">Стихийники</button>
+        <button class="tab-btn" onclick="filterCards('legacy', this)">Звёздное Наследие</button>
+        <button class="tab-btn" onclick="filterCards('villains', this)">Антагонисты и Грешники</button>
       </div>
     </div>
-  </section>
 
-  <div id="tab-chars">
-    <div class="toolbar">
-      <input type="text" id="search-input" class="search-input" placeholder="🔍 Поиск по имени, титулу или способности..." oninput="renderCards()" />
-      <div class="role-pills">
-        <button class="pill active" onclick="selectRole('all', this)">Все</button>
-        <button class="pill" onclick="selectRole('hero', this)">Герои и союзники</button>
-        <button class="pill" onclick="selectRole('villain', this)">Антагонисты и Боги</button>
+    <div class="grid" id="cards-grid"></div>
+
+    <div class="site-footer">
+      Вселенная «Стихийники» и «Звёздное Наследие» • Официальный архив персонажей
+    </div>
+  </div>
+
+  <div id="dossier-view" class="dossier-view">
+    <div class="dossier-top-bar">
+      <button class="back-btn" onclick="closeDossier()">← Вернуться ко всем персонажам</button>
+      <div class="dossier-nav-group">
+        <button class="back-btn" onclick="navigateDossier(-1)">← Пред.</button>
+        <button class="back-btn" onclick="navigateDossier(1)">След. →</button>
       </div>
     </div>
-    <div class="section-view">
-      <div class="cards-grid" id="cards-grid"></div>
-    </div>
+    <div id="dossier-content"></div>
   </div>
 
-  <div id="tab-atlas" class="section-view" style="display:none;">
-    <div class="info-grid" id="atlas-grid"></div>
-  </div>
-
-  <div id="tab-npcs" class="section-view" style="display:none;">
-    <div class="info-grid" id="npc-grid"></div>
-  </div>
-
-  <div class="modal-backdrop" id="dossier-modal" onclick="if(event.target===this) closeModal()">
-    <div class="modal-card" id="modal-box"></div>
-  </div>
-
-  <div id="radio-widget" onclick="clickRadio()">
-    <div id="radio-led"></div>
-    <div>
-      <div id="radio-title" style="font-size:13px;font-weight:800;color:#ffe4e6;">📻 РАДИО ПУР-БРИЗ</div>
-      <div id="radio-sub" style="font-size:11px;color:#fb7185;">Нажми 5 раз для перехвата</div>
-    </div>
-  </div>
   <script>
     const icons = {
-      dragon: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.45"/><path d="M62 12L53 20l13-3-10 8c-8-3-18-3-26 2l-8 4 6 3h9l-6 5h10c9 1 19 5 22 12l7-2-5 7 7 1-7 5c-7 7-21 9-32 13l-7-4 4 7-8 3 7 3c-3 7 4 15 16 17 14 2 27-2 37-10l8 3-6-8 7-6-10 2c-10 7-22 9-34 8-8-1-10-5-7-9 5-5 17-6 27-11 11-7 16-19 9-29-4-8-12-11-19-14z" fill="currentColor"/><path d="M50 38l-11 7-7-2 5 5-6 2h7l-2 5 7-6 10-6zm3 27l11 7 7-2-5 5 6 2h-7l2 5-7-6-10-6z" fill="#050508" opacity="0.7"/></svg>`,
-      star: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1.5" opacity="0.4"/><circle cx="50" cy="50" r="32" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/><path d="M50 6l9 35 35 9-35 9-9 35-9-35-35-9 35-9z" fill="currentColor"/><path d="M50 22l5 23 23 5-23 5-5 23-5-23-23-5 23-5z" fill="#050508" opacity="0.45"/><circle cx="50" cy="50" r="5" fill="currentColor"/></svg>`,
-      lightning: `<svg viewBox="0 0 100 100" fill="none"><polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke="currentColor" stroke-width="1.4" opacity="0.4"/><path d="M50 10l7 11v43h11l-4 9H54v17h-8V73H36l-4-9h11V21l7-11z" fill="currentColor"/><path d="M27 25L15 47h12l-4 22 14-24H25l2-20zm46 0l12 22H73l4 22-14-24h12l-2-20z" fill="currentColor" opacity="0.75"/></svg>`,
-      shield: `<svg viewBox="0 0 100 100" fill="none"><path d="M50 8L16 22v28c0 24 15 41 34 45 19-4 34-21 34-45V22L50 8z" stroke="currentColor" stroke-width="2.5" fill="currentColor" fill-opacity="0.18"/><path d="M50 16l26 11v23c0 19-11 32-26 36-15-4-26-17-26-36V27l26-11z" stroke="currentColor" stroke-width="1.5"/><path d="M46 28h8v16h16v8H54v22h-8V52H30v-8h16V28z" fill="currentColor"/></svg>`,
-      cube: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="43" stroke="currentColor" stroke-width="1.2" opacity="0.35"/><path d="M50 12L16 31v38l34 19 34-19V31L50 12z" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.16"/><path d="M50 12v38m0 0L16 31m34 19l34-19m-34 19v38" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="31" r="3.5" fill="currentColor"/><circle cx="33" cy="53" r="3" fill="currentColor"/><circle cx="33" cy="64" r="3" fill="currentColor"/><circle cx="67" cy="51" r="3" fill="currentColor"/><circle cx="67" cy="60" r="3" fill="currentColor"/><circle cx="67" cy="69" r="3" fill="currentColor"/></svg>`,
-      fang: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="41" stroke="currentColor" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.45"/><path d="M24 14l62 62-8 8-62-62 8-8zm52 0l8 8-62 62-8-8 62-62z" fill="currentColor"/><path d="M18 28c8-10 18-16 30-18L30 40c-6-4-10-8-12-12zm64 0c-8-10-18-16-30-18l18 30c6-4 10-8 12-12z" fill="currentColor" opacity="0.8"/><circle cx="50" cy="50" r="7" fill="#050508" stroke="currentColor" stroke-width="2"/></svg>`,
-      pistol: `<svg viewBox="0 0 100 100" fill="none"><rect x="12" y="18" width="76" height="64" rx="14" stroke="currentColor" stroke-width="1.3" opacity="0.35"/><path d="M16 31h64v6h8v6h-8v6H54l-6 14H36l-8 23H13l11-39H16V31zm32 18h-8l-3 8h8l3-8z" fill="currentColor"/><path d="M22 36h42v3H22v-3z" fill="#050508" opacity="0.5"/></svg>`,
-      heartChain: `<svg viewBox="0 0 100 100" fill="none"><path d="M50 86S14 62 14 35c0-12 9-21 21-21 6 0 12 3 15 8 3-5 9-8 15-8 12 0 21 9 21 21 0 27-36 51-36 51z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.4"/><path d="M8 46h84v8H8v-8zm14-4h10v16H22V42zm23 0h10v16H45V42zm23 0h10v16H68V42z" fill="currentColor"/><path d="M88 42l10 8-10 8V42z" fill="currentColor"/></svg>`,
-      tower: `<svg viewBox="0 0 100 100" fill="none"><path d="M46 30h8l16 60h-9l-3-16H42l-3 16h-9l16-60zm4 12l-5 20h10l-5-20z" fill="currentColor"/><path d="M36 52h28v4H36v-4zm-4 14h36v4H32v-4z" fill="currentColor"/><circle cx="50" cy="21" r="6" fill="currentColor"/><path d="M30 12c-8 7-8 16 0 23l4-4c-5-5-5-10 0-15l-4-4zm40 0l-4 4c5 5 5 10 0 15l4 4c8-7 8-16 0-23z" fill="currentColor"/><path d="M20 6c-12 11-12 25 0 36l4-4c-9-9-9-19 0-28l-4-4zm60 0l-4 4c9 9 9 19 0 28l4 4c12-11 12-25 0-36z" fill="currentColor" opacity="0.65"/></svg>`,
-      gauntlet: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="43" stroke="currentColor" stroke-width="1.3" opacity="0.35"/><path d="M30 14h40l8 24-6 20v30H28V58l-6-20 8-24z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.2"/><path d="M35 22h30v10H35zm-2 16h34v10H33zm2 16h30v10H35zm2 16h26v12H37z" fill="currentColor"/></svg>`,
-      spike: `<svg viewBox="0 0 100 100" fill="none"><polygon points="50,4 92,50 50,96 8,50" stroke="currentColor" stroke-width="1.4" opacity="0.4"/><path d="M34 8h32l-7 26 10 9-19 51-19-51 10-9-7-26z" fill="currentColor"/><path d="M44 16h12l-3 20 5 5-8 34-8-34 5-5-3-20z" fill="#050508" opacity="0.45"/></svg>`,
-      tentacles: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1.4" opacity="0.35"/><path d="M50 12c-9 20-4 48-24 76h11c15-22 13-44 13-58 0 14-2 36 13 58h11C54 60 59 32 50 12z" fill="currentColor"/><path d="M22 26c-7 18-2 40-15 60h9c11-18 9-38 6-60zm56 0c-3 22-5 42 6 60h9c-13-20-8-42-15-60z" fill="currentColor" opacity="0.8"/></svg>`,
-      puppetCross: `<svg viewBox="0 0 100 100" fill="none"><path d="M18 16h64v8H54v64h-8V24H18v-8z" fill="currentColor"/><path d="M27 24v36M73 24v36M50 24v42" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2"/><circle cx="27" cy="66" r="7" fill="currentColor"/><circle cx="73" cy="66" r="7" fill="currentColor"/><path d="M40 66h20v16c0 6-4 10-10 10s-10-4-10-10V66z" fill="currentColor" fill-opacity="0.3" stroke="currentColor" stroke-width="2"/></svg>`,
-      antlers: `<svg viewBox="0 0 100 100" fill="none"><path d="M32 10l4 20-12-8-4 6 16 14v16h28V42l16-14-4-6-12 8 4-20h-8l-4 24H44l-4-24h-8z" fill="currentColor"/><path d="M36 58h28l-4 14h-6l-4 16-4-16h-6l-4-14z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2"/><circle cx="44" cy="65" r="3" fill="currentColor"/><circle cx="56" cy="65" r="3" fill="currentColor"/></svg>`,
-      shadowHand: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="24" r="16" stroke="currentColor" stroke-width="1.5" opacity="0.45"/><path d="M24 88V42l8-22 6 2-4 20h6V14l8-2v30h6V16l8 2v26h6l4-18 6 4-6 26v32H24z" fill="currentColor"/></svg>`,
-      brokenHeart: `<svg viewBox="0 0 100 100" fill="none"><path d="M34 10l6 8 10-8 10 8 6-8v12H34V10z" fill="currentColor"/><path d="M46 28C42 22 36 20 30 20c-10 0-18 8-18 18 0 24 34 48 34 48l-4-22 8-12-6-12 2-12zm8 0l-2 12 6 12-8 12 4 22s34-24 34-48c0-10-8-18-18-18-6 0-12 2-16 8z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.2"/></svg>`,
-      eyeCube: `<svg viewBox="0 0 100 100" fill="none"><polygon points="50,10 90,84 10,84" stroke="currentColor" stroke-width="2.4" fill="currentColor" fill-opacity="0.16"/><path d="M26 51s11-13 24-13 24 13 24 13-11 13-24 13-24-13-24-13z" stroke="currentColor" stroke-width="2" fill="#050508"/><circle cx="50" cy="51" r="7" fill="currentColor"/><path d="M8 34h16v4H8v-4zm68 24h16v4H76v-4z" fill="currentColor" opacity="0.7"/></svg>`,
-      mask: `<svg viewBox="0 0 100 100" fill="none"><path d="M22 14c18 6 38 6 56 0v34c0 20-12 32-28 36-16-4-28-16-28-36V14z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.4"/><circle cx="36" cy="42" r="5" fill="currentColor"/><circle cx="64" cy="42" r="5" fill="currentColor"/><path d="M38 60c6 8 18 8 24 0" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M14 82L86 18" stroke="currentColor" stroke-width="3"/></svg>`,
-      zayan: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="42" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 3" opacity="0.5"/><path d="M50 8l11 29 31-7-19 25 23 21-31-3-5 31-10-30-30 12 20-24-22-22 31 5z" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="10" fill="currentColor"/></svg>`,
-      sun: `<svg viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="1.2" opacity="0.45"/><path d="M50 4l7 26 22-15-11 24 26 7-26 7 11 24-22-15-7 26-7-26-22 15 11-24-26-7 26-7-11-24 22 15z" fill="currentColor"/><circle cx="50" cy="50" r="14" fill="#050508" stroke="currentColor" stroke-width="2.5"/></svg>`
+      dragon: `<svg viewBox="0 0 100 100"><path d="M64 8L55 15l13-2-10 7c-7-2-16-2-23 2l-7 3 5 3h8l-5 4h9c8 1 17 4 20 10l6-2-4 6 6 1-6 4c-6 6-19 8-29 11l-6-3 3 6-7 2 6 3c-3 6 3 13 14 15 12 2 24-2 33-9l7 3-5-7 6-5-9 2c-9 6-20 8-30 7-7-1-9-4-6-8 4-4 15-5 24-10 10-6 14-17 8-26-4-7-11-10-17-12z"/><path d="M52 38l-10 6-6-2 4 4-5 2h6l-2 4 6-5 9-5zm2 25l10 6 6-2-4 4 5 2h-6l2 4-6-5-9-5z"/></svg>`,
+      feather: `<svg viewBox="0 0 100 100"><path d="M84 14C62 15 38 30 24 54l-10 30 6 2 10-22c19-4 40-20 54-50zM38 56c10-14 24-24 38-28-10 14-24 24-38 28z"/><path d="M16 42c10-8 22-12 34-12-10 4-20 10-28 18l-6-6zm44 32c10-6 18-14 24-24-4 12-12 22-22 28l-2-4z" opacity="0.75"/></svg>`,
+      star: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="3" opacity="0.45"/><path d="M50 6l9 33 33 9-33 9-9 33-9-33-33-9 33-9z"/><path d="M50 22l5 21 21 5-21 5-5 21-5-21-21-5 21-5z" opacity="0.6"/></svg>`,
+      lightning: `<svg viewBox="0 0 100 100"><path d="M50 8l6 10v44h10l-4 8H54v18h-8V70H38l-4-8h10V18l6-10z"/><path d="M28 24L16 46h12l-4 22 14-24H26l2-20zm44 0l12 22H72l4 22-14-24h12l-2-20z" opacity="0.8"/></svg>`,
+      shield: `<svg viewBox="0 0 100 100"><path d="M50 8L16 22v28c0 24 15 41 34 45 19-4 34-21 34-45V22L50 8zm0 10l24 10v22c0 18-10 31-24 35-14-4-24-17-24-35V28l24-10z"/><path d="M46 28h8v16h16v8H54v22h-8V52H30v-8h16V28z"/></svg>`,
+      cube: `<svg viewBox="0 0 100 100"><path d="M50 10L14 30v40l36 20 36-20V30L50 10zm0 9l26 14-26 14-26-14 26-14zm-28 21l24 13v27L22 67V40zm56 27L54 80V53l24-13v27z"/><circle cx="50" cy="33" r="3.5"/><circle cx="34" cy="54" r="3"/><circle cx="34" cy="64" r="3"/><circle cx="66" cy="52" r="3"/><circle cx="66" cy="60" r="3"/><circle cx="66" cy="68" r="3"/></svg>`,
+      fang: `<svg viewBox="0 0 100 100"><path d="M24 14l62 62-8 8-62-62 8-8zm52 0l8 8-62 62-8-8 62-62z"/><path d="M18 28c8-10 18-16 30-18L30 40c-6-4-10-8-12-12zm64 0c-8-10-18-16-30-18l18 30c6-4 10-8 12-12z"/></svg>`,
+      pistol: `<svg viewBox="0 0 100 100"><path d="M14 30h66v6h8v6h-8v6H54l-6 14H36l-8 24H12l11-40H14V30zm34 18h-8l-3 8h8l3-8z"/><path d="M20 35h44v3H20v-3zm-2 24h8v3h-8v-3zm-2 7h8v3h-8v-3z" opacity="0.5"/></svg>`,
+      heartChain: `<svg viewBox="0 0 100 100"><path d="M50 86S14 62 14 35c0-12 9-21 21-21 6 0 12 3 15 8 3-5 9-8 15-8 12 0 21 9 21 21 0 27-36 51-36 51z"/><path d="M8 46h84v8H8v-8zm14-4h10v16H22V42zm23 0h10v16H45V42zm23 0h10v16H68V42z"/><path d="M88 42l10 8-10 8V42z"/></svg>`,
+      tower: `<svg viewBox="0 0 100 100"><path d="M46 30h8l16 60h-9l-3-16H42l-3 16h-9l16-60zm4 12l-5 20h10l-5-20z"/><path d="M36 52h28v4H36v-4zm-4 14h36v4H32v-4z"/><circle cx="50" cy="22" r="6"/><path d="M30 12c-8 7-8 16 0 23l4-4c-5-5-5-10 0-15l-4-4zm40 0l-4 4c5 5 5 10 0 15l4 4c8-7 8-16 0-23z"/><path d="M20 6c-12 11-12 25 0 36l4-4c-9-9-9-19 0-28l-4-4zm60 0l-4 4c9 9 9 19 0 28l4 4c12-11 12-25 0-36z" opacity="0.75"/></svg>`,
+      gauntlet: `<svg viewBox="0 0 100 100"><path d="M30 14h40l8 24-6 20v30H28V58l-6-20 8-24zm6 8v10h28V22H36zm-2 16v10h32V38H34zm2 16v10h28V54H36zm2 16v12h24V70H38z"/><circle cx="34" cy="27" r="2"/><circle cx="66" cy="27" r="2"/><circle cx="34" cy="59" r="2"/><circle cx="66" cy="59" r="2"/></svg>`,
+      spike: `<svg viewBox="0 0 100 100"><path d="M34 8h32l-7 26 10 9-19 51-19-51 10-9-7-26z"/><path d="M44 16h12l-3 20 5 5-8 34-8-34 5-5-3-20z" opacity="0.55"/><path d="M22 24l8 4-4 12-8-4 4-12zm56 0l4 12-8 4-4-12 8-4z"/></svg>`,
+      tentacles: `<svg viewBox="0 0 100 100"><path d="M50 12c-9 20-4 48-24 76h11c15-22 13-44 13-58 0 14-2 36 13 58h11C54 60 59 32 50 12z"/><path d="M22 26c-7 18-2 40-15 60h9c11-18 9-38 6-60zm56 0c-3 22-5 42 6 60h9c-13-20-8-42-15-60z"/><circle cx="44" cy="48" r="2.5"/><circle cx="56" cy="56" r="2.5"/><circle cx="42" cy="68" r="2.5"/><circle cx="58" cy="74" r="2.5"/></svg>`,
+      puppetCross: `<svg viewBox="0 0 100 100"><path d="M18 16h64v8H54v64h-8V24H18v-8zm10 8v36h-3V24h3zm44 0v36h-3V24h3zm-22 0v42h-2V24h2z"/><circle cx="27" cy="66" r="7"/><circle cx="73" cy="66" r="7"/><path d="M40 66h20v16c0 6-4 10-10 10s-10-4-10-10V66z"/></svg>`,
+      antlers: `<svg viewBox="0 0 100 100"><path d="M32 10l4 20-12-8-4 6 16 14v16h28V42l16-14-4-6-12 8 4-20h-8l-4 24H44l-4-24h-8z"/><path d="M36 58h28l-4 14h-6l-4 16-4-16h-6l-4-14zm8 4a3 3 0 100 6 3 3 0 000-6zm12 0a3 3 0 100 6 3 3 0 000-6z"/></svg>`,
+      shadowHand: `<svg viewBox="0 0 100 100"><path d="M24 88V42l8-22 6 2-4 20h6V14l8-2v30h6V16l8 2v26h6l4-18 6 4-6 26v32H24z"/><path d="M36 54h28v4H36v-4zm4 10h20v4H40v-4zm4 10h12v4H44v-4z" opacity="0.55"/></svg>`,
+      brokenHeart: `<svg viewBox="0 0 100 100"><path d="M34 10l6 8 10-8 10 8 6-8v12H34V10z"/><path d="M46 28C42 22 36 20 30 20c-10 0-18 8-18 18 0 24 34 48 34 48l-4-22 8-12-6-12 2-12zm8 0l-2 12 6 12-8 12 4 22s34-24 34-48c0-10-8-18-18-18-6 0-12 2-16 8z"/></svg>`,
+      eyeCube: `<svg viewBox="0 0 100 100"><path d="M50 12L10 84h80L50 12zm0 26c13 0 24 13 24 13s-11 13-24 13-24-13-24-13 11-13 24-13zm0 6a7 7 0 100 14 7 7 0 000-14z"/><path d="M8 34h16v4H8v-4zm68 24h16v4H76v-4zM14 70h12v3H14v-3z" opacity="0.7"/></svg>`,
+      mask: `<svg viewBox="0 0 100 100"><path d="M22 14c18 6 38 6 56 0v34c0 20-12 32-28 36-16-4-28-16-28-36V14zm14 22a6 6 0 100 12 6 6 0 000-12zm28 0a6 6 0 100 12 6 6 0 000-12zm-26 24c6 8 18 8 24 0H38z"/><path d="M14 82L86 18l4 4L18 86l-4-4z"/></svg>`
     };
-        const characters = [
-      { id: "dragon", books: ["book1"], type: "hero", name: "Дракон", role: "Хранитель Тьмы • Шестой Бог (Путь Тёмного Разрушения)", accent: "#a855f7", vibe: "radial-gradient(circle at 50% 45%, rgba(168,85,247,0.36), rgba(24,10,42,0.96) 75%)", icon: icons.dragon, quote: "«Вы издеваетесь над нами из-за своей слабости! Вы пробудили во мне дракона...»", shortDesc: "Шестое создание Архитектора и создатель Бездны, переродившийся в ней без памяти о прошлом.", appearance: "Высокий парень (рост 1,88 м, по человеческим меркам 45 лет, по меркам его расы — 18–19 лет). В форме Хранителя Тьмы: правый глаз разбит, левый — полностью белый; чёрная рубашка, шуба с белым воротником и чёрно-белые штаны.", weapon: "Чёрное копьё Бездны и Тяжёлый меч Архитектора", abilities: ["Сила пути «Тёмного Разрушения» и первородная мощь Бездны, способная буквально расколоть землю пополам.", "Форма Хранителя Тьмы и 2-я боевая форма с нечеловеческой скоростью и драконьими когтями.", "Призыв огромного дракона-питомца Стёпы, живущего в его сердце."], biography: "Изначально Дракон был шестым богом, сотворённым Архитектором, и обладал путём «Тёмного Разрушения». Создал Бездну, но после смерти переродился в ней без памяти. В финале 4-го тома в схватке против Омлера пробудил первородную силу Бездны, разрезал землю пополам и одолел Омлера, но тьма поглотила его разум — и обезумевший Дракон пробил живот Астро рукой.", relations: "Арина (считает его новым отцом), Астро и Защитник (братья по оружию), Архитектор (создатель)." },
-      { id: "arina", books: ["book1"], type: "hero", name: "Арина", role: "Проводник душ • Наследница рода Кавиев", accent: "#2dd4bf", vibe: "radial-gradient(circle at 50% 45%, rgba(45,212,191,0.3), rgba(8,28,34,0.96) 75%)", icon: icons.heartChain, quote: "«Ты пришёл не за мной, а чтобы освободить город от моего отца. А потом ты стал мне как новый отец.»", shortDesc: "Дочь Нордэна, способная связываться с душами тех, кто без сознания или за гранью смерти.", appearance: "Девушка 16 лет с тёмными, слегка кудрявыми волосами, невысокого роста (Дракону по грудь), в белом тонком свитере и джинсах.", weapon: "Отсутствует (человек без артефактов)", abilities: ["Ментальная связь с душами людей без сознания и за гранью смерти.", "Носительница наследственной болезни рода Кавиев (гниение лёгких)."], biography: "Дочь императора Нордэна и матери-человека. Дракон спас её и забрал жить в дом Стихийников, заменив отца. В финале 4-го тома погибла от рук Омлера.", relations: "Дракон (называет его папой), Нордэн (родной отец), Семён Петрович (лечащий врач)." },
-      { id: "astro", books: ["book1"], type: "hero", name: "Астро", role: "Звёздный Лорд • Бог Пространства", accent: "#facc15", vibe: "radial-gradient(circle at 50% 45%, rgba(250,204,21,0.32), rgba(28,22,8,0.96) 75%)", icon: icons.star, quote: "«Я хотел быть для вас лучшим... Смерть не всегда такова, как всем кажется.»", shortDesc: "Один из изначальных Создателей вселенной, несущий проклятие перерождения ради свержения Небесного Порядка.", appearance: "Высокий мужчина со звёздной аурой. В форме Звёздного Лорда носит шляпу, длинный плащ, ледяные шипы на руках, 4 маленьких крыла из головы и пустые чёрные глаза.", weapon: "Магия пространства и Сферы Запечатывания Душ", abilities: ["Магия пространства, купол созвездий и призыв душ павших со скрипками.", "Мгновенное исцеление и запечатывание душ в сферы.", "Проклятие перерождения: перерождается снова и снова, пока не свергнет 4 основателей Порядка."], biography: "Любимое творение Архитектора. В симуляции Древней Греции потерял правую ногу и проткнул себе лёгкое ножом ради спасения друзей. В финале 4-го тома пал от руки обезумевшего от силы Бездны Дракона.", relations: "Архитектор (создатель), Дракон и Защитник (друзья), Кирена (контракт души)." },
-      { id: "lonard", books: ["book1"], type: "hero", name: "Лонард", role: "Потомственный хранитель Дерева Жизни", accent: "#38bdf8", vibe: "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.32), rgba(7,24,42,0.96) 75%)", icon: icons.lightning, quote: "«Я Лонард, потомственный хранитель Дерева Жизни, у меня есть брат Нордэн — хранитель Дерева Смерти.»", shortDesc: "Хранитель с кристальным мечом, воскресший по закону «−1 = +1» в новой звёздной форме.", appearance: "Высокий мужчина с волосами цвета кристалла, в голубо-бело-чёрной одежде. После воскрешения впитавший отпечаток звёздной энергии Астро.", weapon: "Меч из кристалла", abilities: ["Связь с Деревом Жизни и владение кристальным мечом.", "Обновлённая форма со звёздным отпечатком после гибели Астро."], biography: "Убит тенью по приказу брата-близнеца Нордэна. В финале 4-го тома при гибели Астро срабатывает закон «−1 = +1»: сфера раскалывается, и обновлённый Лонард останавливает обезумевшего Дракона.", relations: "Нордэн (брат-близнец), Арина (племянница), Дракон (второй выживший)." },
-      { id: "defender", books: ["book1"], type: "hero", name: "Защитник", role: "Несокрушимый бастион отряда", accent: "#fb923c", vibe: "radial-gradient(circle at 50% 45%, rgba(251,146,60,0.32), rgba(36,16,7,0.96) 75%)", icon: icons.shield, quote: "«Брат, давай договоримся, что ты больше не будешь трепать нам нервы.»", shortDesc: "Боец в двухтонной тяжёлой броне с ракетными установками, павший в войне с Небесным Порядком.", appearance: "Получеловек (35 из 150 лет) в двухтонном железном костюме-роботе с глухим шлемом.", weapon: "Двухтонная броня с ракетными установками", abilities: ["Нечеловеческая сила, ракетные отсеки в руках и огненные ускорители в ногах.", "Созвездие Дев-Близнецов."], biography: "Самый рассудительный боец дома Стихийников. Погиб в 3–4 томах ещё до прихода Омлера при столкновении с первыми силами Небесного Порядка.", relations: "Дракон и Астро (братья по оружию), Арина." },
-      { id: "mal", books: ["book1"], type: "hero", name: "МАЛ", role: "Авантюрист • Бывший 5-й Грешник", accent: "#4ade80", vibe: "radial-gradient(circle at 50% 45%, rgba(74,222,128,0.3), rgba(8,30,18,0.96) 75%)", icon: icons.cube, quote: "«Ты считал всех своими рабами, Рэки. Для меня они теперь друзья!»", shortDesc: "Милинов Алексей Львович — хитрый игрок с разными глазами, открывший свое казино на 5 миллиардов золотых.", appearance: "Блондин ростом 178 см в шляпе с голубой полоской, с фиолетовым и серым глазами и 5 золотыми кольцами.", weapon: "Меч Грешника и Пять золотых колец", abilities: ["Пространственные порталы Грешников и полёт во 2-й форме."], biography: "Перешёл на сторону Стихийников, провёл отряд мимо стражницы Мико в Корию и продал Кристалл Свободы за 5 миллиардов золотых.", relations: "Галлах (родной брат, бармен), Астро и Дракон (союзники)." },
-      { id: "roy", books: ["book1"], type: "hero", name: "Рой", role: "Глава компании наёмных убийц", accent: "#60a5fa", vibe: "radial-gradient(circle at 50% 45%, rgba(96,165,250,0.32), rgba(10,18,38,0.96) 75%)", icon: icons.fang, quote: "«Тебе в любом случае не жить, Нордэн.»", shortDesc: "Опасный наёмник в белой шляпе и плаще, основатель бара «Bar of Paradise».", appearance: "Высокий мужчина в белой шляпе, длинном плаще и с чёрной тростью.", weapon: "Боевой топор, пистолет и Чёрная трость", abilities: ["Мастерский бой на топорах и собственная сеть наёмников."], biography: "Охотился за головой Нордэна за 2 500 000 золотых, был ранен и выхожен в доме Стихийников.", relations: "Дракон, Астро, Арина." },
-      { id: "part", books: ["book2"], type: "hero", name: "Парт", role: "Глава отдела наёмных убийц Пур-Бриза", accent: "#ef4444", vibe: "radial-gradient(circle at 50% 45%, rgba(239,68,68,0.34), rgba(38,8,12,0.96) 75%)", icon: icons.pistol, quote: "«Если жизнь — это кино, то только в жанре хоррор!»", shortDesc: "Безжалостный профи с сумасшедшей улыбкой. Ради семьи сотрёт в порошок полгорода.", appearance: "Харизматичный боец из Сноу-града с сумасшедшей улыбкой и парными пистолетами.", weapon: "Парные пистолеты", abilities: ["Стрельба с двух рук и лидерство в отделе убийц Пур-Бриза."], biography: "Муж Лилии и приёмный отец Физароли. Вместе с Лилией и Василием разгромил театр Маэстро.", relations: "Лилия (жена), Физароли (приёмный сын), Василий (правая рука)." },
-      { id: "liliya", books: ["book2"], type: "hero", name: "Лилия", role: "Совладелица синдиката Пур-Бриза", accent: "#f4f4f5", vibe: "radial-gradient(circle at 50% 45%, rgba(244,244,245,0.24), rgba(18,18,24,0.96) 75%)", icon: icons.heartChain, quote: "«Мои подруги предпочитают заходить без стука.»", shortDesc: "Хладнокровная королева в чёрно-белом платье с вуалью, сражающаяся шипастыми цепями.", appearance: "Элегантная красавица в чёрно-белом платье с кружевной вуалью, перчатках и на острых каблуках.", weapon: "Шипастые цепи", abilities: ["Виртуозное владение шипастыми цепями и стратегический ум."], biography: "Разорвала контроль манипулятора Маэстро из своего прошлого и стала совладелицей синдиката Пур-Бриза.", relations: "Парт (муж), Физароли (приёмный сын), Маэстро (бывший манипулятор)." },
-      { id: "fizzarolli", books: ["book2"], type: "hero", name: "Физароли", role: "Владелец Отеля и ночной радиоведущий", accent: "#ff1e42", vibe: "radial-gradient(circle at 50% 45%, rgba(255,30,66,0.36), rgba(40,6,16,0.96) 75%)", icon: icons.tower, quote: "«В ночном эфире Пур-Бриза слышно каждый ваш секрет...»", shortDesc: "Приёмный сын Парта и Лилии, в душу которого при рождении вселился Бог Сознания Аларис.", appearance: "Стильный хозяин Отеля, Бара и радиостанции Пур-Бриза с алой аурой радиоволн.", weapon: "Радиостанция Пур-Бриза и Алые радиоволны", abilities: ["Пробуждающаяся сила Бога Сознания и контроль над ночным эфиром города."], biography: "Держит Отель, Бар и ночную радиостанцию Пур-Бриза, сдерживая внутри себя древнего Бога Сознания Алариса.", relations: "Парт и Лилия (приёмные родители), Василий (защитник), Аларис (вселился при рождении)." },
-{ id: "vasiliy", books: ["book2"], type: "hero", name: "Василий", role: "Правая рука Парта • Старая гвардия", accent: "#94a3b8", vibe: "radial-gradient(circle at 50% 45%, rgba(148,163,184,0.3), rgba(15,23,34,0.96) 75%)", icon: icons.gauntlet, quote: "«Слышал даму, клоун?! Твои дешёвые фокусы здесь больше не работают!»", shortDesc: "Боец из Сноу-града с тяжёлой железной перчаткой и копьём «Серебряное око».", appearance: "Мощный боец северной закалки с тяжёлой железной перчаткой.", weapon: "Железная перчатка и Копьё «Серебряное око»", abilities: ["Ближний бой по заветам деда («зубами загрызи»).", "Копьё «Серебряное око» впрыскивает жидкий металл и растворяет плоть врага изнутри."], biography: "Верный друг детства Парта из Сноу-града и главный защитник семьи в Пур-Бризе.", relations: "Парт, Лилия, Физароли." },
-{ id: "zayan", books: ["book2", "book3"], type: "hero", name: "Заян", role: "Забытый Бог • Герой «Звёздного Наследия» и «Последней Звезды»", accent: "#38bdf8", vibe: "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.36), rgba(10,18,40,0.96) 75%)", icon: icons.zayan, quote: "«Я вспомнил, за что меня лишили небес... И я не отступлю.»", shortDesc: "Могущественный бог прошлого, лишённый сил и памяти за поддержку Астро. Пробуждается в финале трилогии.", appearance: "В «Звёздном Наследии» — обычный житель без памяти о прошлом; в «Последней Звезде» возвращает истинный божественный облик.", weapon: "Пробуждённая божественная сила", abilities: ["Возвращение утраченной памяти и первородной силы изначального бога.", "Способность противостоять сразу Омлеру и Первоисточнику."], biography: "Был наказан Небесным Порядком за поддержку Астро: у него забрали силы и память, бросив в мир Пур-Бриза. В «Последней Звезде» возвращает свою природу и сходится с Омлером и Первоисточником на краю конца света.", relations: "Астро (поддержал его в прошлом), Омлер и Первоисточник (противники в финале трилогии), Архитектор." },
-{ id: "reki", books: ["book1"], type: "villain", name: "Рэки", role: "Лидер Грешников Семи-Архата", accent: "#dc2626", vibe: "radial-gradient(circle at 50% 45%, rgba(220,38,38,0.36), rgba(34,6,6,0.96) 75%)", icon: icons.tentacles, quote: "«Вы лишь маленькие пушинки среди всей этой земли!»", shortDesc: "Падший с небес грешник из рухнувшей Кории, управляющий теневыми щупальцами.", appearance: "Высокий мужчина с красными глазами, во 2-й форме с множеством чёрных теневых рук и щупалец из спины.", weapon: "Теневые щупальца и Копья", abilities: ["Призыв теневых рук и щупалец из спины."], biography: "Низвергнут с небес за убийство семьи. Погиб в Кории от руки Дракона, который заморозил его сердце как трофей.", relations: "Кирена, МАЛ, Кукловод, Вендиго." },
-{ id: "kirena", books: ["book1"], type: "villain", name: "Кирена", role: "Богиня Смерти • Изгнанная 5-я Грешница", accent: "#e11d48", vibe: "radial-gradient(circle at 50% 45%, rgba(225,29,72,0.34), rgba(36,7,16,0.96) 75%)", icon: icons.shadowHand, quote: "«Ты не понимаешь, что для меня значило состоять в Грешниках...»", shortDesc: "Повелительница теневых рук из Семи-Архата. Живёт в доме Стихийников по контракту души с Астро.", appearance: "Высокая девушка в красно-чёрной одежде с оборванным знаком Семи-Архата.", weapon: "Теневые руки из-под земли", abilities: ["Призыв теневых рук из-под земли и открытие порталов в виде глаза в небе."], biography: "После изгнания из Грешников заключила контракт души с Астро и поселилась у Стихийников.", relations: "Астро (контракт души), Дракон, Рэки." },
-{ id: "puppeteer", books: ["book1"], type: "villain", name: "Кукловод", role: "Грешник Семи-Архата в маске", accent: "#8b5cf6", vibe: "radial-gradient(circle at 50% 45%, rgba(139,92,246,0.34), rgba(20,10,38,0.96) 75%)", icon: icons.puppetCross, quote: "«Я не вижу смысла убивать Стихийников.»", shortDesc: "Загадочный грешник в маске, освободивший Стихийников из подвала Нордэна.", appearance: "Высокая фигура в длинной тёмной мантии и маске.", weapon: "Тёмные оковы и Порталы", abilities: ["Управление темнотой и порталами."], biography: "Отказался подчиняться Рэки, спас ребят из темницы Нордэна и ушёл из Кории.", relations: "Дракон, Рэки." },
-{ id: "wendigo", books: ["book1"], type: "villain", name: "Вендиго", role: "Грешник Семи-Архата • Призыватель духов", accent: "#cbd5e1", vibe: "radial-gradient(circle at 50% 45%, rgba(203,213,225,0.26), rgba(16,20,28,0.96) 75%)", icon: icons.antlers, quote: "«Что, решил, что слишком слаб?»", shortDesc: "Грешник Кории с оленьим черепом, призывающий гигантского духа с мечом.", appearance: "Мрачный грешник с оленьим черепом и рогами.", weapon: "Призывной дух с мечом", abilities: ["Призыв гигантского духа-воина с мечом."], biography: "Пал в бою с Астро, а его олений череп Дракон забрал себе трофеем.", relations: "Рэки, Нордэн." },
-{ id: "norden", books: ["book1"], type: "villain", name: "Нордэн", role: "Хранитель Дерева Смерти • Император", accent: "#b91c1c", vibe: "radial-gradient(circle at 50% 45%, rgba(185,28,28,0.34), rgba(32,6,8,0.96) 75%)", icon: icons.brokenHeart, quote: "«Твои силы никогда не будут такими, чтобы противостоять Грешникам!»", shortDesc: "Брат-близнец Лонарда и отец Арины, убивший брата ради трона.", appearance: "Император в красной одежде и маске на нижней половине лица.", weapon: "Клинок и Тень-убийца", abilities: ["Власть хранителя Дерева Смерти."], biography: "По приказу мачехи подослал тень убить Лонарда. Погиб у дома Стихийников от топора Дракона.", relations: "Лонард, Арина." },
-{ id: "omler", books: ["book1", "book3"], type: "villain", name: "Омлер", role: "Порождение Небесного Порядка", accent: "#eab308", vibe: "radial-gradient(circle at 50% 45%, rgba(234,179,8,0.38), rgba(36,26,6,0.96) 75%)", icon: icons.spike, quote: "«Нарушившие небесный закон будут стёрты без следа.»", shortDesc: "Существо, рождённое из первого Шипа Небесного Порядка и объединившее все 4 пути богов.", appearance: "Нечеловеческая фигура, несущая энергию всех 4 путей Порядка.", weapon: "Шипы Небесного Порядка", abilities: ["Объединяет все 4 пути: Сознание, Создание, Сохранение и Разрушение.", "Сбрасывает с небес остальные Небесные Шипы."], biography: "Рождён из первого Небесного Шипа. В финале 4-го тома пал от первородной силы Бездны Дракона, а в «Последней Звезде» вместе с Первоисточником сражается против Заяна.", relations: "Аркон, Вейр, Зорд, Минар, Первоисточник, Заян." },
-{ id: "architect", books: ["book1", "book3"], type: "villain", name: "Архитектор", role: "Мужчина в розовом • Создатель миллиарда вселенных", accent: "#ec4899", vibe: "radial-gradient(circle at 50% 45%, rgba(236,72,153,0.34), rgba(38,8,24,0.96) 75%)", icon: icons.eyeCube, quote: "«Я помогу не вам, а Астро — он моё создание, лучшее среди остальных.»", shortDesc: "Создатель богов и более 1 миллиарда вселенных, считающий даже богов «сосудами» (Gefäße).", appearance: "Высокий мужчина с кудрявыми волосами и в очках, в тускло-розовом костюме, с глючащей тростью.", weapon: "Глючащая трость и Чёрный меч с белым шаром", abilities: ["Создание миров-симуляций и более 1 миллиарда вселенных (вместе с Первоисточником).", "Стоит выше Небесного Порядка."], biography: "Сотворил изначальных богов (включая Астро и 6-го бога — Дракона). Спас Астро в греческой симуляции и передал Дракону чёрный меч.", relations: "Астро, Дракон, Первоисточник, Заян." },
-{ id: "maestro", books: ["book2"], type: "villain", name: "Маэстро", role: "Хозяин театра и северного Пур-Бриза", accent: "#c026d3", vibe: "radial-gradient(circle at 50% 45%, rgba(192,38,211,0.34), rgba(30,8,36,0.96) 75%)", icon: icons.mask, quote: "«Я так и знал, что ты вернёшься на мой спектакль, дорогая...»", shortDesc: "Самовлюблённый манипулятор из прошлого Лилии, хозяин северного сектора Пур-Бриза.", appearance: "Хозяин старого театра с дорогой тростью.", weapon: "Трость и Театральные ловушки", abilities: ["Контроль над северным сектором Пур-Бриза и психологические манипуляции."], biography: "Был разгромлен Лилией, Партом и Василием в собственном театре.", relations: "Лилия, Парт, Василий." },
-{ id: "primordial", books: ["book3"], type: "villain", name: "Первоисточник", role: "Первородный Свет • Напарник Архитектора", accent: "#ffffff", vibe: "radial-gradient(circle at 50% 45%, rgba(255,255,255,0.38), rgba(40,34,16,0.96) 75%)", icon: icons.sun, quote: "«Любая тень будет выжжена добела.»", shortDesc: "Слепящая сущность чистого первородного света, создавшая вместе с Архитектором миллиард вселенных.", appearance: "Огромная слепящая сущность чистого света с сияющими крыльями-лучами.", weapon: "Первородный аннигилирующий свет", abilities: ["Создание вселенных наравне с Архитектором.", "Абсолютное выжигание тьмы Бездны и материи."], biography: "Напарник Архитектора. В финале «Последней Звезды» вместе с Омлером сходится в решающей битве против пробудившегося Заяна.", relations: "Архитектор, Омлер, Заян." }
-];
-const themes = {
-dragon: { title: "RADIO TAPOK — Монстр", album: "11790543", track: "70023749" },
-arina: { title: "Дима Билан — Невозможное возможно", album: "1566044", track: "29146016" },
-astro: { title: "Vanant — Проклятый Бог", album: "36174797", track: "138082446" },
-defender: { title: "RADIO TAPOK — Wrong Side of Heaven", album: "11426622", track: "68746324" },
-mal: { title: "Арктида — Всё на кон", album: "24570750", track: "110533928" },
-fizzarolli: { title: "Rammstein — Radio", album: "7524923", track: "52295995" },
-liliya: { title: "DEAD BLONDE — Бесприданница", album: "16554671", track: "81924969" },
-reki: { title: "Rammstein — Ausländer", album: "7524923", track: "52974547" },
-part: { title: "GSPD — Тру крайм", album: "43231947", track: "154038171" },
-vasiliy: { title: "DECORD — Без жалости", album: "3166012", track: "26589320" },
-maestro: { title: "Градусы — Режиссёр", album: "62234", track: "582507" },
-architect: { title: "Электрофорез — Фотограф", album: "22514233", track: "104555953" },
-norden: { title: "ADDicted! — Чего хотел добиться ты?", album: "29853220", track: "121483996" },
-alaris: { title: "Нэил Шери — Оптимист", album: "37018881", track: "140083015" }
-};
-const atlasData = [
-{ title: "🌑 Бездна", sub: "Книга I • Родина Дракона", col: "#a855f7", text: "Тёмный мир под ночным небом, созданный шестым богом — Драконом. Отделён огромной стеной и воротами, которые охраняет Мико." },
-{ title: "🏛️ Руины Кории", sub: "Книга I • Оплот Семи-Архата", col: "#dc2626", text: "Павшая цивилизация Грешников Семи-Архата. Попасть туда можно через портал в глубине Бездны." },
-{ title: "🌃 Пур-Бриз", sub: "Книга II • Звёздное Наследие", col: "#ff1e42", text: "Неоновый криминальный мегаполис: на юге правят Парт и Лилия, в театре севера сидел Маэстро, а ночной эфир держит радиостанция Физароли." },
-{ title: "❄️ Сноу-град", sub: "Книга II • Старая гвардия", col: "#38bdf8", text: "Суровый северный город с вечными морозами и жёсткими законами, где выросли Парт и Василий." },
-{ title: "☀️ Небесный Порядок", sub: "Книги I–III • Вершина мира", col: "#facc15", text: "Карающая структура из 20 богов четырёх путей (Сознания, Создания, Сохранения, Разрушения). Отсюда сбрасываются Небесные Шипы." },
-{ title: "✨ Край Конца Света", sub: "Книга III • Последняя Звезда", col: "#ffffff", text: "Точка столкновения пробудившегося Заяна против Омлера и Первоисточника, где решается судьба всей вселенной." }
-];
-const npcData = [
-{ name: "Галлах", sub: "Бармен «Bar of Paradise» • Брат МАЛа", col: "#4ade80", text: "Мускулистый бармен, передавший брату ключ от всех замков. Не любит, когда ломают двери и зовут его «Гал»." },
-{ name: "Семён Петрович", sub: "Опытный врач • Доктор рода Кавиев", col: "#38bdf8", text: "Врач из бывшего города Нордэна, лечивший Арину от наследственного гниения лёгких, а также Дракона, Роя и Кирену." },
-{ name: "Мико", sub: "Стражница ворот Бездны • «Мамка»", col: "#c084fc", text: "Высокая стражница ворот Бездны, которую местные зовут «Мамкой». Пропустила Стихийников после уговоров МАЛа." },
-{ name: "Сайрус", sub: "Первый Демон", col: "#fb923c", text: "Владеет стихийными силами драконов (огня, воды и льда). Помог Стихийникам в схватке с Вендиго." },
-{ name: "Стёпа и Тусик", sub: "Питомцы Дракона", col: "#a855f7", text: "Огромный четырёхлапый дракон Стёпа, живущий в сердце Дракона, и домашний ёжик Тусик." }
-];
-let curBook = "all", curRole = "all", curIdx = 0, filteredList = [], radioClicks = 0, alarisAdded = false;
-function switchTab(tab, btn) {
-document.querySelectorAll(".nav-link").forEach(b => b.classList.remove("active"));
-btn.classList.add("active");
-document.getElementById("tab-chars").style.display = tab === "chars" ? "block" : "none";
-document.getElementById("tab-atlas").style.display = tab === "atlas" ? "block" : "none";
-document.getElementById("tab-npcs").style.display = tab === "npcs" ? "block" : "none";
+
+       const characters = [
+      {
+        id: "dragon",
+        name: "Дракон",
+        role: "Хранитель Тьмы • Шестой Бог (Путь Тёмного Разрушения)",
+        category: "elementals",
+        accent: "#a855f7",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(168,85,247,0.36), rgba(24,10,42,0.96) 75%)",
+        icon: icons.dragon,
+        quote: "«Вы издеваетесь над нами из-за своей слабости! Вы пробудили во мне дракона...»",
+        shortDesc: "Шестое создание Архитектора и создатель Бездны, переродившийся в ней без памяти о прошлом.",
+        appearance: "Высокий парень (рост 1,88 м, по человеческим меркам 45 лет, но по меркам его расы — 18–19 лет). В форме Хранителя Тьмы: правый глаз разбит, левый — полностью белый; одет в чёрную рубашку, шубу с белым воротником и чёрно-белые штаны. При пробуждении зверя вырастает длинный драконий хвост, руки темнеют и покрываются когтями.",
+        abilities: [
+          "Сила пути «Тёмного Разрушения» и первородная мощь Бездны, способная буквально расколоть землю пополам.",
+          "Форма Хранителя Тьмы и 2-я боевая форма с нечеловеческой скоростью и силой.",
+          "Длинное чёрное копьё с пламенем Бездны и тяжёлый чёрный меч от Архитектора.",
+          "Призыв огромного дракона-питомца по имени Стёпа, живущего в его сердце."
+        ],
+        biography: "Изначально Дракон был шестым богом, сотворённым Архитектором, и обладал путём «Тёмного Разрушения». Именно он создал Бездну, но после своей смерти переродился в собственной же Бездне, потеряв память о божественном прошлом. В детстве во время войны потерял сестру под взрывами и до сих пор винит себя за то, что не успел её спасти. Попав в мир людей, стал лидером Стихийников и заменил отца Арине. В финале 4-го тома в схватке против Омлера Дракон пробудил первородную силу Бездны, разрезал землю пополам и одолел Омлера, но тьма поглотила его разум — и обезумевший Дракон пробил живот Астро рукой.",
+        relations: "Арина (считает его своим новым отцом), Защитник и Астро (верные братья по оружию), Архитектор (его создатель), Кирена (напряжённые отношения)."
+      },
+      {
+        id: "arina",
+        name: "Арина",
+        role: "Проводник душ • Наследница рода Кавиев",
+        category: "elementals",
+        accent: "#2dd4bf",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(45,212,191,0.3), rgba(8,28,34,0.96) 75%)",
+        icon: icons.heartChain,
+        quote: "«Ты пришёл не за мной, а чтобы освободить город от моего отца. А потом ты стал мне как новый отец.»",
+        shortDesc: "Дочь Нордэна, способная связываться с душами тех, кто без сознания или за гранью смерти.",
+        appearance: "Девушка 16 лет с тёмными, слегка кудрявыми волосами, невысокого роста (Дракону по грудь). Обычно носит белый тонкий свитер и джинсы.",
+        abilities: [
+          "Ментальная связь с душами людей, находящихся без сознания или уже умерших.",
+          "Невероятная стойкость духа, несмотря на слабое здоровье.",
+          "Носительница наследственного проклятия рода Кавиев (болезнь гниения лёгких)."
+        ],
+        biography: "Дочь императора Нордэна и матери-человека, чьё лицо в её памяти стёрлось помехами. После того как отец окончательно погряз в жестокости, Дракон спас Арину и забрал жить в дом Стихийников. Она смогла поговорить с душой Дракона за гранью смерти и ухаживала за раненым Роем.",
+        relations: "Дракон (считает его своим новым отцом), Нордэн (родной отец, предавший её), Астро и Защитник (вечно подкалывают их с Драконом)."
+      },
+      {
+        id: "astro",
+        name: "Астро",
+        role: "Звёздный Лорд • Бог Пространства",
+        category: "elementals",
+        accent: "#facc15",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(250,204,21,0.32), rgba(28,22,8,0.96) 75%)",
+        icon: icons.star,
+        quote: "«Я хотел быть для вас лучшим... Любое проявление моих сил могло привести к сбросу небесной колонны на нас всех.»",
+        shortDesc: "Один из изначальных Создателей вселенной, несущий проклятие перерождения ради свержения Небесного Порядка.",
+        appearance: "Высокий мужчина со звёздной аурой. Во 2-й форме (Звёздного Лорда) становится ещё выше, надевает шляпу и длинный плащ, из головы появляются 4 маленьких крыла, глаза становятся пустыми и чёрными, а руки покрываются ледяными шипами.",
+        abilities: [
+          "Магия пространства, создание куполов с созвездиями всех Стихийников и призыв душ павших со скрипками и оружием.",
+          "Мгновенное исцеление тяжелейших ран и запечатывание душ в сферы для воскрешения.",
+          "Проклятие перерождения: перерождается снова и снова, пока не свергнет 4 создателей Небесного Порядка."
+        ],
+        biography: "Лучшее творение Архитектора, один из изначальных богов-создателей вселенной. Когда четверо других богов предали его и создали Небесный Порядок, Астро отказался присоединиться и получил проклятие перерождения. В симуляции Архитектора в Древней Греции пожертвовал правой ногой и проткнул себе лёгкое ножом, чтобы спасти друзей. В финале 4-го тома пал от руки обезумевшего от силы Бездны Дракона.",
+        relations: "Архитектор (его создатель), Дракон и Защитник (лучшие друзья), Кирена (заключил контракт на её душу)."
+      },
+      {
+        id: "lonard",
+        name: "Лонард",
+        role: "Потомственный хранитель Дерева Жизни",
+        category: "elementals",
+        accent: "#38bdf8",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.32), rgba(7,24,42,0.96) 75%)",
+        icon: icons.lightning,
+        quote: "«Я Лонард, потомственный хранитель Дерева Жизни, у меня есть брат Нордэн — хранитель Дерева Смерти.»",
+        shortDesc: "Хранитель с кристальным мечом, павший от руки тени своего брата-близнеца, но сохранённый для воскрешения.",
+        appearance: "Высокий мужчина с волосами цвета кристалла, одетый в голубую, белую и чёрную одежду. За спиной носит огромный меч из чистого кристалла.",
+        abilities: [
+          "Связь с Деревом Жизни, где каждый лист отвечает за жизнь конкретного человека.",
+          "Мастерское владение кристальным мечом и боевая магия.",
+          "Его созвездие — сердце, расколотое посередине."
+        ],
+        biography: "Появился перед Стихийниками после активации Кристалла Забвения. После смерти матери закрылся в себе и отказался от трона, из-за чего по приказу мачехи и своего брата-близнеца Нордэна был подло убит тенью в собственной комнате. Астро запечатал его душу в сферу для будущего возрождения (если разбить её раньше времени — всему миру конец).",
+        relations: "Нордэн (брат-близнец и предатель), Арина (племянница), Дракон и Защитник (боевые товарищи)."
+      },
+      {
+        id: "defender",
+        name: "Защитник",
+        role: "Несокрушимый бастион отряда",
+        category: "elementals",
+        accent: "#fb923c",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(251,146,60,0.32), rgba(36,16,7,0.96) 75%)",
+        icon: icons.shield,
+        quote: "«Мы отомстим за него... Брат, давай договоримся, что ты больше не будешь трепать нам нервы.»",
+        shortDesc: "Боец в двухтонной тяжёлой броне с ракетными установками, способный в одиночку смести псов Небесного Порядка.",
+        appearance: "Наполовину человек (прожил 35 из 150 лет). Почти всегда носит двухтонный железный костюм-робот с глухим шлемом, скрывающим лицо.",
+        abilities: [
+          "Нечеловеческая физическая сила: легко носит двухтонную броню и выбивает каменные двери щелбаном.",
+          "Встроенные в руки ракетные установки и огненные реактивные ускорители в ногах.",
+          "Созвездие Девы-Близнецов и высокий болевой порог."
+        ],
+        biography: "Самый рассудительный и надёжный боец в доме Стихийников, который следит за порядком, готовит еду и удерживает Дракона от безрассудных поступков. В бою с псами Небесного Порядка первым пошёл в таран и разорвал их огненным рывком.",
+        relations: "Дракон и Астро (самые близкие друзья), Арина (относится к ней с теплотой и заботой)."
+      },
+      {
+        id: "mal",
+        name: "МАЛ",
+        role: "Авантюрист • Бывший 5-й Грешник",
+        category: "elementals",
+        accent: "#4ade80",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(74,222,128,0.3), rgba(8,30,18,0.96) 75%)",
+        icon: icons.cube,
+        quote: "«Ты считал всех своими рабами, Рэки. Для меня они теперь друзья!»",
+        shortDesc: "Милинов Алексей Львович — хитрый игрок с разными глазами, предавший Грешников ради свободы и казино.",
+        appearance: "Блондин ростом 178 см в шляпе с голубой полоской. Правый глаз ярко-фиолетовый, левый — выцветший серый. На пальцах носит 5 золотых колец, одет в зелёную футболку, чёрную кофту с белым мехом и белые шаровары.",
+        abilities: [
+          "Создание порталов Грешников и владение мечом.",
+          "2-я боевая форма: на лице появляется маска, шуба удлиняется, открывается способность к полёту.",
+          "Дар авантюриста и переговорщика."
+        ],
+        biography: "Занял место изгнанной Кирены среди Грешников Семи-Архата, но перешёл на сторону Стихийников. Достал у своего брата Галлаха ключ от всех замков, провёл отряд мимо стражницы Мико в Корию и после победы над Рэки продал Кристалл Свободы за 5 миллиардов золотых, чтобы открыть собственное казино.",
+        relations: "Галлах (родной брат, бармен в «Bar of Paradise»), Астро и Дракон (союзники), Рэки (бывший командир)."
+      },
+      {
+        id: "roy",
+        name: "Рой",
+        role: "Глава компании наёмных убийц",
+        category: "elementals",
+        accent: "#60a5fa",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(96,165,250,0.32), rgba(10,18,38,0.96) 75%)",
+        icon: icons.fang,
+        quote: "«Тебе в любом случае не жить. Арина, вы не переживайте — вашему отцу больно не будет.»",
+        shortDesc: "Опасный наёмник в белой шляпе и длинном плаще, выполняющий самые дорогие заказы.",
+appearance: "Высокий мужчина в белой шляпе, длинном плаще, серых штанах и с чёрной тростью. На его созвездии изображены два скрещённых пистолета.",
+abilities: [
+"Мастерский бой на топорах и стрельба из пистолета.",
+"Собственная разветвлённая сеть наёмников и огромный боевой опыт.",
+"Основатель и владелец бара «Bar of Paradise»."
+],
+biography: "Вышел на Стихийников во время охоты за головами (сначала за Яном, затем за императором Нордэном за 2 500 000 золотых). После тяжёлого ранения в схватке с Нордэном был спасён Драконом и Ариной, которые выходили его у себя дома.",
+relations: "Дракон и Астро (союзники), Арина (ухаживала за ним после ранения)."
+},
+{
+id: "part",
+name: "Парт",
+role: "Глава отдела наёмных убийц Пур-Бриза",
+category: "legacy",
+accent: "#ef4444",
+vibeBg: "radial-gradient(circle at 50% 45%, rgba(239,68,68,0.34), rgba(38,8,12,0.96) 75%)",
+icon: icons.pistol,
+quote: "«Для вас это кино, а для меня — жизнь! Если жизнь — это кино, то только в жанре хоррор!»",
+shortDesc: "Безжалостный профессионал, заходящий без стука с сумасшедшей улыбкой. Ради семьи сотрёт в порошок полгорода.",
+appearance: "Харизматичный, пугающий боец с двумя тяжёлыми пистолетами и хищной, безумной улыбкой.",
+abilities: [
+"Феноменальная стрельба с двух рук и акробатический ближний бой.",
+"Абсолютное хладнокровие и отсутствие колебаний.",
+"Лидер элитного отдела убийц синдиката Пур-Бриза."
+],
+biography: "Вырос вместе с Василием в суровом Сноу-граде, где закалился в уличных войнах. В Пур-Бризе возглавил отдел наёмных убийц, стал мужем и партнёром Лилии, а также приёмным отцом для Физароли. Вместе с Лилией и Василием разгромил театр Маэстро.",
+relations: "Лилия (жена и напарница), Физароли (приёмный сын), Василий (правая рука и лучший друг детства)."
+},
+{
+id: "liliya",
+name: "Лилия",
+role: "Совладелица синдиката Пур-Бриза",
+category: "legacy",
+accent: "#f4f4f5",
+vibeBg: "radial-gradient(circle at 50% 45%, rgba(244,244,245,0.24), rgba(18,18,24,0.96) 75%)",
+icon: icons.heartChain,
+quote: "«Я и правда рассказала подругам, какой ты дешёвый абьюзер... Мои подруги предпочитают заходить без стука.»",
+shortDesc: "Хладнокровная королева в чёрно-белом платье с вуалью, управляющая смертоносными шипастыми цепями.",
+appearance: "Элегантная, ледяная красавица в чёрно-белом платье с кружевной вуалью, перчатках и на острых каблуках.",
+abilities: [
+"Виртуозное владение длинными цепями с острыми наконечниками.",
+"Острый стратегический ум и железная выдержка.",
+"Руководство теневым синдикатом Пур-Бриза наравне с Партом."
+],
+biography: "Разорвав контроль манипулятора Маэстро из своего прошлого, Лилия стала одной из самых влиятельных и опасных фигур Пур-Бриза. Вместе с Партом и Василием вернулась в старый театр северного сектора и поставила точку в истории Маэстро.",
+relations: "Парт (муж и боевой партнёр), Физароли (приёмный сын), Василий (верный соратник), Маэстро (поверженный враг)."
+},
+{
+id: "fizzarolli",
+name: "Физароли",
+role: "Владелец Отеля и ночной радиоведущий",
+category: "legacy",
+accent: "#ff1e42",
+vibeBg: "radial-gradient(circle at 50% 45%, rgba(255,30,66,0.36), rgba(40,6,16,0.96) 75%)",
+icon: icons.tower,
+quote: "«В ночном эфире Пур-Бриза слышно каждый ваш секрет...»",
+shortDesc: "Приёмный сын Парта и Лилии, вещающий в ночном эфире Пур-Бриза и несущий в душе Алариса — нового Бога Сознания.",
+appearance: "Стильный хозяин ночного заведения и радиостудии Пур-Бриза с алой аурой радиоволн.",
+abilities: [
+"Пробуждающаяся сила Бога Сознания из-за вселившегося при рождении Алариса.",
+"Контроль над информационным полем Пур-Бриза через радиостанцию, Отель и Бар.",
+"Тонкое чутьё на ложь и скрытые мотивы людей."
+],
+biography: "Приёмный сын Парта и Лилии, в душу которого при рождении вселился Аларис — Бог Сознания, занявший место прежнего первого Бога. Выбрав свой путь в криминальной столице, Физ держит Отель, Бар и ночной радиоэфир Пур-Бриза.",
+relations: "Парт и Лилия (приёмные родители), Василий (старший товарищ и защитник семьи), Аларис (вселился в его душу при рождении)."
+},
+{
+id: "vasiliy",
+name: "Василий",
+role: "Правая рука Парта • Старая гвардия",
+category: "legacy",
+accent: "#94a3b8",
+vibeBg: "radial-gradient(circle at 50% 45%, rgba(148,163,184,0.3), rgba(15,23,34,0.96) 75%)",
+icon: icons.gauntlet,
+quote: "«Слышал даму, клоун?! Твои дешёвые фокусы здесь больше не работают!»",
+shortDesc: "Закалённый боец с тяжёлой железной перчаткой и заветам деда из Сноу-града — в ближнем бою не оставляет шансов.",
+appearance: "Мощный боец северной закалки с массивной механической железной перчаткой/рукой-бронёй.",
+abilities: [
+"Сокрушительный ближний бой с использованием тяжёлой железной перчатки по заветам деда («зубами загрызи»).",
+"Владение копьём «Серебряное око», впрыскивающим жидкий металл через микроотверстия в острие и растворяющим плоть изнутри.",
+"Бешеная хватка и выносливость, воспитанная с детства в Сноу-граде."
+],
+biography: "Вырос в Сноу-граде под суровыми поучениями отца и деда («зубами загрызи»). Стал самым верным другом и правой рукой Парта в мафии Пур-Бриза, прикрывая его, Лилию и Физароли в самых горячих переделках.",
+relations: "Парт (лучший друг и босс), Лилия и Физароли (семья, за которую стоит горой)."
+},
+      {
+        id: "reki",
+        name: "Рэки",
+        role: "Лидер Грешников Семи-Архата",
+        category: "villains",
+        accent: "#dc2626",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(220,38,38,0.36), rgba(34,6,6,0.96) 75%)",
+        icon: icons.tentacles,
+        quote: "«Вы лишь маленькие пушинки среди всей этой земли, не вы правите этим миром!»",
+        shortDesc: "Падший с небес грешник из рухнувшей Кории, управляющий теневыми щупальцами и державший всех в страхе.",
+        appearance: "Высокий мужчина с красными глазами, одетый в чёрно-багровый плащ. Во 2-й форме его тело перебинтовано, а из спины вырастает множество чёрных теневых рук и щупалец.",
+        abilities: [
+          "Призыв чёрных теневых рук и смертоносных щупалец из спины.",
+          "Метание энергетических копий и высокая регенерация.",
+          "Власть над Грешниками Семи-Архата."
+        ],
+        biography: "Был низвергнут с небес за предательство и убийство собственной семьи. Возглавил Грешников Семи-Архата, изгнал Кирену, но в финальной битве в Кории был предан МАЛом и погиб от руки Дракона, который пробил ему грудь и заморозил сердце как трофей.",
+        relations: "Кирена, МАЛ, Кукловод и Вендиго (бывшие подчинённые), Дракон и Астро (главные враги)."
+      },
+      {
+        id: "kirena",
+        name: "Кирена",
+        role: "Богиня Смерти • Изгнанная 5-я Грешница",
+        category: "villains",
+        accent: "#e11d48",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(225,29,72,0.34), rgba(36,7,16,0.96) 75%)",
+        icon: icons.shadowHand,
+        quote: "«Ты не понимаешь, что для меня значило состоять в Грешниках...»",
+        shortDesc: "Повелительница теневых рук из Семи-Архата. После изгнания поселилась под одной крышей со Стихийниками.",
+        appearance: "Высокая девушка в красно-чёрной одежде с оборванным знаком Семи-Архата на груди.",
+        abilities: [
+          "Призыв теневых рук из-под земли, способных сковывать и душить противников.",
+          "Открытие порталов в виде огромного глаза в небе.",
+          "Божественная природа смерти из павшей цивилизации Кория."
+        ],
+        biography: "Занимала 5-е место по силе среди Грешников Семи-Архата. После поражения Рэки прилюдно сорвал с неё знак грешника. Заключив контракт души с Астро, Кирена переехала жить в дом Стихийников, где постоянно конфликтовала с Драконом.",
+        relations: "Астро (контракт души), Дракон (тяжёлые конфликты), Рэки (бывший лидер)."
+      },
+      {
+        id: "puppeteer",
+        name: "Кукловод",
+        role: "Грешник Семи-Архата в маске",
+        category: "villains",
+        accent: "#8b5cf6",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(139,92,246,0.34), rgba(20,10,38,0.96) 75%)",
+        icon: icons.puppetCross,
+        quote: "«Я не вижу смысла убивать Стихийников и не буду принимать в этом участие.»",
+        shortDesc: "Загадочный манипулятор в мантии, отказавшийся слепо подчиняться Рэки и помогший Стихийникам.",
+        appearance: "Высокая фигура в длинной тёмной мантии и маске, полностью скрывающей лицо.",
+        abilities: [
+          "Контроль над темнотой, связывание противников и создание замкнутых пространств.",
+          "Мгновенное перемещение через порталы.",
+          "Холодный расчёт и независимость от приказов."
+        ],
+        biography: "Один из самых загадочных Грешников Семи-Архата. Увидел в Стихийниках силу, с которой лучше не воевать: тайно встретился с Драконом, предупредил его о мощи Астро, освободил ребят из темницы Нордэна и ушёл из Кории.",
+        relations: "Дракон (неожиданный союзник в критический момент), Рэки (считал его глупым волком)."
+      },
+      {
+        id: "wendigo",
+        name: "Вендиго",
+        role: "Грешник Семи-Архата • Призыватель духов",
+        category: "villains",
+        accent: "#cbd5e1",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(203,213,225,0.26), rgba(16,20,28,0.96) 75%)",
+        icon: icons.antlers,
+        quote: "«Что, решил, что слишком слаб?»",
+        shortDesc: "Один из грешников Кории, призывающий гигантского духа с мечом. Оставил свой олений череп трофеем Дракону.",
+        appearance: "Мрачный грешник с оленьим черепом и ветвистыми рогами.",
+        abilities: [
+          "Призыв колоссального духа-воина с огромным мечом.",
+          "Магические путы, способные обездвижить противников.",
+          "Высокая стойкость к обычным атакам."
+        ],
+        biography: "Верный соратник Рэки, участвовавший в нападениях на Стихийников и помогавший Нордэну. В решающей битве был схвачен Астро и раздавлен его ледяным ударом о землю, а его олений череп Дракон забрал себе как трофей.",
+        relations: "Рэки (командир), Нордэн (временный союзник), Астро и Дракон (противники)."
+      },
+      {
+        id: "norden",
+        name: "Нордэн",
+        role: "Хранитель Дерева Смерти • Император",
+        category: "villains",
+        accent: "#b91c1c",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(185,28,28,0.34), rgba(32,6,8,0.96) 75%)",
+        icon: icons.brokenHeart,
+        quote: "«Ты никто, твои силы никогда не будут такими, чтобы противостоять Грешникам!»",
+        shortDesc: "Брат-близнец Лонарда и отец Арины, отдавший приказ убить брата ради трона.",
+        appearance: "Император в красных одеждах и маске, закрывающей нижнюю половину лица.",
+        abilities: [
+          "Власть потомственного хранителя Дерева Смерти.",
+          "Командование армией рыцарей и союзы с Грешниками.",
+          "Жестокий рукопашный и мечевой бой."
+        ],
+        biography: "По требованию мачехи подослал тень убить своего брата-близнеца Лонарда, чтобы занять трон. Заключил Стихийников в пыточный подвал с водой и цепями, пренебрегал дочерью Ариной и пал в схватке у дома Стихийников от удара топором Дракона.",
+        relations: "Лонард (брат-близнец), Арина (родная дочь), Дракон (убил его в бою)."
+      },
+      {
+        id: "omler",
+        name: "Омлер",
+        role: "Порождение Небесного Порядка",
+        category: "villains",
+        accent: "#eab308",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(234,179,8,0.38), rgba(36,26,6,0.96) 75%)",
+        icon: icons.spike,
+        quote: "«Нарушившие небесный закон будут стёрты без следа.»",
+        shortDesc: "Существо, рождённое буквально из самого Шипа Небесного Порядка и объединившее все четыре пути богов.",
+        appearance: "Ослепительная, нечеловеческая фигура, несущая в себе ауру всех четырёх божественных путей Небесного Порядка.",
+        abilities: [
+          "Объединяет в себе сразу все 4 пути богов: Сознание, Создание, Сохранение и Разрушение.",
+          "Сбрасывает с небес своих «братьев» — остальные Небесные Шипы.",
+          "Колоссальная мощь, равная сильнейшим сущностям вселенной."
+        ],
+        biography: "Когда четверо богов-основателей (Аркон, Вейр, Зорд и Минар) создали Небесный Порядок и выковали первый Небесный Шип, из самого этого Шипа родилось уникальное существо — Омлер. В финале 4-го тома он сражался против Дракона и остальных Стихийников и пал, когда Дракон пробудил первородную силу Бездны и разрезал землю пополам.",
+        relations: "Аркон, Вейр, Зорд и Минар (создатели Небесного Порядка), Дракон (противник в финале 4-го тома)."
+      },
+      {
+        id: "architect",
+        name: "Архитектор",
+        role: "Мужчина в розовом • Создатель симуляции",
+        category: "villains",
+        accent: "#ec4899",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(236,72,153,0.34), rgba(38,8,24,0.96) 75%)",
+        icon: icons.eyeCube,
+        quote: "«Я помогу не вам, а Астро — он моё создание, лучшее среди пяти, самый умный, сильный и добрый.»",
+        shortDesc: "Создатель изначальных богов и миллиарда вселенных, заперший Стихийников в греческой симуляции ради спасения Астро.",
+        appearance: "Высокий мужчина с кудрявыми волосами и в очках, одетый в тускло-розовый костюм. В руках держит длинную трость с глючащей текстурой. Свои истинные мысли проговаривает на немецком языке.",
+        abilities: [
+          "Создание целых миров-симуляций и более 1 миллиарда вселенных (вместе с Первоисточником).",
+          "Призыв чёрных искажённых псов Небесного Порядка и теневых щупалец.",
+          "Владение легендарным тяжёлым чёрным мечом с белым шаром и орнаментом змее-дракона.",
+          "Стоит выше Небесного Порядка как создатель изначальных богов (включая Астро и шестого бога — Дракона)."
+        ],
+        biography: "Исчез на сотни лет после сотворения изначальных богов-создателей и вернулся, когда Дракон появился на земле. Считает даже богов «сосудами» (Gefäße). Чтобы уберечь Астро от удара Небесного Порядка, запер Стихийников в симуляции Древней Греции, лично реанимировал Астро и передал Дракону чёрный меч.",
+        relations: "Астро (его любимое творение), Дракон (его шестое создание, которому он передал чёрный меч), Первоисточник (напарник по творению вселенных)."
+      },
+      {
+        id: "maestro",
+        name: "Маэстро",
+        role: "Хозяин театра и северного Пур-Бриза",
+        category: "villains",
+        accent: "#c026d3",
+        vibeBg: "radial-gradient(circle at 50% 45%, rgba(192,38,211,0.34), rgba(30,8,36,0.96) 75%)",
+        icon: icons.mask,
+        quote: "«Я так и знал, что ты вернёшься на мой спектакль, дорогая... Этот город — моя сцена.»",
+        shortDesc: "Самовлюблённый манипулятор и режиссёр из прошлого Лилии, превращающий чужие жизни в свой спектакль.",
+        appearance: "Импозантный глава северного сектора Пур-Бриза с бархатным голосом, снисходительной ухмылкой и дорогой тростью.",
+        abilities: [
+          "Контроль над северным сектором Пур-Бриза и армией вооружённых головорезов.",
+          "Мастерство психологических манипуляций и театральных ловушек.",
+          "Управление собственной криминальной сетью из старого театра."
+        ],
+biography: "Человек из прошлого Лилии, привыкший считать людей своими марионетками. Устроил ловушку в главном зале старого театра на севере Пур-Бриза, но Лилия, Парт и Василий ворвались без стука и разгромили его охрану.",
+relations: "Лилия (повержен ею на собственной сцене), Парт и Василий (враги из южного синдиката)."
 }
-const bookThemes = {
-all: { col: "#a855f7", glow: "rgba(168,85,247,0.35)", bg1: "#140a26", bg2: "#050508", pCol: "#e9d5ff" },
-book1: { col: "#38bdf8", glow: "rgba(56,189,248,0.35)", bg1: "#09192f", bg2: "#050508", pCol: "#bae6fd" },
-book2: { col: "#ff1e42", glow: "rgba(255,30,66,0.38)", bg1: "#290712", bg2: "#060408", pCol: "#fda4af" },
-book3: { col: "#facc15", glow: "rgba(250,204,21,0.4)", bg1: "#261d05", bg2: "#080704", pCol: "#fef08a" }
-};
-function selectBook(b, btn) {
-curBook = b;
-document.querySelectorAll(".book-btn").forEach(x => x.classList.remove("active"));
-btn.classList.add("active");
-const th = bookThemes[b];
-document.documentElement.style.setProperty("--theme-color", th.col);
-document.documentElement.style.setProperty("--theme-glow", th.glow);
-renderCards();
-}
-function selectRole(r, btn) {
-curRole = r;
-document.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
-btn.classList.add("active");
-renderCards();
-}
-function renderCards() {
-const q = document.getElementById("search-input").value.trim().toLowerCase();
+];   
 const grid = document.getElementById("cards-grid");
-filteredList = characters.filter(c => {
-const okBook = curBook === "all" || c.books.includes(curBook);
-const okRole = curRole === "all" || c.type === curRole;
-const okText = !q || (c.name + " " + c.role + " " + c.shortDesc + " " + c.weapon).toLowerCase().includes(q);
-return okBook && okRole && okText;
-});
-grid.innerHTML = filteredList.map(c => <div class="char-card" style="--accent:${c.accent};--vibe:${c.vibe}" onclick="openModal('${c.id}')"> <div class="emblem-stage"><div class="emblem-halo"></div>${c.icon}</div> <div class="char-info"> <div class="char-tags"> ${c.books.map(b =>${b === 'book1' ? 'Книга I' : b === 'book2' ? 'Книга II' : 'Книга III'}).join("")} </div> <div class="char-name">${c.name}</div> <div class="char-role">${c.role}</div> <div class="char-desc">${c.shortDesc}</div> <div class="char-cta">Открыть досье →</div> </div> </div> ).join("");
+const homeView = document.getElementById("home-view");
+const dossierView = document.getElementById("dossier-view");
+const dossierContent = document.getElementById("dossier-content");
+let currentFilter = "all";
+let currentDossierId = null;
+
+function makeEl(tag, className, text) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== undefined) el.textContent = text;
+  return el;
 }
-function openModal(id) {
-curIdx = filteredList.findIndex(c => c.id === id);
-const c = filteredList[curIdx] || characters.find(x => x.id === id);
-if (!c) return;
-const modal = document.getElementById("dossier-modal");
-const box = document.getElementById("modal-box");
-box.style.setProperty("--accent", c.accent);
-box.style.setProperty("--vibe", c.vibe);
-const t = themes[c.id];
-const musicHtml = t ? <div class="m-box full"><h4>♪ Саундтрек: ${t.title}</h4><iframe frameborder="0" style="border:none;width:100%;height:110px;border-radius:10px;" src="https://yandex.ru{t.album}/track/${t.track}"></iframe></div> : "";
-box.innerHTML = <div class="modal-nav"> <button class="m-btn" onclick="closeModal()">✕ Закрыть</button> <div style="display:flex;gap:8px;"> <button class="m-btn" onclick="stepModal(-1)">← Пред.</button> <button class="m-btn" onclick="stepModal(1)">След. →</button> </div> </div> <div class="modal-hero"> <div class="modal-emblem">${c.icon}</div> <div style="flex:1;min-width:220px;"> <div style="font-size:2rem;font-weight:900;color:#fff;margin-bottom:4px;">${c.name}</div> <div style="color:var(--accent);font-weight:700;margin-bottom:10px;">${c.role}</div> <div style="font-style:italic;color:#e2e8f0;border-left:3px solid var(--accent);padding-left:12px;">${c.quote}</div> </div> </div> <div class="modal-grid"> <div class="m-box"><h4>Внешность</h4><p>${c.appearance}</p></div> <div class="m-box"><h4>Оружие и артефакты</h4><p>${c.weapon}</p></div> <div class="m-box full"><h4>Способности</h4><ul>${c.abilities.map(a =>${a}).join("")}</ul></div> <div class="m-box full"><h4>Биография и роль в сюжете</h4><p>${c.biography}</p></div> <div class="m-box full"><h4>Связи</h4><p>${c.relations}</p></div> ${musicHtml} </div> ;
-modal.style.display = "flex";
+
+function renderCards() {
+  const query = document.getElementById("search-input").value.trim().toLowerCase();
+  grid.innerHTML = "";
+  const list = characters.filter(function(c) {
+    const matchCat = currentFilter === "all" || c.category === currentFilter;
+    const matchText = !query || c.name.toLowerCase().indexOf(query) !== -1 || c.role.toLowerCase().indexOf(query) !== -1 || c.shortDesc.toLowerCase().indexOf(query) !== -1;
+    return matchCat && matchText;
+  });
+  list.forEach(function(char) {
+    const badgeText = char.category === "elementals" ? "Стихийники" : char.category === "legacy" ? "Звёздное Наследие" : "Антагонист";
+    const card = makeEl("div", "card");
+    card.style.setProperty("--accent", char.accent);
+    card.style.setProperty("--vibe-bg", char.vibeBg);
+    card.onclick = function() { openDossier(char.id); };
+    const emblemBox = makeEl("div", "emblem-box");
+    emblemBox.appendChild(makeEl("div", "emblem-ring"));
+    emblemBox.insertAdjacentHTML("beforeend", char.icon);
+    const body = makeEl("div", "card-body");
+    body.appendChild(makeEl("span", "badge", badgeText));
+    body.appendChild(makeEl("div", "card-title", char.name));
+    body.appendChild(makeEl("div", "card-sub", char.role));
+    body.appendChild(makeEl("div", "card-desc", char.shortDesc));
+    body.appendChild(makeEl("div", "card-more", "Открыть полное досье →"));
+    card.appendChild(emblemBox);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
 }
-function stepModal(s) {
-if (!filteredList.length) return;
-curIdx = (curIdx + s + filteredList.length) % filteredList.length;
-openModal(filteredList[curIdx].id);
+
+function filterCards(category, btn) {
+  currentFilter = category;
+  document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+  btn.classList.add("active");
+  renderCards();
 }
-function closeModal() { document.getElementById("dossier-modal").style.display = "none"; }
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
-function clickRadio() {
-radioClicks++;
-const sub = document.getElementById("radio-sub");
-if (radioClicks >= 5 && !alarisAdded) {
-alarisAdded = true;
-sub.textContent = "👁 Аларис разблокирован!";
-document.getElementById("radio-widget").style.borderColor = "#38bdf8";
-document.getElementById("radio-led").style.background = "#38bdf8";
-characters.unshift({
-id: "alaris", books: ["book2"], type: "villain", name: "Аларис // ???",
-role: "Новый Бог Сознания • Вселился в душу Физароли", accent: "#38bdf8",
-vibe: "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.42), rgba(10,16,36,0.98) 75%)",
-icon: icons.star,
-quote: "«@#&^@))@*_$ ... Разум смертных слишком хрупок, чтобы выдержать мой облик ???»",
-shortDesc: "Новый Бог Сознания вместо Аркона, вселившийся в душу Физароли при его рождении.",
-appearance: "Внутри сознания Физароли — ментальный взлом; при прорыве сливается с радиовышкой Пур-Бриза в чудовищного монстра.",
-weapon: "Радиоволны Пур-Бриза и Око Сознания",
-abilities: ["Занял место прежнего первого Бога Сознания (Аркона).", "Вселился в душу Физароли при его рождении.", "Уязвим к копью Василия «Серебряное око»."],
-biography: "Новый Бог Сознания, занявший место Аркона и вселившийся в душу Физароли при его рождении.",
-relations: "Физароли (носитель), Аркон (предшественник), Василий."
-});
+
+function handleSearch() {
+  renderCards();
+}
+
+function openDossier(charId) {
+  const char = characters.find(function(c) { return c.id === charId; });
+  if (!char) return;
+  currentDossierId = charId;
+  dossierView.style.setProperty("--accent", char.accent);
+  dossierView.style.setProperty("--vibe-bg", char.vibeBg);
+  dossierContent.innerHTML = "";
+  const header = makeEl("div", "dossier-header");
+  const emblem = makeEl("div", "dossier-emblem");
+  emblem.insertAdjacentHTML("beforeend", char.icon);
+  const headInfo = makeEl("div", "dossier-head-info");
+  headInfo.appendChild(makeEl("div", "dossier-name", char.name));
+  headInfo.appendChild(makeEl("div", "dossier-role", char.role));
+  headInfo.appendChild(makeEl("div", "dossier-quote", char.quote));
+  header.appendChild(emblem);
+  header.appendChild(headInfo);
+  const sections = makeEl("div", "dossier-sections");
+  const bioBox = makeEl("div", "dossier-box full-width");
+  bioBox.appendChild(makeEl("h3", "", "Биография и роль в сюжете"));
+  bioBox.appendChild(makeEl("p", "", char.biography));
+  const abilBox = makeEl("div", "dossier-box");
+  abilBox.appendChild(makeEl("h3", "", "Способности и силы"));
+  const ul = makeEl("ul");
+  char.abilities.forEach(function(item) {
+    ul.appendChild(makeEl("li", "", item));
+  });
+  abilBox.appendChild(ul);
+  const appBox = makeEl("div", "dossier-box");
+  appBox.appendChild(makeEl("h3", "", "Внешность и образ"));
+  appBox.appendChild(makeEl("p", "", char.appearance));
+  const relBox = makeEl("div", "dossier-box full-width");
+  relBox.appendChild(makeEl("h3", "", "Связи с другими персонажами"));
+  relBox.appendChild(makeEl("p", "", char.relations));
+  sections.appendChild(bioBox);
+  sections.appendChild(abilBox);
+  sections.appendChild(appBox);
+  sections.appendChild(relBox);
+  dossierContent.appendChild(header);
+  dossierContent.appendChild(sections);
+  homeView.style.display = "none";
+  dossierView.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function navigateDossier(step) {
+  const idx = characters.findIndex(function(c) { return c.id === currentDossierId; });
+  if (idx === -1) return;
+  const nextIdx = (idx + step + characters.length) % characters.length;
+  openDossier(characters[nextIdx].id);
+}
+
+function closeDossier() {
+  dossierView.style.display = "none";
+  homeView.style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 renderCards();
-openModal("alaris");
-} else if (!alarisAdded) {
-sub.textContent = ⚡ Помехи (${radioClicks}/5)...;
-} else {
-openModal("alaris");
-}
-}
-document.getElementById("atlas-grid").innerHTML = atlasData.map(a => <div class="info-card" style="--c:${a.col}"><h3>${a.title}</h3><small>${a.sub}</small><p>${a.text}</p></div>).join("");
-document.getElementById("npc-grid").innerHTML = npcData.map(n => <div class="info-card" style="--c:${n.col}"><h3>${n.name}</h3><small>${n.sub}</small><p>${n.text}</p></div>).join("");
-(function initBg() {
-const c = document.getElementById("universe-canvas"), ctx = c.getContext("2d");
-let w = c.width = window.innerWidth, h = c.height = window.innerHeight;
-window.addEventListener("resize", () => { w = c.width = window.innerWidth; h = c.height = window.innerHeight; });
-const pts = Array.from({ length: 110 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.8 + 0.4, s: Math.random() * 0.35 + 0.08 }));
-let ang = 0;
-function draw() {
-const th = bookThemes[curBook];
-const g = ctx.createRadialGradient(w * 0.5, h * 0.25, 40, w * 0.5, h * 0.5, Math.max(w, h) * 0.85);
-g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
-ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-ang += 0.0025;
-ctx.save(); ctx.translate(w * 0.5, 220); ctx.rotate(ang);
-ctx.strokeStyle = th.glow; ctx.lineWidth = 1.5;
-ctx.beginPath(); ctx.arc(0, 0, 210, 0, Math.PI * 2); ctx.stroke();
-ctx.rotate(-ang * 2); ctx.setLineDash([8, 12]);
-ctx.beginPath(); ctx.arc(0, 0, 280, 0, Math.PI * 2); ctx.stroke();
-ctx.restore();
-ctx.fillStyle = th.pCol;
-pts.forEach(p => {
-p.y -= p.s; if (p.y < 0) { p.y = h; p.x = Math.random() * w; }
-ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-});
-ctx.globalAlpha = 1;
-requestAnimationFrame(draw);
-}
-draw();
-})();
-renderCards();
- </script>
+</script>
+    
+<script>
+  (function() {
+    if (document.getElementById('purbreeze-radio')) return;
+
+    function getAlarisSvg() {
+      const ns = "http://www." + "w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 100 100");
+      const star = document.createElementNS(ns, "polygon");
+      star.setAttribute("points", "50,4 59,36 91,22 72,50 96,70 62,72 68,96 50,74 32,96 38,72 4,70 28,50 9,22 41,36");
+      star.setAttribute("fill", "none");
+      star.setAttribute("stroke", "currentColor");
+      star.setAttribute("stroke-width", "2.5");
+      star.setAttribute("opacity", "0.75");
+      const eye = document.createElementNS(ns, "path");
+      eye.setAttribute("d", "M16 50c11-17 23-24 34-24s23 7 34 24c-11 17-23 24-34 24S27 67 16 50z");
+      const p1 = document.createElementNS(ns, "circle");
+      p1.setAttribute("cx", "50"); p1.setAttribute("cy", "50"); p1.setAttribute("r", "11");
+      p1.setAttribute("fill", "#050508");
+      const p2 = document.createElementNS(ns, "circle");
+      p2.setAttribute("cx", "50"); p2.setAttribute("cy", "50"); p2.setAttribute("r", "5");
+      svg.appendChild(star); svg.appendChild(eye); svg.appendChild(p1); svg.appendChild(p2);
+      return svg.outerHTML;
+    }
+
+    const r = document.createElement('div');
+    r.id = 'purbreeze-radio';
+    r.style.cssText = 'position:fixed;bottom:22px;right:22px;z-index:9999;max-width:255px;background:linear-gradient(145deg,#160912,#09090d);border:1.5px solid #ff1e42;box-shadow:0 0 20px rgba(255,30,66,0.45);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;';
+
+    const led = document.createElement('div');
+    led.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#ff1e42;box-shadow:0 0 10px #ff1e42;flex-shrink:0;';
+
+    const info = document.createElement('div');
+    const title = document.createElement('div');
+    title.style.cssText = 'font-size:13px;font-weight:700;color:#ffe4e6;';
+    title.textContent = '📻 РАДИО ПУР-БРИЗ';
+
+    const sub = document.createElement('div');
+    sub.style.cssText = 'font-size:11px;color:#fb7185;';
+    sub.textContent = 'Нажми для связи с эфиром';
+
+    info.appendChild(title); info.appendChild(sub);
+    r.appendChild(led); r.appendChild(info);
+    document.body.appendChild(r);
+
+    let ctx = null, play = false, cnt = 0, done = false;
+
+    r.onclick = function() {
+      cnt++;
+      if (cnt >= 5 && !done) {
+        cnt = 0; done = true;
+        title.textContent = '👁 АЛАРИС // ???';
+        sub.textContent = '@#&^@))@*_$@*+!)#';
+        r.style.borderColor = '#38bdf8';
+        r.style.boxShadow = '0 0 40px #38bdf8';
+        led.style.background = '#38bdf8';
+
+        const gs = ['@#&^@))@*_$@*+!)#+!)#(($&', '??? // @#&^@))@*_$ // ???', '!@#$%^&*()_+??@#&^@))@*', '??? БОГ СОЗНАНИЯ ??? @#&^'];
+        document.querySelectorAll('.card-title').forEach(function(el, i) {
+          el.textContent = '??? АЛАРИС ???';
+          el.style.color = '#38bdf8';
+          const s = document.querySelectorAll('.card-sub')[i]; if (s) s.textContent = gs[i % 4];
+          const d = document.querySelectorAll('.card-desc')[i]; if (d) d.textContent = '@#&^@))@*_$@*+!)#+!)#(($& ??? @#&^@))@*_$@*+!)#+!)#(($& ???';
+          const bg = document.querySelectorAll('.badge')[i]; if (bg) bg.textContent = '??? // ???';
+        });
+
+        if (typeof characters !== 'undefined') {
+          characters.unshift({
+            id: "alaris",
+            name: "Аларис // ???",
+            role: "Бог Сознания • @#&^@))@*_$@*+!)#",
+            category: "villains",
+            accent: "#38bdf8",
+            vibeBg: "radial-gradient(circle at 50% 45%, rgba(56,189,248,0.42), rgba(10,16,36,0.98) 75%)",
+            icon: getAlarisSvg(),
+            quote: "«@#&^@))@*_$@*+!)#+!)#(($& ... Разум смертных слишком хрупок, чтобы выдержать мой истинный облик ???»",
+            shortDesc: "Тайный Бог пути Сознания. Смертные не видели его лица — попытка заглянуть в его разум оставляет лишь @#&^@))@*_$ и ???.",
+            appearance: "??? // ДАННЫЕ ПОВРЕЖДЕНЫ МЕНТАЛЬНЫМ ВЗЛОМОМ (@#&^@))@*_$@*+!)#+!)#(($&). Истинный облик скрыт от глаз смертных.",
+            abilities: [
+              "Абсолютная власть над разумом, памятью и восприятием реальности.",
+              "Ментальное искажение: стирает свой облик из памяти любого, кто на него взглянет (???).",
+              "Резонанс пути Сознания, пробуждающийся в эфире Физароли в Пур-Бризе.",
+              "Символ — Всевидящее Око внутри восьмиконечной звезды Небесного Порядка."
+            ],
+            biography: "Один из высших богов пути Сознания, связанный с наследием Аркона и Небесного Порядка. Долгое время оставался в тени, пока перегрузка частот на радиостанции Пур-Бриза не открыла доступ к его досье.",
+            relations: "Аркон (первый Бог Сознания), Физароли (носитель пробуждающейся силы пути Сознания), Архитектор (???)."
+          });
+        }
+
+        setTimeout(function() {
+          title.textContent = '📻 РАДИО ПУР-БРИЗ';
+          sub.textContent = '👁 Файл Алариса разблокирован!';
+          r.style.borderColor = '#38bdf8';
+          led.style.background = '#38bdf8';
+          if (typeof renderCards === 'function') renderCards();
+        }, 4200);
+      } else if (!done) {
+        sub.textContent = '⚡ ПОМЕХИ (' + cnt + '/5)...';
+      }
+
+      if (play) return;
+      play = true;
+      const sh = setInterval(function() {
+        r.style.transform = 'translate(' + ((Math.random() - 0.5) * 6) + 'px,' + ((Math.random() - 0.5) * 6) + 'px)';
+      }, 45);
+
+      if (navigator.vibrate) navigator.vibrate([120, 40, 180, 40, 250, 50, 300]);
+
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume();
+
+      const now = ctx.currentTime, dur = 1.5, bs = ctx.sampleRate * dur;
+      const buf = ctx.createBuffer(1, bs, ctx.sampleRate), dt = buf.getChannelData(0);
+      for (let i = 0; i < bs; i++) {
+        const b = (Math.floor(i / 2200) % 2 === 0) ? 1 : 0.2;
+        const p = Math.random() > 0.96 ? (Math.random() * 2 - 1) : 0;
+        const h = (Math.random() * 2 - 1) * 0.55 * b;
+        dt[i] = Math.max(-1, Math.min(1, h + p));
+      }
+
+      const ns = ctx.createBufferSource(); ns.buffer = buf;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(1.0, now);
+      ng.gain.exponentialRampToValueAtTime(0.05, now + dur);
+      ns.connect(ng); ng.connect(ctx.destination); ns.start(now);
+
+      const osc = ctx.createOscillator(), og = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.setValueAtTime(1280, now + 0.25);
+      osc.frequency.setValueAtTime(310, now + 0.55);
+      osc.frequency.setValueAtTime(1650, now + 0.85);
+      osc.frequency.setValueAtTime(540, now + 1.15);
+      og.gain.setValueAtTime(0.35, now);
+      og.gain.exponentialRampToValueAtTime(0.01, now + dur);
+      osc.connect(og); og.connect(ctx.destination);
+      osc.start(now); osc.stop(now + dur);
+
+      setTimeout(function() {
+        clearInterval(sh);
+        r.style.transform = '';
+        if (done) sub.textContent = '👁 Файл Алариса открыт';
+        play = false;
+      }, 1500);
+    };
+  })();
+</script>
 </body>
 </html>
 <script>
+  (function() {
+    if (document.getElementById('era-toggle-btn')) return;
+
+    const btn = document.createElement('div');
+    btn.id = 'era-toggle-btn';
+    btn.style.cssText = 'position:fixed;bottom:22px;left:22px;z-index:9999;background:linear-gradient(145deg,#120a1f,#08080d);border:1.5px solid #a855f7;box-shadow:0 0 18px rgba(168,85,247,0.45);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;transition:all 0.3s ease;';
+
+    const dot = document.createElement('div');
+    dot.style.cssText = 'width:10px;height:10px;border-radius:50%;background:#a855f7;box-shadow:0 0 10px #a855f7;flex-shrink:0;';
+
+    const label = document.createElement('div');
+    label.style.cssText = 'font-size:13px;font-weight:700;color:#f3e8ff;letter-spacing:0.4px;';
+    label.textContent = '🌌 Эпоха Бездны';
+
+    btn.appendChild(dot);
+    btn.appendChild(label);
+    document.body.appendChild(btn);
+
+    let isHeavenly = false;
+
+    btn.onclick = function() {
+      isHeavenly = !isHeavenly;
+      const bg = document.querySelector('.celestial-bg');
+      const ring = document.querySelector('.celestial-ring');
+      const banner = document.querySelector('.yt-banner');
+
+      if (isHeavenly) {
+        label.textContent = '☀️ Небесный Порядок';
+        label.style.color = '#fef08a';
+        btn.style.background = 'linear-gradient(145deg,#1f1808,#0d0b06)';
+        btn.style.borderColor = '#facc15';
+        btn.style.boxShadow = '0 0 24px rgba(250,204,21,0.55)';
+        dot.style.background = '#facc15';
+        dot.style.boxShadow = '0 0 12px #facc15';
+
+        if (bg) bg.style.background = 'radial-gradient(circle at 50% 0%, rgba(250,204,21,0.55) 0%, transparent 55%), radial-gradient(circle at 20% 45%, rgba(253,224,71,0.35) 0%, transparent 45%), radial-gradient(circle at 80% 70%, rgba(245,158,11,0.38) 0%, transparent 45%), #161206';
+        if (ring) {
+          ring.style.borderColor = 'rgba(250,204,21,0.42)';
+          ring.style.boxShadow = '0 0 110px rgba(250,204,21,0.22), inset 0 0 90px rgba(253,224,71,0.18)';
+        }
+        if (banner) banner.style.borderBottomColor = 'rgba(250,204,21,0.45)';
+      } else {
+        label.textContent = '🌌 Эпоха Бездны';
+        label.style.color = '#f3e8ff';
+        btn.style.background = 'linear-gradient(145deg,#120a1f,#08080d)';
+        btn.style.borderColor = '#a855f7';
+        btn.style.boxShadow = '0 0 18px rgba(168,85,247,0.45)';
+        dot.style.background = '#a855f7';
+        dot.style.boxShadow = '0 0 10px #a855f7';
+
+        if (bg) bg.style.background = '';
+        if (ring) {
+          ring.style.borderColor = '';
+          ring.style.boxShadow = '';
+        }
+        if (banner) banner.style.borderBottomColor = '';
+      }
+    };
+  })();
+</script>
+</body>
+</html>
+<script>
+  (function() {
+    var oldBtn = document.getElementById('era-toggle-btn');
+    if (oldBtn) oldBtn.remove();
+    var oldBg = document.querySelector('.celestial-bg');
+    if (oldBg) oldBg.style.display = 'none';
+    var oldRing = document.querySelector('.celestial-ring');
+    if (oldRing) oldRing.style.display = 'none';
+
+    var banner = document.querySelector('.yt-banner');
+    if (banner) banner.style.background = 'transparent';
+
+    var c = document.createElement('canvas');
+    c.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;';
+    document.body.appendChild(c);
+    var ctx = c.getContext('2d');
+    var w = c.width = window.innerWidth;
+    var h = c.height = window.innerHeight;
+
+    var gold = false, ang = 0, stars = [];
+    for (var i = 0; i < 120; i++) {
+      stars.push({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2 + 0.5, s: Math.random() * 0.4 + 0.1 });
+    }
+
+    function loop() {
+      ctx.fillStyle = gold ? '#140f04' : '#05050a';
+      ctx.fillRect(0, 0, w, h);
+
+      var g = ctx.createRadialGradient(w * 0.5, 180, 10, w * 0.5, 180, w * 0.6);
+      g.addColorStop(0, gold ? 'rgba(250,204,21,0.38)' : 'rgba(168,85,247,0.32)');
+      g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      ang += 0.004;
+      ctx.save();
+      ctx.translate(w * 0.5, 180);
+      ctx.rotate(ang);
+      ctx.strokeStyle = gold ? 'rgba(250,204,21,0.45)' : 'rgba(192,132,252,0.35)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, 160, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, 120, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeRect(-95, -95, 190, 190);
+      ctx.rotate(Math.PI / 4);
+      ctx.strokeRect(-95, -95, 190, 190);
+      ctx.restore();
+
+      ctx.fillStyle = gold ? '#fef08a' : '#e9d5ff';
+      for (var i = 0; i < stars.length; i++) {
+        var st = stars[i];
+        st.y -= st.s;
+        if (st.y < 0) st.y = h;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+
+    var btn = document.createElement('div');
+    btn.id = 'era-toggle-btn';
+    btn.style.cssText = 'position:fixed;bottom:22px;left:22px;z-index:9999;background:#120a1f;border:1.5px solid #a855f7;color:#f3e8ff;border-radius:14px;padding:12px 16px;font-size:13px;font-weight:700;cursor:pointer;';
+    btn.textContent = '🌌 Эпоха Бездны';
+    document.body.appendChild(btn);
+
+    btn.onclick = function() {
+      gold = !gold;
+      btn.textContent = gold ? '☀️ Небесный Порядок' : '🌌 Эпоха Бездны';
+      btn.style.borderColor = gold ? '#facc15' : '#a855f7';
+      btn.style.color = gold ? '#fef08a' : '#f3e8ff';
+    };
+  })();
+</script>
+</body>
+</html>
+  <script>
+  (function() {
+    var footer = document.querySelector('.site-footer');
+    if (!footer || document.getElementById('world-atlas')) return;
+
+    var wrap = document.createElement('div');
+    wrap.id = 'world-atlas';
+    wrap.style.cssText = 'max-width:1240px;margin:70px auto 0;padding:0 20px;';
+
+    var head = document.createElement('div');
+    head.style.cssText = 'text-align:center;margin-bottom:32px;';
+
+    var tag = document.createElement('div');
+    tag.style.cssText = 'display:inline-block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#facc15;background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.35);padding:5px 16px;border-radius:999px;margin-bottom:12px;font-weight:700;';
+    tag.textContent = '✦ Атлас Мироздания ✦';
+
+    var h2 = document.createElement('h2');
+    h2.style.cssText = 'font-size:2.1rem;font-weight:900;color:#ffffff;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;';
+    h2.textContent = 'Карта локаций и фракций';
+
+    var sub = document.createElement('p');
+    sub.style.cssText = 'color:#94a3b8;font-size:0.98rem;max-width:660px;margin:0 auto;';
+    sub.textContent = 'Ключевые точки «Стихийников» и «Звёздного Наследия» — от глубин Бездны до вершин Небесного Порядка.';
+
+    head.appendChild(tag);
+    head.appendChild(h2);
+    head.appendChild(sub);
+    wrap.appendChild(head);
+
+    var grid = document.createElement('div');
+    grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;';
+
+    var locations = [
+      {
+        title: '🌑 Бездна',
+        region: 'Первородная тьма • Родина Дракона',
+        color: '#a855f7',
+        desc: 'Суровый, погружённый во мрак мир, из которого родом Хранитель Тьмы. Место древних войн, где закалилась воля Дракона и дремлет сила первородных зверей.'
+      },
+      {
+        title: '🏛️ Павшая Кория',
+        region: 'Оплот Грешников Семи-Архата',
+        color: '#dc2626',
+        desc: 'Рухнувшая древняя цивилизация, ставшая базой для Рэки, Кирены, Кукловода и Вендиго. Здесь хранился Кристалл Свободы и прошла решающая битва с Грешниками.'
+      },
+      {
+        title: '🌃 Пур-Бриз',
+        region: 'Криминальная столица • «Звёздное Наследие»',
+        color: '#ff1e42',
+        desc: 'Ночной мегаполис, поделённый между синдикатами. На юге правят Парт и Лилия, в старом театре севера сидел Маэстро, а ночной эфир держит радиостанция и Отель Физароли.'
+      },
+      {
+        title: '❄️ Сноу-град',
+        region: 'Северный край • Старая гвардия',
+        color: '#38bdf8',
+        desc: 'Ледяной и беспощадный город, где выросли Парт и Василий. Суровые уличные законы и заветы предков выковали здесь самых стойких бойцов.'
+      },
+      {
+        title: '🏡 Дом Стихийников',
+        region: 'Убежище героев • Нейтральная земля',
+        color: '#2dd4bf',
+        desc: 'Главная база Дракона, Астро, Защитника и Арины, где под одной крышей уживаются даже бывшие враги вроде Кирены, строятся планы и залечиваются раны после битв.'
+      },
+      {
+        title: '☀️ Небесный Порядок',
+        region: 'Вершина мира • Четыре пути богов',
+        color: '#facc15',
+        desc: 'Высшая карающая структура, созданная Арконом, Вейром, Зордом и Минаром. Отсюда сбрасываются Небесные Шипы и рождаются существа вроде Омлера.'
+      }
+    ];
+
+    locations.forEach(function(loc) {
+      var card = document.createElement('div');
+      card.style.cssText = 'background:rgba(12,12,20,0.92);border:1px solid rgba(255,255,255,0.08);border-left:4px solid ' + loc.color + ';border-radius:16px;padding:22px;transition:transform 0.25s ease,box-shadow 0.25s ease;';
+      card.onmouseenter = function() {
+        card.style.transform = 'translateY(-4px)';
+        card.style.boxShadow = '0 10px 28px -10px ' + loc.color;
+      };
+      card.onmouseleave = function() {
+        card.style.transform = '';
+        card.style.boxShadow = '';
+      };
+
+      var t = document.createElement('div');
+      t.style.cssText = 'font-size:1.3rem;font-weight:800;color:#ffffff;margin-bottom:6px;';
+      t.textContent = loc.title;
+
+      var r = document.createElement('div');
+      r.style.cssText = 'font-size:0.82rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:' + loc.color + ';margin-bottom:12px;';
+      r.textContent = loc.region;
+
+      var d = document.createElement('p');
+      d.style.cssText = 'font-size:0.94rem;color:#d4d4d8;line-height:1.58;';
+      d.textContent = loc.desc;
+
+      card.appendChild(t);
+      card.appendChild(r);
+      card.appendChild(d);
+      grid.appendChild(card);
+    });
+
+    wrap.appendChild(grid);
+    footer.parentNode.insertBefore(wrap, footer);
+  })();
+</script>
+<script>
+  (function() {
+    var target = document.getElementById('world-atlas') || document.querySelector('.site-footer');
+    if (!target || document.getElementById('npc-section')) return;
+
+    function makeNpcIcon(type, color) {
+      var ns = "http://www." + "w3.org/2000/svg";
+      var svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 64 64");
+      svg.style.cssText = 'width:46px;height:46px;fill:' + color + ';flex-shrink:0;';
+      var p = document.createElementNS(ns, "path");
+      if (type === 'key') {
+        p.setAttribute("d", "M22 10a12 12 0 1 0 10.6 17.6L46 41v7h7v7h7v-9.4L33.4 19A12 12 0 0 0 22 10zm0 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10z");
+      } else if (type === 'drink') {
+        p.setAttribute("d", "M12 12h40l-17 20v16h11v5H18v-5h11V32L12 12zm10 5l10 12 10-12H22z");
+      } else if (type === 'flame') {
+        p.setAttribute("d", "M34 6c2 11-5 16-5 24 0 5 4 8 8 8 5 0 9-5 7-13 8 6 12 15 10 24-2 9-11 13-22 13-12 0-21-7-21-19 0-11 9-22 23-37z");
+      } else {
+        p.setAttribute("d", "M32 8L12 18v16c0 14 8.5 24 20 26 11.5-2 20-12 20-26V18L32 8zm0 14a6 6 0 1 1 0 12 6 6 0 0 1 0-12z");
+      }
+      svg.appendChild(p);
+      return svg;
+    }
+
+    var wrap = document.createElement('div');
+    wrap.id = 'npc-section';
+    wrap.style.cssText = 'max-width:1240px;margin:70px auto 0;padding:0 20px;';
+
+    var head = document.createElement('div');
+    head.style.cssText = 'text-align:center;margin-bottom:28px;';
+
+    var tag = document.createElement('div');
+    tag.style.cssText = 'display:inline-block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#38bdf8;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.35);padding:5px 16px;border-radius:999px;margin-bottom:12px;font-weight:700;';
+    tag.textContent = '✦ Хроники Встреч • Эпизодические Герои ✦';
+
+    var h2 = document.createElement('h2');
+    h2.style.cssText = 'font-size:2rem;font-weight:900;color:#ffffff;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;';
+    h2.textContent = 'Второстепенные персонажи (NPC)';
+
+    var sub = document.createElement('p');
+    sub.style.cssText = 'color:#94a3b8;font-size:0.96rem;max-width:650px;margin:0 auto;';
+    sub.textContent = 'Те, кто появлялся всего в паре сцен, но оставил свой след в истории Стихийников и Пур-Бриза.';
+
+    head.appendChild(tag);
+    head.appendChild(h2);
+    head.appendChild(sub);
+    wrap.appendChild(head);
+
+    var grid = document.createElement('div');
+    grid.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px;';
+
+    var npcs = [
+      {
+        name: 'Галлах',
+        role: 'Бармен «Bar of Paradise» • Брат МАЛа',
+        icon: 'key',
+        color: '#4ade80',
+        desc: 'Родной брат МАЛа, работающий за стойкой в баре Роя «Bar of Paradise». Именно он передал брату легендарный ключ от всех замков, открывший Стихийникам путь в Корию.'
+      },
+      {
+        name: 'Мико',
+        role: 'Загадочный знакомый • Эпизодический герой',
+        icon: 'drink',
+        color: '#c084fc',
+        desc: 'Колоритный персонаж из второстепенных линий вселенной, появляющийся в редких, но запоминающихся сценах и вносящий свою лепту в атмосферу мира.'
+      },
+      {
+        name: 'Ситаркам',
+        role: 'Древний хранитель • Создатель артефактов',
+        icon: 'shield',
+        color: '#38bdf8',
+        desc: 'Таинственная фигура прошлого, оставившая после себя Кристалл Забвения — именно после его активации перед Стихийниками появился Лонард.'
+      },
+      {
+        name: 'Ян',
+        role: 'Первая цель наёмников',
+        icon: 'shield',
+        color: '#94a3b8',
+        desc: 'Человек, с заказа на голову которого началась встреча Стихийников с компанией наёмных убийц Роя.'
+      },
+      {
+        name: 'Мачеха Лонарда и Нордэна',
+        role: 'Серая кардинальша дворца',
+        icon: 'shield',
+        color: '#f43f5e',
+        desc: 'Именно она подтолкнула Нордэна подослать тень и убить родного брата-близнеца Лонарда, чтобы расчистить путь к императорскому трону.'
+      },
+      {
+        name: 'Стёпа',
+        role: 'Дракон-питомец в сердце Дракона',
+        icon: 'flame',
+        color: '#a855f7',
+        desc: 'Огромный зверь-дракон, живущий в самом сердце Хранителя Тьмы и вырывающийся наружу в самые критические моменты боя.'
+      }
+    ];
+
+    npcs.forEach(function(npc) {
+      var card = document.createElement('div');
+      card.style.cssText = 'background:rgba(12,12,20,0.88);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:18px 20px;display:flex;gap:16px;align-items:flex-start;transition:border-color 0.25s,transform 0.25s;';
+      card.onmouseenter = function() {
+        card.style.borderColor = npc.color;
+        card.style.transform = 'translateY(-3px)';
+      };
+      card.onmouseleave = function() {
+        card.style.borderColor = 'rgba(255,255,255,0.08)';
+        card.style.transform = '';
+      };
+
+      var iconBox = document.createElement('div');
+      iconBox.style.cssText = 'width:58px;height:58px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid ' + npc.color + ';display:flex;align-items:center;justify-content:center;flex-shrink:0;';
+      iconBox.appendChild(makeNpcIcon(npc.icon, npc.color));
+
+      var info = document.createElement('div');
+      var title = document.createElement('div');
+      title.style.cssText = 'font-size:1.15rem;font-weight:800;color:#ffffff;margin-bottom:3px;';
+      title.textContent = npc.name;
+
+      var role = document.createElement('div');
+      role.style.cssText = 'font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:' + npc.color + ';margin-bottom:8px;';
+      role.textContent = npc.role;
+
+      var desc = document.createElement('p');
+      desc.style.cssText = 'font-size:0.89rem;color:#cbd5e1;line-height:1.5;';
+      desc.textContent = npc.desc;
+
+      info.appendChild(title);
+      info.appendChild(role);
+      info.appendChild(desc);
+      card.appendChild(iconBox);
+      card.appendChild(info);
+      grid.appendChild(card);
+    });
+
+       wrap.appendChild(grid);
+    target.parentNode.insertBefore(wrap, target);
+  })();
+</script>
+  
+  <script>
   (function() {
     var radio = document.getElementById('purbreeze-radio');
     if (!radio || document.getElementById('repair-radio-btn')) return;
